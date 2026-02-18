@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.tm.TmMapper">
+
+    <select id="selectTmList" resultType="TmDVO">
+        SELECT
+            ri,
+            tltm,
+            text,
+            tct,
+            tept,
+            tmd,
+            tltp,
+            tctl,
+            tst,
+            tmr,
+            tmh,
+            rqps,
+            rsps,
+            cr
+        FROM tm
+    </select>
+
+    <select id="selectTm" parameterType="egovMap" resultType="TmDVO">
+        SELECT ri,
+            tltm,
+            text,
+            tct,
+            tept,
+            tmd,
+            tltp,
+            tctl,
+            tst,
+            tmr,
+            tmh,
+            rqps,
+            rsps,
+            cr
+        FROM tm
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertTm" parameterType="TmDVO">
+        INSERT INTO tm
+        (
+            ri,
+            tltm,
+            text,
+            tct,
+            tept,
+            tmd,
+            tltp,
+            tctl,
+            tst,
+            tmr,
+            tmh,
+            rqps,
+            rsps,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{tltm},
+            #{text},
+            #{tct},
+            #{tept},
+            #{tmd},
+            #{tltp},
+            #{tctl},
+            #{tst},
+            #{tmr},
+            #{tmh},
+            #{rqps},
+            #{rsps},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateTm" parameterType="TmDVO">
+        UPDATE tm
+        SET tltm = #{tltm},
+            text = #{text},
+            tct = #{tct},
+            tept = #{tept},
+            tmd = #{tmd},
+            tltp = #{tltp},
+            tctl = #{tctl},
+            tst = #{tst},
+            tmr = #{tmr},
+            tmh = #{tmh},
+            rqps = #{rqps},
+            rsps = #{rsps},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteTm" parameterType="TmDVO">
+        DELETE FROM tm
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

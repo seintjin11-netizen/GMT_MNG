@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.sri.SriMapper">
+
+    <select id="selectSriList" resultType="SriDVO">
+        SELECT
+            ri,
+            sri
+        FROM sri
+    </select>
+
+    <select id="selectSri" parameterType="egovMap" resultType="SriDVO">
+        SELECT ri,
+            sri
+        FROM sri
+        WHERE ri = #{ri}
+        AND sri = #{sri}
+    </select>
+
+    <insert id="insertSri" parameterType="SriDVO">
+        INSERT INTO sri
+        (
+            ri,
+            sri
+        )
+        VALUES
+        (
+            #{ri},
+            #{sri}
+        )
+    </insert>
+
+
+    <delete id="deleteSri" parameterType="SriDVO">
+        DELETE FROM sri
+        WHERE ri = #{ri}
+        AND sri = #{sri}
+    </delete>
+
+</mapper>

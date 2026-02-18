@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.em.mapper.AlarmEventManageMapper">
+
+    <resultMap id="AlarmEventManageMap" type="AlarmEventManageVO">
+        <id property="srvcNtcnId" column="SRVC_NTCN_ID"/>
+        <result property="rnum" column="RNUM"/>
+        <result property="srvcId" column="SRVC_ID"/>
+        <result property="srvcNm" column="SRVC_NM"/>
+        <result property="ntcnNm" column="NTCN_NM"/>
+        <result property="prdLmtYn" column="PRD_LMT_YN"/>
+        <result property="bgngYmd" column="BGNG_YMD"/>
+        <result property="endYmd" column="END_YMD"/>
+        <result property="srvcDataMdlId" column="SRVC_DATA_MDL_ID"/>
+        <result property="msgStng" column="MSG_STNG"/>
+        <result property="sysNtcnRcptnYn" column="SYS_NTCN_RCPTN_YN"/>
+        <result property="emlRcptnYn" column="EML_RCPTN_YN"/>
+        <result property="smsRcptnYn" column="SMS_RCPTN_YN"/>
+        <result property="urlRcptnYn" column="URL_RCPTN_YN"/>
+        <result property="rcptnLmtYn" column="RCPTN_LMT_YN"/>
+        <result property="rcptnLmtBgngHm" column="RCPTN_LMT_BGNG_HM"/>
+        <result property="rcptnLmtEndHm" column="RCPTN_LMT_END_HM"/>
+        <result property="useYn" column="USE_YN"/>
+        <result property="regDt" column="REG_DT"/>
+        <result property="regId" column="REG_ID"/>
+        <result property="mdfcnDt" column="MDFCN_DT"/>
+        <result property="mdfcnId" column="MDFCN_ID"/>
+        <result property="searchBeginRegDt" column="SEARCH_BEGIN_REG_DT"/>
+        <result property="searchEndRegDt" column="SEARCH_END_REG_DT"/>
+
+        <collection property="alarmEventDowVOList" ofType="AlarmEventDowVO" column="SRVC_NTCN_ID" select="selectDowListByAlarmEventId"/>
+    </resultMap>
+
+    <!-- 알람(이벤트) 목록을 조회한다. -->
+    <select id="selectAlarmEventList" parameterType="AlarmEventManageVO" resultMap="AlarmEventManageMap">
+        /* alarmEventManageMapper.xml selectAlarmEventList */
+        SELECT ROW_NUMBER() OVER (ORDER BY T.REG_DT DESC, T.MDFCN_DT DESC) AS RNUM,
+               T.*
+        FROM
+            (
+            SELECT
+                NI.SRVC_NTCN_ID,
+                NI.SRVC_ID,
+                SI.SRVC_NM,
+                NI.NTCN_NM,
+                NI.PRD_LMT_YN,
+                STR_TO_DATE(NI.BGNG_YMD, '%Y%m%d') AS BGNG_YMD,
+                STR_TO_DATE(NI.END_YMD, '%Y%m%d') AS END_YMD,
+                NI.SRVC_DATA_MDL_ID,
+                NI.MSG_STNG,
+                NI.SYS_NTCN_RCPTN_YN,
+                NI.EML_RCPTN_YN,
+                NI.SMS_RCPTN_YN,
+                NI.URL_RCPTN_YN,
+                NI.RCPTN_LMT_YN,
+                NI.RCPTN_LMT_BGNG_HM,
+                NI.RCPTN_LMT_END_HM,
+                NI.USE_YN,
+                NI.REG_DT,
+                NI.REG_ID,
+                NI.MDFCN_DT,
+                NI.MDFCN_ID
+            FROM TB_MNG_SRVC_NTCN_INFO NI
+                JOIN TB_SYS_USER_SRVC US ON NI.SRVC_ID = US.SRVC_ID
+                JOIN TB_MNG_SRVC_INFO SI ON NI.SRVC_ID = SI.SRVC_ID
+            WHERE NI.USE_YN = 'Y'
+                AND US.USER_ID = #{loginUserId}
+                <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                    AND DATE(NI.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+                </if>
+                <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                    AND DATE(NI.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+                </if>
+        ) AS T
+    </select>
+
+    <!-- 엑셀 다운로드를 하기 위한 알람(이벤트) 목록을 조회한다. -->
+    <select id="selectAlarmEventListExcel" parameterType="AlarmEventManageVO" resultType="egovMap">
+        SELECT NI.SRVC_NTCN_ID,
+               NI.SRVC_ID,
+               SI.SRVC_NM,
+               NI.NTCN_NM,
+               NI.PRD_LMT_YN,
+               STR_TO_DATE(NI.BGNG_YMD, '%Y%m%d') AS BGNG_YMD,
+               STR_TO_DATE(NI.END_YMD, '%Y%m%d') AS END_YMD,
+               NI.SRVC_DATA_MDL_ID,
+               NI.MSG_STNG,
+               NI.SYS_NTCN_RCPTN_YN,
+               NI.EML_RCPTN_YN,
+               NI.SMS_RCPTN_YN,
+               NI.URL_RCPTN_YN,
+               NI.RCPTN_LMT_YN,
+               NI.RCPTN_LMT_BGNG_HM,
+               NI.RCPTN_LMT_END_HM,
+               NI.USE_YN,
+               NI.REG_DT,
+               NI.REG_ID,
+               NI.MDFCN_DT,
+               NI.MDFCN_ID
+        FROM TB_MNG_SRVC_NTCN_INFO NI
+            JOIN TB_SYS_USER_SRVC US ON NI.SRVC_ID = US.SRVC_ID
+            JOIN TB_MNG_SRVC_INFO SI ON NI.SRVC_ID = SI.SRVC_ID
+        WHERE NI.USE_YN = 'Y'
+            AND US.USER_ID = #{loginUserId}
+            <if test="srvcId != null and srvcId != ''">
+                AND NI.SRVC_ID = #{srvcId}
+            </if>
+            <if test="ntcnNm != null and ntcnNm != ''">
+                AND NI.NTCN_MM LIKE CONCAT('%', #{ntcnNm}, '%')
+            </if>
+            <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                AND DATE(NI.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+            </if>
+            <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                AND DATE(NI.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+            </if>
+        ORDER BY NI.REG_DT DESC, NI.MDFCN_DT DESC
+    </select>
+
+    <!-- 알람(이벤트) 목록을 기기 아이디로 조회한다. -->
+    <select id="selectAlarmEventListByDvcId" parameterType="DeviceManageVO" resultMap="AlarmEventManageMap">
+        /* alarmEventManageMapper.xml selectAlarmEventList */
+        SELECT
+            NI.SRVC_NTCN_ID,
+            NI.SRVC_ID,
+            SI.SRVC_NM,
+            NI.NTCN_NM,
+            NI.PRD_LMT_YN,
+            STR_TO_DATE(NI.BGNG_YMD, '%Y%m%d') AS BGNG_YMD,
+            STR_TO_DATE(NI.END_YMD, '%Y%m%d') AS END_YMD,
+            NI.SRVC_DATA_MDL_ID,
+            NI.MSG_STNG,
+            NI.SYS_NTCN_RCPTN_YN,
+            NI.EML_RCPTN_YN,
+            NI.SMS_RCPTN_YN,
+            NI.URL_RCPTN_YN,
+            NI.RCPTN_LMT_YN,
+            NI.RCPTN_LMT_BGNG_HM,
+            NI.RCPTN_LMT_END_HM,
+            NI.USE_YN,
+            NI.REG_DT,
+            NI.REG_ID,
+            NI.MDFCN_DT,
+            NI.MDFCN_ID
+        FROM TB_MNG_SRVC_NTCN_INFO NI
+            JOIN TB_MNG_SRVC_INFO SI ON NI.SRVC_ID = SI.SRVC_ID
+            JOIN TB_MNG_SRVC_NTCN_TRGT_DVC TD ON NI.SRVC_NTCN_ID = TD.SRVC_NTCN_ID
+        WHERE NI.USE_YN = 'Y'
+            AND TD.DVC_ID = #{dvcId}
+        ORDER BY NI.SRVC_NTCN_ID
+    </select>
+
+    <!-- 알람(이벤트)를 조회한다. -->
+    <select id="selectAlarmEvent" parameterType="AlarmEventManageVO" resultMap="AlarmEventManageMap">
+        /* alarmEventManageMapper.xml selectAlarmEvent */
+        SELECT NI.SRVC_NTCN_ID,
+               NI.SRVC_ID,
+               SI.SRVC_NM,
+               NI.NTCN_NM,
+               NI.PRD_LMT_YN,
+               STR_TO_DATE(NI.BGNG_YMD, '%Y%m%d') AS BGNG_YMD,
+               STR_TO_DATE(NI.END_YMD, '%Y%m%d') AS END_YMD,
+               NI.SRVC_DATA_MDL_ID,
+               NI.MSG_STNG,
+               NI.SYS_NTCN_RCPTN_YN,
+               NI.EML_RCPTN_YN,
+               NI.SMS_RCPTN_YN,
+               NI.URL_RCPTN_YN,
+               NI.RCPTN_LMT_YN,
+               NI.RCPTN_LMT_BGNG_HM,
+               NI.RCPTN_LMT_END_HM,
+               NI.USE_YN,
+               NI.REG_DT,
+               NI.REG_ID,
+               NI.MDFCN_DT,
+               NI.MDFCN_ID
+        FROM TB_MNG_SRVC_NTCN_INFO NI
+            JOIN TB_MNG_SRVC_INFO SI ON NI.SRVC_ID = SI.SRVC_ID
+        WHERE NI.SRVC_NTCN_ID = #{srvcNtcnId}
+            AND NI.USE_YN = 'Y'
+    </select>
+
+    <!-- 알람(이벤트)에서 설정한 요일 목록을 조회한다. -->
+    <select id="selectDowListByAlarmEventId" resultType="AlarmEventDowVO" parameterType="string">
+        /* alarmEventManageMapper.xml selectDowListByAlarmEventId */
+        SELECT *,
+               CC.COM_CD_NM,
+               CC.SORT_SN
+        FROM TB_MNG_SRVC_NTCN_DOW ND
+            JOIN TB_SYS_COM_CD CC ON ND.DOW_CD = CC.COM_CD
+        WHERE ND.SRVC_NTCN_ID = #{srvcNtcnId}
+        ORDER BY CC.SORT_SN
+    </select>
+
+    <!-- 알람(이벤트)의 대상 기기 목록을 조회한다. -->
+    <select id="selectTrgtDvcListByAlarmEventId" parameterType="AlarmEventManageVO" resultType="DeviceManageVO">
+        /* alarmEventManageMapper.xml selectTrgtDvcListByAlarmEventId */
+        SELECT TD.*,
+               DI.DVC_NM
+        FROM TB_MNG_SRVC_NTCN_TRGT_DVC TD
+            JOIN TB_MNG_DVC_INFO DI ON TD.DVC_ID = DI.DVC_ID
+        WHERE TD.SRVC_NTCN_ID = #{srvcNtcnId}
+    </select>
+
+    <!-- 알람(이벤트)의 조건 목록을 조회한다. -->
+    <select id="selectConditionListByAlarmEventId" resultType="AlarmEventConditionManageVO" parameterType="AlarmEventManageVO">
+        /* alarmEventManageMapper.xml selectConditionListByAlarmEventId */
+        SELECT NC.*,
+               SC.COM_CD_NM AS START_COND_OP_NM,
+               EC.COM_CD_NM AS END_COND_OP_NM
+        FROM TB_MNG_SRVC_NTCN_CND NC
+            LEFT JOIN TB_SYS_COM_CD SC ON NC.BGNG_OPTI_CND_CD = SC.COM_CD
+            LEFT JOIN TB_SYS_COM_CD EC ON NC.END_OPTI_CND_CD = EC.COM_CD
+        WHERE NC.SRVC_NTCN_ID = #{srvcNtcnId}
+        ORDER BY NC.OPTI_SEQ;
+    </select>
+
+    <!-- 알람(이벤트)의 대상 사용자 목록을 조회한다. -->
+    <select id="selectTrgtUserListByAlarmEventId" parameterType="AlarmEventManageVO" resultType="UserManageVO">
+        /* alarmEventManageMapper.xml selectTrgtUserListByAlarmEventId */
+        SELECT TU.SRVC_NTCN_ID,
+               UI.USER_ID,
+               UI.USER_NM,
+               UI.TELNO_ENCPT,
+               UI.EML_ADDR_ENCPT
+        FROM TB_MNG_SRVC_NTCN_TRGT_USER TU
+            JOIN TB_SYS_USER_INFO UI ON TU.USER_ID = UI.USER_ID
+        WHERE TU.SRVC_NTCN_ID = #{srvcNtcnId}
+            AND UI.USE_YN = 'Y'
+        ORDER BY UI.USER_NM
+    </select>
+
+    <!-- 알람(이벤트)의 수신 이메일 목록을 조회한다. -->
+    <select id="selectUrlListByAlarmEventId" resultType="AlarmEventUrlVO" parameterType="AlarmEventManageVO">
+        /* alarmEventManageMapper.xml selectUrlListByAlarmEventId */
+        SELECT *
+        FROM TB_MNG_SRVC_NTCN_URL NU
+        WHERE NU.SRVC_NTCN_ID = #{srvcNtcnId}
+    </select>
+
+    <!-- 알람(이벤트)를 등록한다. -->
+    <insert id="createAlarmEvent" parameterType="AlarmEventManageVO">
+        /* alarmEventManageMapper.xml createAlarmEvent */
+        <selectKey resultType="String" keyProperty="srvcNtcnId" order="BEFORE">
+            <choose>
+                <when test="srvcNtcnId != null and srvcNtcnId != ''">
+                    SELECT #{srvcNtcnId} FROM DUAL
+                </when>
+                <otherwise>
+                    SELECT CONCAT('SRVCNTCN', LPAD(NEXTVAL(TB_MNG_SRVC_NTCN_INFO_SEQ), 12, '0'))
+                </otherwise>
+            </choose>
+        </selectKey>
+        INSERT INTO TB_MNG_SRVC_NTCN_INFO
+        (
+         SRVC_NTCN_ID,
+         SRVC_ID,
+         NTCN_NM,
+         PRD_LMT_YN,
+         BGNG_YMD,
+         END_YMD,
+         SRVC_DATA_MDL_ID,
+         MSG_STNG,
+         SYS_NTCN_RCPTN_YN,
+         EML_RCPTN_YN,
+         URL_RCPTN_YN,
+         SMS_RCPTN_YN,
+         RCPTN_LMT_YN,
+         RCPTN_LMT_BGNG_HM,
+         RCPTN_LMT_END_HM,
+         REG_DT,
+         REG_ID,
+         MDFCN_DT,
+         MDFCN_ID
+        ) VALUES (
+         #{srvcNtcnId},
+         #{srvcId},
+         #{ntcnNm},
+         #{prdLmtYn},
+         #{bgngYmd},
+         #{endYmd},
+         #{srvcDataMdlId},
+         #{msgStng},
+         #{sysNtcnRcptnYn},
+         #{emlRcptnYn},
+         #{urlRcptnYn},
+         #{smsRcptnYn},
+         #{rcptnLmtYn},
+         #{rcptnLmtBgngHm},
+         #{rcptnLmtEndHm},
+         DATE_FORMAT(NOW(), '%Y%m%d%H%i%s'),
+         #{loginUserId},
+         DATE_FORMAT(NOW(), '%Y%m%d%H%i%s'),
+         #{loginUserId}
+        );
+
+        /* 알람(이벤트) 조건을 등록한다. */
+        INSERT INTO TB_MNG_SRVC_NTCN_CND
+        (
+         SRVC_NTCN_CND_ID,
+         SRVC_NTCN_ID,
+         DATA_MDL_FLD,
+         LGC_OPTI_CD,
+         OPTI_SEQ,
+         SCP_CD,
+         BGNG_OPTI_CND_CD,
+         BGNG_CRTR_VL,
+         END_OPTI_CND_CD,
+         END_CRTR_VL,
+         REG_DT,
+         REG_ID
+        )
+        VALUES
+        <foreach collection="alarmEventConditionManageVOList" item="conditionVO" separator=",">
+        (
+            (SELECT CONCAT('NTCNCND', LPAD(NEXTVAL(TB_MNG_SRVC_NTCN_CND_SEQ), 13, '0'))),
+            #{srvcNtcnId},
+            #{conditionVO.dataMdlFld},
+            #{conditionVO.lgcOptiCd},
+            #{conditionVO.optiSeq},
+            #{conditionVO.scpCd},
+            #{conditionVO.bgngOptiCndCd},
+            #{conditionVO.bgngCrtrVl},
+            #{conditionVO.endOptiCndCd},
+            #{conditionVO.endCrtrVl},
+            (DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')),
+            #{loginUserId}
+        )
+        </foreach>;
+
+        /* 알람(이벤트) 대상 기기를 등록한다. */
+        INSERT INTO TB_MNG_SRVC_NTCN_TRGT_DVC
+        (SRVC_NTCN_ID, DVC_ID)
+        VALUES
+        <foreach collection="alarmEventTargetDeviceManageVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.dvcId})
+        </foreach>;
+
+        /* 알람(이벤트) 대상 사용자를 등록한다. */
+        INSERT INTO TB_MNG_SRVC_NTCN_TRGT_USER
+        (SRVC_NTCN_ID, USER_ID)
+        VALUES
+        <foreach collection="alarmEventTargetUserManageVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.userId})
+        </foreach>;
+
+        /* 알람(이벤트) 기간을 등록한다. */
+        INSERT INTO TB_MNG_SRVC_NTCN_DOW
+        (SRVC_NTCN_ID, DOW_CD)
+        VALUES
+        <foreach collection="alarmEventDowVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.dowCd})
+        </foreach>;
+
+        /* 알람(이벤트) url 리스트가 존재한다면 등록한다. */
+        <if test="alarmEventUrlVOList != null and alarmEventUrlVOList.size() > 0">
+            INSERT INTO TB_MNG_SRVC_NTCN_URL
+            (SRVC_NTCN_ID, URL)
+            VALUES
+            <foreach collection="alarmEventUrlVOList" item="item" separator=",">
+                (#{srvcNtcnId}, #{item.url})
+            </foreach>
+        </if>
+    </insert>
+
+    <!-- 알람(이벤트를) 수정한다. -->
+    <update id="updateAlarmEvent" parameterType="AlarmEventManageVO">
+        UPDATE TB_MNG_SRVC_NTCN_INFO
+        SET SRVC_ID = #{srvcId},
+            NTCN_NM = #{ntcnNm},
+            PRD_LMT_YN = #{prdLmtYn},
+            BGNG_YMD = #{bgngYmd},
+            END_YMD = #{endYmd},
+            SRVC_DATA_MDL_ID = #{srvcDataMdlId},
+            MSG_STNG = #{msgStng},
+            SYS_NTCN_RCPTN_YN = #{sysNtcnRcptnYn},
+            EML_RCPTN_YN = #{emlRcptnYn},
+            URL_RCPTN_YN = #{urlRcptnYn},
+            SMS_RCPTN_YN = #{smsRcptnYn},
+            RCPTN_LMT_YN = #{rcptnLmtYn},
+            RCPTN_LMT_BGNG_HM = #{rcptnLmtBgngHm},
+            RCPTN_LMT_END_HM = #{rcptnLmtEndHm},
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{loginUserId}
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        /* 트레이드 오프를 고려하여 process 방식이 아닌 하위 테이블 관련 데이터 삭제 후 다시 insert 하는 방식을 취한다. */
+        /* 알람(이벤트) 조건을 삭제/등록한다. */
+        DELETE FROM TB_MNG_SRVC_NTCN_CND
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        INSERT INTO TB_MNG_SRVC_NTCN_CND
+        (
+        SRVC_NTCN_CND_ID,
+        SRVC_NTCN_ID,
+        DATA_MDL_FLD,
+        LGC_OPTI_CD,
+        OPTI_SEQ,
+        SCP_CD,
+        BGNG_OPTI_CND_CD,
+        BGNG_CRTR_VL,
+        END_OPTI_CND_CD,
+        END_CRTR_VL,
+        REG_DT,
+        REG_ID
+        )
+        VALUES
+        <foreach collection="alarmEventConditionManageVOList" item="conditionVO" separator=",">
+            (
+            (SELECT CONCAT('NTCNCND', LPAD(NEXTVAL(TB_MNG_SRVC_NTCN_CND_SEQ), 13, '0'))),
+            #{srvcNtcnId},
+            #{conditionVO.dataMdlFld},
+            #{conditionVO.lgcOptiCd},
+            #{conditionVO.optiSeq},
+            #{conditionVO.scpCd},
+            #{conditionVO.bgngOptiCndCd},
+            #{conditionVO.bgngCrtrVl},
+            #{conditionVO.endOptiCndCd},
+            #{conditionVO.endCrtrVl},
+            (DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')),
+            #{loginUserId}
+            )
+        </foreach>;
+
+        /* 알람(이벤트) 대상 기기를 삭제/등록한다. */
+        DELETE FROM TB_MNG_SRVC_NTCN_TRGT_DVC
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        INSERT INTO TB_MNG_SRVC_NTCN_TRGT_DVC
+        (SRVC_NTCN_ID, DVC_ID)
+        VALUES
+        <foreach collection="alarmEventTargetDeviceManageVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.dvcId})
+        </foreach>;
+
+        /* 알람(이벤트) 대상 사용자를 삭제/등록한다. */
+        DELETE FROM TB_MNG_SRVC_NTCN_TRGT_USER
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        INSERT INTO TB_MNG_SRVC_NTCN_TRGT_USER
+        (SRVC_NTCN_ID, USER_ID)
+        VALUES
+        <foreach collection="alarmEventTargetUserManageVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.userId})
+        </foreach>;
+
+        /* 알람(이벤트) 기간을 삭제/등록한다. */
+        DELETE FROM TB_MNG_SRVC_NTCN_DOW
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        INSERT INTO TB_MNG_SRVC_NTCN_DOW
+        (SRVC_NTCN_ID, DOW_CD)
+        VALUES
+        <foreach collection="alarmEventDowVOList" item="item" separator=",">
+            (#{srvcNtcnId}, #{item.dowCd})
+        </foreach>;
+
+        /* 알람(이벤트) url 리스트를 삭제하고 url리스트가 존재한다면 등록한다. */
+        DELETE FROM TB_MNG_SRVC_NTCN_URL
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        <if test="alarmEventUrlVOList != null and alarmEventUrlVOList.size() > 0">
+            INSERT INTO TB_MNG_SRVC_NTCN_URL
+            (SRVC_NTCN_ID, URL)
+            VALUES
+            <foreach collection="alarmEventUrlVOList" item="item" separator=",">
+                (#{srvcNtcnId}, #{item.url})
+            </foreach>
+        </if>
+    </update>
+
+    <!-- 알람(이벤트)을 삭제한다. -->
+    <update id="deleteAlarmEvent" parameterType="AlarmEventManageVO">
+        /* alarmEventManageMapper.xml deleteAlarmEvent */
+        UPDATE TB_MNG_SRVC_NTCN_INFO
+        SET USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{loginUserId}
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId};
+
+        UPDATE TB_MNG_SRVC_NTCN_CND
+        SET USE_YN = 'N'
+        WHERE SRVC_NTCN_ID = #{srvcNtcnId}
+    </update>
+
+    <!-- 알람(이벤트) 목록을 삭제한다. -->
+    <update id="deleteAlarmEventList" parameterType="list">
+        /* alarmEventManageMapper.xml deleteAlarmEventList */
+        UPDATE TB_MNG_SRVC_NTCN_INFO
+        SET USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{list[0].loginUserId}
+        WHERE SRVC_NTCN_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.srvcNtcnId}
+        </foreach>;
+
+        UPDATE TB_MNG_SRVC_NTCN_CND
+        SET USE_YN = 'N'
+        WHERE SRVC_NTCN_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.srvcNtcnId}
+        </foreach>
+    </update>
+
+    <!-- 알람(이벤트) 발생 이력 목록을 조회한다. -->
+    <select id="selectAlarmEventHistoryList" parameterType="AlarmEventManageVO" resultType="NtcnInfoVO">
+        /* alarmEventManageMapper.xml selectAlarmEventHistoryList */
+        SELECT ROW_NUMBER() OVER (ORDER BY T.REG_DT DESC) AS RNUM,
+               T.*
+        FROM
+        (
+            SELECT NT.*,
+                CC.COM_CD_NM AS SNDNG_MTHD_NM
+            FROM TB_SYS_NTCN NT
+                JOIN TB_MNG_SRVC_NTCN_INFO NI ON NT.SRVC_NTCN_ID = NI.SRVC_NTCN_ID
+                JOIN TB_SYS_USER_SRVC US ON NI.SRVC_ID = US.SRVC_ID
+                JOIN TB_SYS_COM_CD CC ON NT.SNDNG_MTHD = CC.COM_CD
+            WHERE US.USER_ID = #{loginUserId}
+                <if test="srvcNtcnId != null and srvcNtcnId != ''">
+                    AND NT.SRVC_NTCN_ID = #{srvcNtcnId}
+                </if>
+        ) AS T
+    </select>
+
+    <!-- 최근 발생한 알람(이벤트) 이력 5개를 조회한다. -->
+    <select id="selectTop5RecentAlarmEventHistoryList" parameterType="AlarmEventManageVO" resultType="NtcnInfoVO">
+        /* alarmEventManageMapper.xml selectTop5RecentAlarmEventHistoryList */
+        SELECT NT.*
+        FROM TB_SYS_NTCN NT
+            JOIN TB_MNG_SRVC_NTCN_INFO NI ON NT.SRVC_NTCN_ID = NI.SRVC_NTCN_ID
+            JOIN TB_MNG_SRVC_INFO SI ON NI.SRVC_ID = SI.SRVC_ID
+            JOIN TB_SYS_USER_SRVC US ON NI.SRVC_ID = US.SRVC_ID
+        WHERE NT.USE_YN = 'Y'
+            AND NI.USE_YN = 'Y'
+            AND US.USER_ID = #{loginUserId}
+            <if test="srvcId != null and srvcId != ''">
+                AND SI.SRVC_ID = #{srvcId}
+            </if>
+            /* 발송방법으로 검색한다. */
+            <if test="searchKeyword != null and searchKeyword != ''">
+                AND NT.SNDNG_MTHD = #{searchKeyword}
+            </if>
+        ORDER BY NT.REG_DT DESC LIMIT 5
+    </select>
+
+</mapper>

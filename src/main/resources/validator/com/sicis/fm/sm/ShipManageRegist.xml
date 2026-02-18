@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+		<form name="shipManageVO">
+			<field property="shipSeq" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shipSeq" />
+        		<arg1 key="50" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>50</var-value>
+				</var>
+			</field>
+			<field property="shpnbr" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shpnbr" />
+        		<arg1 key="50" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>50</var-value>
+				</var>
+			</field>
+			<field property="shipNm" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shipNm" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="shipTypeCode" depends="required">
+        		<arg0 key="fm.sm.shipManage.shipTypeCode" />
+			</field>
+			<field property="shipKndCode" depends="required">
+        		<arg0 key="fm.sm.shipManage.shipKndCode" />
+			</field>
+			<field property="shipWt" depends="maxlength, integer">
+        		<arg0 key="fm.sm.shipManage.shipWt" />
+        		<arg1 key="5" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>5</var-value>
+				</var>
+			</field>
+			<field property="shipLt" depends="maxlength, integer">
+        		<arg0 key="fm.sm.shipManage.shipLt" />
+        		<arg1 key="5" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>5</var-value>
+				</var>
+			</field>
+			<field property="shipBt" depends="maxlength, integer">
+        		<arg0 key="fm.sm.shipManage.shipBt" />
+        		<arg1 key="5" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>5</var-value>
+				</var>
+			</field>
+			<field property="shipDp" depends="maxlength, integer">
+        		<arg0 key="fm.sm.shipManage.shipDp" />
+        		<arg1 key="5" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>5</var-value>
+				</var>
+			</field>
+			<field property="embrkPsncpa" depends="required, maxlength, integer">
+        		<arg0 key="fm.sm.shipManage.embrkPsncpa" />
+        		<arg1 key="5" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>5</var-value>
+				</var>
+			</field>
+			<field property="shipEntrpsNm" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shipEntrpsNm" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="shipRprsntvNm" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shipRprsntvNm" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="shipEntrpsCttpc" depends="required, maxlength">
+        		<arg0 key="fm.sm.shipManage.shipEntrpsCttpc" />
+        		<arg1 key="13" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>13</var-value>
+				</var>
+			</field>
+			<field property="prsecValidBeginDe" depends="required, date">
+        		<arg0 key="fm.sm.shipManage.prsecValidBeginDe" />
+        		<arg1 key="datePatternStrict"/>
+        		<var>
+					<var-name>datePatternStrict</var-name>
+					<var-value>yyyy-MM-dd</var-value>
+				</var>
+			</field>
+			<field property="prsecValidEndDe" depends="required, date">
+        		<arg0 key="fm.sm.shipManage.prsecValidEndDe" />
+        		<arg1 key="datePatternStrict"/>
+        		<var>
+					<var-name>datePatternStrict</var-name>
+					<var-value>yyyy-MM-dd</var-value>
+				</var>
+			</field>
+			<field property="manageMthCn" depends="maxlength">
+        		<arg0 key="fm.sm.shipManage.manageMthCn" />
+        		<arg1 key="1000" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>600</var-value>
+				</var>
+			</field>
+			<field property="rm" depends="maxlength">
+        		<arg0 key="fm.sm.shipManage.rm" />
+        		<arg1 key="1500" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>1500</var-value>
+				</var>
+			</field>
+		</form>
+    </formset>
+
+</form-validation>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.cnt.CntMapper">
+
+    <select id="selectCntList" resultType="CntDVO">
+        SELECT
+            ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            li,
+            `or`,
+            disr
+        FROM cnt
+    </select>
+
+    <select id="selectCnt" parameterType="egovMap" resultType="CntDVO">
+        SELECT ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            li,
+            `or`,
+            disr
+        FROM cnt
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertCnt" parameterType="CntDVO">
+        INSERT INTO cnt
+        (
+            ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            li,
+            `or`,
+            disr
+        )
+        VALUES
+        (
+            #{ri},
+            #{cr},
+            #{mni},
+            #{mbs},
+            #{mia},
+            #{cni},
+            #{cbs},
+            #{li},
+            #{or},
+            #{disr}
+        )
+    </insert>
+
+    <update id="updateCnt" parameterType="CntDVO">
+        UPDATE cnt
+        SET cr = #{cr},
+            mni = #{mni},
+            mbs = #{mbs},
+            mia = #{mia},
+            cni = #{cni},
+            cbs = #{cbs},
+            li = #{li},
+            `or` = #{or},
+            disr = #{disr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteCnt" parameterType="CntDVO">
+        DELETE FROM cnt
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

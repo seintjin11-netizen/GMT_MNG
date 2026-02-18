@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.am.mapper.SystemHistoryMapper">
+
+    <!-- 시스템 로그를 등록한다. -->
+    <insert id="insertSysHistory" parameterType="hashMap">
+        /* mapper-systemHistory.xml insertSysHistory */
+        INSERT INTO TB_SYS_SYS_HSTRY (
+        HSTRY_ID
+        , INST_CD
+        , DMND_DT
+        , SRVC_URL
+        , SRVC_NM
+        , MTHD_NM
+        , PRCS_SE_CD
+        , PRCS_HR
+        , PRCS_TRGT
+        , REG_IP
+        , REG_DT
+        , REG_ID
+        ) VALUES (
+        #{hstryId}
+        , #{instCd}
+        , SYSDATE()
+        , #{srvcUrl}
+        , #{srvcNm}
+        , #{mthdNm}
+        , #{prcsSeCd}
+        , #{prcsHr}
+        , #{prcsTrgt}
+        , #{regIp}
+        , SYSDATE()
+        , #{regId}
+        )
+    </insert>
+
+    <!--  시스템 로그 목록을 조회한다.  -->
+    <select id="selectSystemHistoryList" parameterType="HistoryVO" resultType="HistoryVO">
+        /* mapper-systemHistory.xml selectSystemHistoryList */
+        SELECT T.RNUM,
+        T.HSTRY_ID,
+        T.INST_CD,
+        T.DMND_DT,
+        T.SRVC_URL,
+        T.SRVC_NM,
+        T.MTHD_NM,
+        GET_CODE_NAME('PRCS_SE_CD', T.PRCS_SE_CD) AS PRCS_SE_CD,
+        T.PRCS_HR,
+        T.PRCS_TRGT,
+        T.REG_IP,
+        T.REG_DT,
+        T.REG_ID
+        FROM (SELECT SH.*,
+                ROW_NUMBER() over (ORDER BY SH.DMND_DT DESC, SH.REG_DT DESC) AS RNUM
+                FROM TB_SYS_SYS_HSTRY SH
+                WHERE 1 = 1
+                <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                    AND DATE(SH.DMND_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+                </if>
+                <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                    AND DATE(SH.DMND_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+                </if>
+        ) AS T
+        WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!--  시스템 로그 목록 개수를 조회한다.  -->
+    <select id="selectSystemHistoryListCnt" parameterType="HistoryVO" resultType="int">
+        /* mapper-systemHistory.xml selectSystemHistoryListCnt */
+        SELECT COUNT(SH.HSTRY_ID)
+        FROM TB_SYS_SYS_HSTRY SH
+        WHERE 1 = 1
+        <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+            AND DATE(SH.DMND_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+        </if>
+        <if test="searchEndRegDt != null and searchEndRegDt != ''">
+            AND DATE(SH.DMND_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+        </if>
+    </select>
+
+    <!-- 서비스별 호출 횟수를 조회한다. -->
+    <select id="selectSystemHistoryCountList" parameterType="HistoryVO" resultType="HistoryVO">
+        /* mapper-systemHistory.xml selectSystemHistoryCountList */
+        SELECT SRVC_URL, SRVC_NM, COUNT(HSTRY_ID) AS CNT
+        FROM TB_SYS_SYS_HSTRY
+        WHERE 1 = 1
+        <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+            AND DATE(DMND_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+        </if>
+        <if test="searchEndRegDt != null and searchEndRegDt != ''">
+            AND DATE(DMND_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+        </if>
+        GROUP BY SRVC_NM
+        ORDER BY CNT;
+    </select>
+
+    <!-- 시스템 로그 목록을 엑셀 다운로드 유틸 파라미터 형식에 맞게 조회한다. -->
+    <select id="selectSystemHistoryListExcel" parameterType="HistoryVO" resultType="EgovMap">
+        /* mapper-systemHistory.xml selectSystemHistoryListExcel */
+        SELECT *
+        FROM TB_SYS_SYS_HSTRY
+        WHERE 1 = 1
+        <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+            AND DATE(DMND_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+        </if>
+        <if test="searchEndRegDt != null and searchEndRegDt != ''">
+            AND DATE(DMND_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+        </if>
+        ORDER BY DMND_DT DESC, REG_DT DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+		<form name="userManageVO">
+			<field property="userId" depends="required, maxlength">
+        		<arg0 key="cm.um.userManage.userId" />
+        		<arg1 key="10" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="userNm" depends="required, maxlength">
+        		<arg0 key="이름" />
+        		<arg1 key="10" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>10</var-value>
+				</var>
+			</field>
+			<field property="authorCode" depends="required">
+        		<arg0 key="cm.um.userManage.authorCode" />
+			</field>
+			<field property="orgCode" depends="required">
+        		<arg0 key="소속지방청" />
+			</field>
+			<field property="cttpc" depends="required, maxlength">
+        		<arg0 key="cm.um.userManage.cttpc" />
+        		<arg1 key="13" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>13</var-value>
+				</var>
+			</field>
+			<field property="email" depends="required, maxlength, email">
+        		<arg0 key="cm.um.userManage.email" />
+        		<arg1 key="50" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>50</var-value>
+				</var>
+			</field>
+			<field property="regSts" depends="required">
+        		<arg0 key="계정 상태" />
+			</field>
+		</form>
+    </formset>
+
+</form-validation>

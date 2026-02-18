@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.cc.bp.mapper.MeasurementDataManageMapper">
+
+    <!-- 측정데이터를 저장한다. -->
+    <insert id="saveMeasurementData" parameterType="MeasurementDataManageVO">
+        /* measurementDataManageMapper.xml saveMeasurementData */
+        <selectKey resultType="String" keyProperty="msrmtDataId" order="BEFORE">
+            SELECT CONCAT('MSRMTDATA', LPAD(NEXTVAL(TB_MNG_MSRMT_DATA_SEQ), 11, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_MSRMT_DATA
+        (
+         MSRMT_DATA_ID,
+         DVC_ID,
+         RI,
+         MSRMT_VL,
+         CRCT_KND,
+         CRCT_APLCN_VL,
+         MSRMT_DATA_DSBLTY_YN,
+         USE_YN,
+         REG_DT,
+         REG_ID,
+         MDFCN_DT,
+         MDFCN_ID
+        ) VALUES (
+         #{msrmtDataId},
+         #{dvcId},
+         #{ri},
+         #{msrmtVl},
+         #{crctKnd},
+         #{crctAplcnVl},
+         'N',
+         'Y',
+         now(),
+         'SYSTEM',
+         now(),
+         'SYSTEM'
+        )
+    </insert>
+
+</mapper>

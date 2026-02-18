@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.mms.MmsMapper">
+
+    <select id="selectMmsList" resultType="MmsDVO">
+        SELECT
+            ri,
+            sid,
+            soid,
+            stid,
+            asd,
+            osd,
+            sst,
+            cr
+        FROM mms
+    </select>
+
+    <select id="selectMms" parameterType="egovMap" resultType="MmsDVO">
+        SELECT ri,
+            sid,
+            soid,
+            stid,
+            asd,
+            osd,
+            sst,
+            cr
+        FROM mms
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertMms" parameterType="MmsDVO">
+        INSERT INTO mms
+        (
+            ri,
+            sid,
+            soid,
+            stid,
+            asd,
+            osd,
+            sst,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{sid},
+            #{soid},
+            #{stid},
+            #{asd},
+            #{osd},
+            #{sst},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateMms" parameterType="MmsDVO">
+        UPDATE mms
+        SET sid = #{sid},
+            soid = #{soid},
+            stid = #{stid},
+            asd = #{asd},
+            osd = #{osd},
+            sst = #{sst},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteMms" parameterType="MmsDVO">
+        DELETE FROM mms
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+		<form name="fcltsRescVO">
+			<field property="rescSeq" depends="required, maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.rescSeq" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="rescNm" depends="required, maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.rescNm" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="rescMakr" depends="maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.makr" />
+        		<arg1 key="80" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>80</var-value>
+				</var>
+			</field>
+			<field property="mtrqlt" depends="maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.mtrqlt" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="buoyancy" depends="maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.buoyancy" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="permWt" depends="maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.permWt" />
+        		<arg1 key="15" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>15</var-value>
+				</var>
+			</field>
+			<field property="rescInstlDe" depends="date">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.instlDe" />
+        		<arg1 key="datePatternStrict"/>
+        		<var>
+					<var-name>datePatternStrict</var-name>
+					<var-value>yyyy-MM-dd</var-value>
+				</var>
+			</field>
+			<field property="rm" depends="maxlength">
+        		<arg0 key="fm.fs.fcltsStdrInfoManage.rm" />
+        		<arg1 key="1500" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>1500</var-value>
+				</var>
+			</field>
+		</form>
+    </formset>
+
+</form-validation>

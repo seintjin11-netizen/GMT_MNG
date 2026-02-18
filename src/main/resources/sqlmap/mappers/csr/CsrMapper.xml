@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.csr.CsrMapper">
+
+    <select id="selectCsrList" resultType="CsrDVO">
+        SELECT
+            ri,
+            cst,
+            poa,
+            cb,
+            csi,
+            mei,
+            tri,
+            rr,
+            nl,
+            srv
+        FROM csr
+    </select>
+
+    <select id="selectCsr" parameterType="egovMap" resultType="CsrDVO">
+        SELECT ri,
+            cst,
+            poa,
+            cb,
+            csi,
+            mei,
+            tri,
+            rr,
+            nl,
+            srv
+        FROM csr
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertCsr" parameterType="CsrDVO">
+        INSERT INTO csr
+        (
+            ri,
+            cst,
+            poa,
+            cb,
+            csi,
+            mei,
+            tri,
+            rr,
+            nl,
+            srv
+        )
+        VALUES
+        (
+            #{ri},
+            #{cst},
+            #{poa},
+            #{cb},
+            #{csi},
+            #{mei},
+            #{tri},
+            #{rr},
+            #{nl},
+            #{srv}
+        )
+    </insert>
+
+    <update id="updateCsr" parameterType="CsrDVO">
+        UPDATE csr
+        SET cst = #{cst},
+            poa = #{poa},
+            cb = #{cb},
+            csi = #{csi},
+            mei = #{mei},
+            tri = #{tri},
+            rr = #{rr},
+            nl = #{nl},
+            srv = #{srv}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteCsr" parameterType="CsrDVO">
+        DELETE FROM csr
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

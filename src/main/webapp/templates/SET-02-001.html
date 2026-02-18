@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>시스템관리-메뉴관리</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6 on"><span>시스템 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#" class="on">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">메뉴관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>시스템 관리</li>
+                <li>메뉴 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap menu-wrap">
+            <form class="search-form">
+              <div class="search-form-rows flex jc-start">
+                <div class="row flex w50 compact align-items-center">
+                  <div class="flex jc-start put-label">
+                    <label class="flex" for="">검색</label>
+                  </div>
+                  <div class="flex jc-start gap5">
+                    <div class="flex gap5">
+                      <select class="put-basic put-select size-100" id="">
+                        <option>전체</option>
+                        <option>-</option>
+                        <option>-</option>
+                      </select>
+                      <input type="text" class="put-basic put-txt" id="" placeholder="검색어를 입력하세요" />
+                      <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /search-form-rows -->
+            </form>
+            <!-- ./search-form -->
+
+            <div class="half-wrap">
+              <div class="cont line-box">
+                <div class="tit-wrap">
+                  <h3 class="title-lv3">메뉴구조</h3>
+                  <button type="button" class="btn btn-line-icon">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+
+                <div class="scroll-wrap">
+                  <div class="file-path">
+                    <ul class="depth1">
+                      <li>
+                        <a href="#none" class="open">
+                          <span class="name">서비스관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none" class="act">
+                              <span class="name">서비스관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">서비스통계</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">자원구성도</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <a href="#none" class="">
+                          <span class="name">기기 관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none">
+                              <span class="name">기기 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">기기 그룹 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">데이터 모델 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">데이터 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">펌웨어 관리</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <a href="#none" class="">
+                          <span class="name">장애 관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none">
+                              <span class="name">장애 현황</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <a href="#none" class="">
+                          <span class="name">보고서 관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none">
+                              <span class="name">보고서 관리</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <a href="#none" class="">
+                          <span class="name">연계 시스템 관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none">
+                              <span class="name">연계 시스템 관리</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li>
+                        <a href="#none" class="">
+                          <span class="name">시스템 관리</span>
+                        </a>
+
+                        <ul class="depth2">
+                          <li>
+                            <a href="#none">
+                              <span class="name">사용자 정보 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">메뉴 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">코드 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">Q&A 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">FAQ 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">관리자 매뉴얼 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">접속통계 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">알람(이벤트) 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">보고서 서식 관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">시스템알림관리</span>
+                            </a>
+                          </li>
+                          <li>
+                            <a href="#none">
+                              <span class="name">개인정보설정</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont gray-box">
+                <h3 class="title-lv3">메뉴 정보</h3>
+
+                <div class="input-form table-wrap mt20">
+                  <table class="grid-list-b type3">
+                    <colgroup>
+                      <col width="12%" />
+                      <col />
+                    </colgroup>
+                    <tbody>
+                      <tr class="small-pad">
+                        <th>메뉴ID</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="text" id="" class="put-basic put-txt" placeholder="" value="MENU-0000000000000001" />
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>메뉴명</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="text" id="" class="put-basic put-txt" placeholder="" value="서비스관리" />
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>메뉴설명</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="text" id="" class="put-basic put-txt" placeholder="" value="서비스 관리 하부 서비스 관리" />
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>메뉴순서</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="number" id="" class="put-basic put-number with-btn size-60" value="3" />
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>상위메뉴</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <select class="put-basic put-select size-220" id="">
+                              <option>서비스관리</option>
+                              <option>-</option>
+                              <option>-</option>
+                            </select>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>프로그램</th>
+                        <td>
+                          <div class="flex jc-start">
+                            <select class="put-basic put-select size-220" id="">
+                              <option>서비스관리</option>
+                              <option>-</option>
+                              <option>-</option>
+                            </select>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th>사용여부</th>
+                        <td>
+                          <div class="flex jc-start radio-wrap">
+                            <span>
+                              <input type="radio" name="radio4" id="radio-41" class="put-radio" checked />
+                              <label for="radio-41" class="radio-label">사용</label>
+                            </span>
+
+                            <span>
+                              <input type="radio" name="radio4" id="radio-42" class="put-radio" />
+                              <label for="radio-42" class="radio-label">미사용</label>
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="btn-wrap right gap10 mt10 mr10">
+                    <button type="button" class="btn btn-section edit">삭제</button>
+                    <button type="button" class="btn btn-section">저장</button>
+                  </div>
+                </div>
+              </div>
+              <!-- /cont -->
+            </div>
+            <!-- .cont-wrap -->
+          </div>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

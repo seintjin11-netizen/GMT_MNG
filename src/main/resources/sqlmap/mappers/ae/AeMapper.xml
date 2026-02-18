@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.ae.AeMapper">
+
+    <select id="selectAeList" resultType="AeDVO">
+        SELECT
+            ri,
+            apn,
+            api,
+            aei,
+            poa,
+            `or`,
+            rr,
+            nl,
+            csz,
+            srv
+        FROM ae
+    </select>
+
+    <select id="selectAe" parameterType="egovMap" resultType="AeDVO">
+        SELECT ri,
+            apn,
+            api,
+            aei,
+            poa,
+            `or`,
+            rr,
+            nl,
+            csz,
+            srv
+        FROM ae
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertAe" parameterType="AeDVO">
+        INSERT INTO ae
+        (
+            ri,
+            apn,
+            api,
+            aei,
+            poa,
+            `or`,
+            rr,
+            nl,
+            csz,
+            srv
+        )
+        VALUES
+        (
+            #{ri},
+            #{apn},
+            #{api},
+            #{aei},
+            #{poa},
+            #{or},
+            #{rr},
+            #{nl},
+            #{csz},
+            #{srv}
+        )
+    </insert>
+
+    <update id="updateAe" parameterType="AeDVO">
+        UPDATE ae
+        SET apn = #{apn},
+            api = #{api},
+            aei = #{aei},
+            poa = #{poa},
+            `or` = #{or},
+            rr = #{rr},
+            nl = #{nl},
+            csz = #{csz},
+            srv = #{srv}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteAe" parameterType="AeDVO">
+        DELETE FROM ae
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

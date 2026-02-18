@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>서비스관리-서비스통계(제어 실행 통계)</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1 on"><span>서비스 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#" class="on">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">서비스통계</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>서비스 관리</li>
+                <li>서비스 통계</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <form class="search-form">
+              <div class="search-form-rows flex">
+                <div class="row flex w20 align-items-center">
+                  <div class="flex jc-start put-label">
+                    <label class="flex" for="">서비스</label>
+                  </div>
+                  <div class="flex jc-start">
+                    <select class="put-basic put-select size-220" id="">
+                      <option>전체</option>
+                      <option>-</option>
+                      <option>-</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row w80 align-items-center">
+                  <div class="flex jc-start put-label">
+                    <label class="flex" for="">조회기간</label>
+                  </div>
+                  <div class="flex jc-start date-wrap gap5">
+                    <input type="date" id="" class="put-basic size-130 put-date" />
+                    <span class="put-between">~</span>
+                    <input type="date" id="" class="put-basic size-130 put-date" />
+                    <button type="button" class="btn btn-date">오늘</button>
+                    <button type="button" class="btn btn-date">1주일</button>
+                    <button type="button" class="btn btn-date">1개월</button>
+
+                    <div class="btn-wrap search-btn-wrap ml10">
+                      <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /search-form-rows -->
+            </form>
+            <!-- ./search-form -->
+
+            <div class="result-wrap">
+              <div class="chart-wrap">
+                <div class="chart-top">
+                  <h3 class="title-lv3">[서비스 전체] 제어 실행 통계</h3>
+
+                  <div class="btn-wrap gap10">
+                    <button type="button" class="btn btn-line blue">데이터 수집 통계</button>
+                    <button type="button" class="btn btn-line blue active">제어 실행 통계</button>
+                    <button type="button" class="btn btn-line blue">알람 발송 통계</button>
+                  </div>
+                </div>
+
+                <div class="chart-area">
+                  <img src="img/chart-2.png" alt="서비스전체 - 제어 실행 통계" />
+                </div>
+              </div>
+
+              <div class="result-top">
+                <div class="btn-wrap gap10">
+                  <button type="button" class="btn btn-line with-icon download">다운로드</button>
+                </div>
+
+                <div class="table-info">
+                  <div class="flex info-wrap">
+                    <h5 class="tit">보기</h5>
+                    <select class="put-basic put-select min-w110">
+                      <option>5개씩</option>
+                      <option>-</option>
+                      <option>-</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <!-- /result-top -->
+
+              <div class="grid-wrap">
+                <table class="grid-list-a">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th rowspan="2">
+                        <div class="sort-wrap">
+                          <span>서비스</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+
+                      <th colspan="4" class="col-th">제어 실행 건 수</th>
+
+                      <th rowspan="2">
+                        <div class="sort-wrap">
+                          <span>기준일</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                    </tr>
+                    <tr>
+                      <th>
+                        <div class="sort-wrap">
+                          <span>전체</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="sort-wrap">
+                          <span>성공</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="sort-wrap">
+                          <span>실행</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="sort-wrap">
+                          <span>실패</span>
+                          <div class="sort-btn-wrap">
+                            <button type="button" class="btn-icon sort asc">
+                              <i class="fa-solid fa-angle-up"></i>
+                            </button>
+                            <button type="button" class="btn-icon sort desc">
+                              <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>김천시청 센서시설</td>
+                      <td>7,613</td>
+                      <td>7,517</td>
+                      <td>96</td>
+                      <td>0</td>
+                      <td>2024-10-01</td>
+                    </tr>
+                    <tr>
+                      <td>김천시청 센서시설</td>
+                      <td>7,613</td>
+                      <td>7,517</td>
+                      <td>96</td>
+                      <td>0</td>
+                      <td>2024-10-01</td>
+                    </tr>
+                    <tr>
+                      <td>김천시청 센서시설</td>
+                      <td>7,613</td>
+                      <td>7,517</td>
+                      <td>96</td>
+                      <td>0</td>
+                      <td>2024-10-01</td>
+                    </tr>
+                    <tr>
+                      <td>김천시청 센서시설</td>
+                      <td>7,613</td>
+                      <td>7,517</td>
+                      <td>96</td>
+                      <td>0</td>
+                      <td>2024-10-01</td>
+                    </tr>
+                    <tr>
+                      <td>김천시청 센서시설</td>
+                      <td>7,613</td>
+                      <td>7,517</td>
+                      <td>96</td>
+                      <td>0</td>
+                      <td>2024-10-01</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /grid-wrap -->
+
+              <!-- pagination START -->
+              <div class="pagination">
+                <a href="#none" class="first">처음 페이지로 이동</a>
+                <a href="#none" class="prev">이전 페이지로 이동</a>
+                <a href="#none">1</a>
+                <a href="#none">2</a>
+                <a href="#none">3</a>
+                <a href="#none">4</a>
+                <a href="#none" class="on">5</a>
+                <a href="#none">6</a>
+                <a href="#none">7</a>
+                <a href="#none">8</a>
+                <a href="#none">9</a>
+                <a href="#none">10</a>
+                <a href="#none" class="next">다음 페이지로 이동</a>
+                <a href="#none" class="last">마지막 페이지로 이동</a>
+              </div>
+              <!-- /pagination END -->
+            </div>
+            <!-- /result-wrap -->
+          </div>
+          <!-- .cont-wrap -->
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

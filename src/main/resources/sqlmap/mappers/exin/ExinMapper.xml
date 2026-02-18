@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.exin.ExinMapper">
+
+    <select id="selectExinList" resultType="ExinDVO">
+        SELECT
+            pi,
+            ri,
+            exs,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn,
+            mrn,
+            crn,
+            cid,
+            tri,
+            trn
+        FROM exin
+    </select>
+
+    <select id="selectExin" parameterType="egovMap" resultType="egovMap">
+        SELECT
+            pi,
+            ri,
+            exs,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn,
+            mrn,
+            crn,
+            cid,
+            tri,
+            trn
+        FROM exin
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </select>
+
+    <select id="selectForGet" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.exs,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn,
+            a.mrn,
+            a.crn,
+            a.cid,
+            a.tri,
+            a.trn
+        FROM exin a
+        INNER JOIN lookup b ON a.ri = b.ri AND b.ty = 8
+        WHERE a.pi = #{pi}
+        AND a.ri = #{ri}
+    </select>
+
+	<select id="selectLatest" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.exs,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn,
+            a.mrn,
+            a.crn,
+            a.cid,
+            a.tri,
+            a.trn
+    	FROM
+    		(
+    			SELECT *
+    			FROM lookup
+    			WHERE pi = #{pi}
+    			AND ty = #{ty}
+    			ORDER BY ct DESC
+    			LIMIT 1
+    		) b
+    	INNER JOIN exin a ON a.pi = b.pi AND a.ri = b.ri
+    </select>
+
+    <select id="selectOldest" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.exs,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn,
+            a.mrn,
+            a.crn,
+            a.cid,
+            a.tri,
+            a.trn
+    	FROM
+    		(
+    			SELECT *
+    			FROM lookup
+    			WHERE pi = #{pi}
+    			AND ty = #{ty}
+    			ORDER BY ct ASC
+    			LIMIT 1
+    		) b
+    	INNER JOIN exin a ON a.pi = b.pi AND a.ri = b.ri
+    </select>
+
+    <insert id="insertExin" parameterType="ExinDVO">
+        INSERT INTO exin
+        (
+            pi,
+            ri,
+            exs,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn,
+            mrn,
+            crn,
+            cid,
+            tri,
+            trn
+        )
+        VALUES
+        (
+            #{pi},
+            #{ri},
+            #{exs},
+            #{exra},
+            #{exe},
+            #{ext},
+            #{exm},
+            #{exf},
+            #{exy},
+            #{exn},
+            #{mrn},
+            #{crn},
+            #{cid},
+            #{tri},
+            #{trn}
+        )
+    </insert>
+
+    <update id="updateExin" parameterType="egovMap">
+        UPDATE exin
+        SET
+        <set>
+            <if test="exs != null and exs != ''">
+                exs = #{exs}
+            </if>
+            <if test="exra != null and exra != ''">
+                exra = #{exra}
+            </if>
+            <if test="exe != null and exe != ''">
+                exe = #{exe}
+            </if>
+            <if test="ext != null and ext != ''">
+                ext = #{ext}
+            </if>
+            <if test="exm != null and exm != ''">
+                exm = #{exm}
+            </if>
+            <if test="exf != null and exf != ''">
+                exf = #{exf}
+            </if>
+            <if test="exy != null and exy != ''">
+                exy = #{exy}
+            </if>
+            <if test="exn != null and exn != ''">
+                exn = #{exn}
+            </if>
+            <if test="mrn != null and mrn != ''">
+                mrn = #{mrn}
+            </if>
+            <if test="crn != null and crn != ''">
+                crn = #{crn}
+            </if>
+            <if test="cid != null and cid != ''">
+                cid = #{cid}
+            </if>
+            <if test="tri != null and tri != ''">
+                tri = #{tri}
+            </if>
+            <if test="trn != null and trn != ''">
+                trn = #{trn}
+            </if>
+        </set>
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </update>
+
+    <delete id="deleteExin" parameterType="ExinDVO">
+        DELETE FROM exin
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </delete>
+
+</mapper>

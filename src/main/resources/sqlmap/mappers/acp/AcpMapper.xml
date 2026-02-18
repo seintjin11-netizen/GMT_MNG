@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.acp.AcpMapper">
+
+    <select id="selectAcpList" resultType="AcpDVO">
+        SELECT
+            ri,
+            pv,
+            pvs
+        FROM acp
+    </select>
+
+    <select id="selectAcp" parameterType="egovMap" resultType="AcpDVO">
+        SELECT
+        	ri,
+            pv,
+            pvs
+        FROM acp
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertAcp" parameterType="AcpDVO">
+        INSERT INTO acp
+        (
+            ri,
+            pv,
+            pvs
+        )
+        VALUES
+        (
+            #{ri},
+            #{pv},
+            #{pvs}
+        )
+    </insert>
+
+    <update id="updateAcp" parameterType="AcpDVO">
+        UPDATE acp
+        SET pv = #{pv},
+            pvs = #{pvs}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteAcp" parameterType="AcpDVO">
+        DELETE FROM acp
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

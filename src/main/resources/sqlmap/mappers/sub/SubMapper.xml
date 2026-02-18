@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.sub.SubMapper">
+
+    <select id="selectSubList" resultType="SubDVO">
+        SELECT
+            ri,
+            pi,
+            enc,
+            exc,
+            nu,
+            gpi,
+            nfu,
+            bn,
+            rl,
+            psn,
+            pn,
+            nsp,
+            ln,
+            nct,
+            nec,
+            cr,
+            su
+        FROM sub
+    </select>
+
+    <select id="selectSub" parameterType="egovMap" resultType="SubDVO">
+        SELECT ri,
+            pi,
+            enc,
+            exc,
+            nu,
+            gpi,
+            nfu,
+            bn,
+            rl,
+            psn,
+            pn,
+            nsp,
+            ln,
+            nct,
+            nec,
+            cr,
+            su
+        FROM sub
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertSub" parameterType="SubDVO">
+        INSERT INTO sub
+        (
+            ri,
+            pi,
+            enc,
+            exc,
+            nu,
+            gpi,
+            nfu,
+            bn,
+            rl,
+            psn,
+            pn,
+            nsp,
+            ln,
+            nct,
+            nec,
+            cr,
+            su
+        )
+        VALUES
+        (
+            #{ri},
+            #{pi},
+            #{enc},
+            #{exc},
+            #{nu},
+            #{gpi},
+            #{nfu},
+            #{bn},
+            #{rl},
+            #{psn},
+            #{pn},
+            #{nsp},
+            #{ln},
+            #{nct},
+            #{nec},
+            #{cr},
+            #{su}
+        )
+    </insert>
+
+    <update id="updateSub" parameterType="SubDVO">
+        UPDATE sub
+        SET pi = #{pi},
+            enc = #{enc},
+            exc = #{exc},
+            nu = #{nu},
+            gpi = #{gpi},
+            nfu = #{nfu},
+            bn = #{bn},
+            rl = #{rl},
+            psn = #{psn},
+            pn = #{pn},
+            nsp = #{nsp},
+            ln = #{ln},
+            nct = #{nct},
+            nec = #{nec},
+            cr = #{cr},
+            su = #{su}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteSub" parameterType="SubDVO">
+        DELETE FROM sub
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

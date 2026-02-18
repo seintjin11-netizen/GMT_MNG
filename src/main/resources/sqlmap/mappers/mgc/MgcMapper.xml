@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.mgc.MgcMapper">
+
+    <select id="selectMgcList" resultType="MgcDVO">
+        SELECT
+            pi,
+            ri,
+            cmt,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn
+        FROM mgc
+    </select>
+
+    <select id="selectMgc" parameterType="egovMap" resultType="egovMap">
+        SELECT
+            pi,
+            ri,
+            cmt,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn
+        FROM mgc
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </select>
+
+	<select id="selectForGet" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.cmt,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn
+        FROM mgc a
+        INNER JOIN lookup b ON a.ri = b.ri AND b.ty = 12
+        WHERE a.pi = #{pi}
+        AND a.ri = #{ri}
+    </select>
+
+	<select id="selectLatest" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.cmt,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn
+    	FROM
+    		(
+    			SELECT *
+    			FROM lookup
+    			WHERE pi = #{pi}
+    			AND ty = #{ty}
+    			ORDER BY ct DESC
+    			LIMIT 1
+    		) b
+    	INNER JOIN mgc a ON a.pi = b.pi AND a.ri = b.ri
+    </select>
+
+    <select id="selectOldest" parameterType="egovMap" resultType="egovMap">
+    	SELECT
+    		b.spi AS pi,
+    		b.sri AS ri,
+    		b.ty,
+    		b.ct,
+    		b.st,
+    		b.rn,
+    		b.lt,
+    		b.et,
+    		b.lbl,
+            a.cmt,
+            a.exra,
+            a.exe,
+            a.ext,
+            a.exm,
+            a.exf,
+            a.exy,
+            a.exn
+    	FROM
+    		(
+    			SELECT *
+    			FROM lookup
+    			WHERE pi = #{pi}
+    			AND ty = #{ty}
+    			ORDER BY ct ASC
+    			LIMIT 1
+    		) b
+    	INNER JOIN mgc a ON a.pi = b.pi AND a.ri = b.ri
+    </select>
+
+    <insert id="insertMgc" parameterType="MgcDVO">
+        INSERT INTO mgc
+        (
+            pi,
+            ri,
+            cmt,
+            exra,
+            exe,
+            ext,
+            exm,
+            exf,
+            exy,
+            exn
+        )
+        VALUES
+        (
+            #{pi},
+            #{ri},
+            #{cmt},
+            #{exra},
+            #{exe},
+            #{ext},
+            #{exm},
+            #{exf},
+            #{exy},
+            #{exn}
+        )
+    </insert>
+
+    <update id="updateMgc" parameterType="egovMap">
+        UPDATE mgc
+        SET
+        <set>
+            <if test="cmt != null and cmt != ''">
+                cmt = #{cmt}
+            </if>
+            <if test="exra != null and exra != ''">
+                exra = #{exra}
+            </if>
+            <if test="exe != null and exe != ''">
+                exe = #{exe}
+            </if>
+            <if test="ext != null and ext != ''">
+                ext = #{ext}
+            </if>
+            <if test="exm != null and exm != ''">
+                exm = #{exm}
+            </if>
+            <if test="exf != null and exf != ''">
+                exf = #{exf}
+            </if>
+            <if test="exy != null and exy != ''">
+                exy = #{exy}
+            </if>
+            <if test="exn != null and exn != ''">
+                exn = #{exn}
+            </if>
+        </set>
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </update>
+
+    <delete id="deleteMgc" parameterType="MgcDVO">
+        DELETE FROM mgc
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </delete>
+
+</mapper>

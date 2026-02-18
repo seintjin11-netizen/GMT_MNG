@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ic.rn.mapper.NtcnManageMapper">
+
+    <!-- 전송되지 않은(예약 혹은 수신 제한 기간 이후) 알림 목록을 조회한다. -->
+    <select id="selectPendingNtcnList" parameterType="NtcnVO" resultType="NtcnVO">
+        /* ntcnManageMapper.xml selectPendingNtcnList */
+        SELECT *
+        FROM TB_SYS_SNDNG_RSLT_CN
+        WHERE SNDNG_YN = 'N'
+            AND SNDNG_DT <![CDATA[<=]]> #{sndngDt}
+            AND SNDNG_MTHD = #{sndngMthd}
+    </select>
+
+    <!-- 사용자가 수신한 시스템 알림 목록을 조회한다. -->
+    <select id="selectSysNtcnList" parameterType="NtcnVO" resultType="NtcnVO">
+        /* ntcnManageMapper.xml selectSysNtcnList */
+        SELECT *
+        FROM TB_SYS_SNDNG_RSLT_CN RC
+        WHERE RC.USER_ID = #{userId}
+            AND RC.SNDNG_MTHD = #{sndngMthd}
+            AND RC.DEL_YN = 'N'
+            AND RC.SNDNG_DT <![CDATA[<=]]> NOW()
+        ORDER BY RC.SNDNG_DT DESC
+    </select>
+
+    <!-- 사용자가 수신한 시스템 알림 목록 중 읽지 않은 알림의 개수를 조회한다. -->
+    <select id="selectUnreadSysNtcnListCnt" parameterType="NtcnVO" resultType="int">
+        /* ntcnManageMapper.xml selectUnreadSysNtcnListCnt */
+        SELECT COUNT(*)
+        FROM TB_SYS_SNDNG_RSLT_CN RC
+        WHERE RC.USER_ID = #{userId}
+            AND RC.SNDNG_MTHD = #{sndngMthd}
+            AND RC.DEL_YN = 'N'
+            AND RC.SNDNG_DT <![CDATA[<=]]> NOW()
+            AND RC.IDNTY_YN = 'N'
+    </select>
+
+    <!-- 시스템 알림의 읽음 상태를 변경한다. -->
+    <update id="updateReadSysNtcn" parameterType="NtcnVO">
+        /* ntcnManageMapper.xml updateReadSysNtcn */
+        UPDATE TB_SYS_SNDNG_RSLT_CN
+        SET IDNTY_YN = 'Y'
+        WHERE SNDNG_INNB = #{sndngInnb}
+    </update>
+
+    <!-- 시스템 알림을 삭제한다. -->
+    <update id="deleteSysNtcn" parameterType="NtcnVO">
+        /* ntcnManageMapper.xml deleteSysNtcn */
+        UPDATE TB_SYS_SNDNG_RSLT_CN
+        SET DEL_YN = 'Y'
+        WHERE SNDNG_INNB = #{sndngInnb}
+    </update>
+
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ic.ps.mapper.DeviceStatusMapper">
+
+    <!-- 전체 / 특정 서비스의 기기 현황 정보를 조회한다. -->
+    <select id="selectServiceDeviceStatus" parameterType="DeviceStatusVO" resultType="DeviceStatusVO">
+        /* deviceStatusMapper.xml selectServiceDeviceStatus */
+        SELECT
+        SI.SRVC_ID,
+        SI.RI AS SRVC_RI,
+        COUNT(CASE WHEN DI.USE_YN = 'Y' THEN 1 END) AS DVC_COUNT,
+        COUNT(CASE WHEN DI.REG_DT >= DATE_SUB(NOW(), INTERVAL 30 DAY) THEN 1 END) AS REG_LAST_30DAYS,
+        COUNT(CASE WHEN DI.DVC_ACTVTN_CHG_DT >= DATE_SUB(NOW(), INTERVAL 30 DAY) AND DI.DVC_ACTVTN_YN = 'Y' THEN 1 END) AS ACTIVATED_LAST_30DAYS,
+        COUNT(CASE WHEN DI.USE_YN = 'N' AND DI.MDFCN_DT <![CDATA[>=]]> DATE_SUB(NOW(), INTERVAL 30 DAY) THEN 1 END) AS DEL_LAST_30DAYS,
+        COUNT(CASE WHEN STR_TO_DATE(DI.DVC_EXPRY_YMD, '%Y%m%d') <![CDATA[<]]> NOW() THEN 1 END) AS EXPIRED,
+        COUNT(CASE WHEN STR_TO_DATE(DI.DVC_EXPRY_YMD, '%Y%m%d') BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL 30 DAY) THEN 1 END) AS EXPRY_WITHIN_30DAYS,
+        COUNT(CASE WHEN DI.DVC_ACTVTN_YN = 'Y' AND DI.USE_YN = 'Y' THEN 1 END) AS ACTIVATED,
+        COUNT(CASE WHEN DI.DVC_ACTVTN_YN = 'N' AND DI.USE_YN = 'Y' THEN 1 END) AS DEACTIVATED,
+        COUNT(CASE WHEN DI.CYCL_RPT_STTS = 'Y' AND DI.USE_YN = 'Y' THEN 1 END) AS PRD_RPT_NORMAL,
+        COUNT(CASE WHEN DI.CYCL_RPT_STTS = 'N' AND DI.USE_YN = 'Y' THEN 1 END) AS PRD_RPT_ABNORMAL
+        FROM TB_SYS_USER_SRVC US
+            JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID
+            LEFT JOIN TB_MNG_DVC_INFO DI ON US.SRVC_ID = DI.SRVC_ID
+        WHERE US.USER_ID = #{loginUserId}
+        <if test="srvcRi != '' and srvcRi != null">
+            AND SI.RI = #{srvcRi}
+        GROUP BY DI.SRVC_ID
+        </if>
+    </select>
+
+</mapper>

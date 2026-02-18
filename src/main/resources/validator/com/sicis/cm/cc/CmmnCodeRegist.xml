@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+		<form name="cmmnCodeVO">
+			<field property="grpCd" depends="required, maxlength">
+        		<arg0 key="cm.cc.cmmnCode.grpCd" />
+        		<arg1 key="20" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>20</var-value>
+				</var>
+			</field>
+			<field property="grpCdNm" depends="required, maxlength">
+        		<arg0 key="cm.cc.cmmnCode.grpCdNm" />
+        		<arg1 key="30" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>30</var-value>
+				</var>
+			</field>
+			<field property="cmmnCd" depends="required, maxlength">
+        		<arg0 key="cm.cc.cmmnCode.cmmnCd" />
+        		<arg1 key="20" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>20</var-value>
+				</var>
+			</field>
+			<field property="cmmnCdNm" depends="required, maxlength">
+        		<arg0 key="cm.cc.cmmnCode.cmmnCdNm" />
+        		<arg1 key="30" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>30</var-value>
+				</var>
+			</field>
+			<field property="sortSn" depends="required, integer">
+        		<arg0 key="cm.cc.cmmnCode.sortSn" />
+        		<arg1 key="2" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>2</var-value>
+				</var>
+			</field>
+			<field property="cdDtls" depends="maxlength">
+        		<arg0 key="cm.cc.cmmnCode.cdDtls" />
+        		<arg1 key="500" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>500</var-value>
+				</var>
+			</field>
+			<field property="etcVl" depends="maxlength">
+        		<arg0 key="cm.cc.cmmnCode.etcVl" />
+        		<arg1 key="100" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>100</var-value>
+				</var>
+			</field>
+		</form>
+    </formset>
+
+</form-validation>

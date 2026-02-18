@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>서비스관리-서비스관리 상세</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1 on"><span>서비스 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#" class="on">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">서비스관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>서비스 관리</li>
+                <li>서비스 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <h2 class="title-lv2">김천시청 센서시설</h2>
+
+            <div class="detail-cont">
+              <div class="cont">
+                <h3 class="title-lv3">기본정보</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>서비스 ID</th>
+                      <td>eduSOSTTrackingPC</td>
+                      <th>서비스 이름</th>
+                      <td>김천시청 조리실 환기 시설물 모니터링 관제</td>
+                      <th>서비스 상태</th>
+                      <td><span class="legend normal">사용중</span></td>
+                    </tr>
+                    <tr>
+                      <th>데이터 수집 주기</th>
+                      <td>김천시청 조리실 환기 시설물 모니터링 관제</td>
+                      <th>서비스 접근 URI</th>
+                      <td>/~/CB00004/hipSOSTTrackingPC</td>
+                      <th></th>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <th>생성 날짜</th>
+                      <td>2024-15-45 14:11:22</td>
+                      <th>수정 날짜</th>
+                      <td>2024-15-45 14:11:22</td>
+                      <th></th>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">보안</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col />
+                    <col width="10%" />
+                    <col />
+                    <col width="8%" />
+                    <col />
+                    <col width="8%" />
+                    <col />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>기기 등록 정책</th>
+                      <td>Public</td>
+                      <th>Service Access Key</th>
+                      <td>S9a77247214cb86e30328e1bb28962994</td>
+                      <th>MQTT 인증 ID</th>
+                      <td>gangwon23_CB000004</td>
+                      <th>MQTT 인증 키</th>
+                      <td>PW6a4Ms88a3AGxOf</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">데이터 통지</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="7%" />
+                    <col />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>주기 보고</th>
+                      <td>사용</td>
+                      <th>단말등록</th>
+                      <td>미사용</td>
+                      <th>제어결과</th>
+                      <td>미사용</td>
+                      <th>Target URL</th>
+                      <td>https://106.0.2.101:20001/~/CB000004/ShipSOSTrackingP</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont cont-2">
+                <h3 class="title-lv3">접속정보</h3>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">서비스 접근 URL</h4>
+                  <table class="grid-list-b td-center">
+                    <colgroup>
+                      <col />
+                      <col />
+                      <col />
+                      <col />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <td>HTTP</td>
+                        <td>106.22.0.58</td>
+                        <td>20001</td>
+                        <td>HTTP SSL</td>
+                      </tr>
+                      <tr>
+                        <td>MQTT</td>
+                        <td>106.22.0.58</td>
+                        <td>26000</td>
+                        <td>MQTT SSL</td>
+                      </tr>
+                      <tr>
+                        <td>COAP</td>
+                        <td>106.22.0.58</td>
+                        <td>50021</td>
+                        <td>COAP SSL</td>
+                      </tr>
+                      <tr>
+                        <td>WEB SOCKET</td>
+                        <td>106.22.0.58</td>
+                        <td>50061</td>
+                        <td>WEB SOCKET SSL</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">어플리케이션 접속 정보</h4>
+                  <table class="grid-list-b td-center">
+                    <colgroup>
+                      <col />
+                      <col />
+                      <col />
+                      <col />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <td>HTTP</td>
+                        <td>106.22.0.58</td>
+                        <td>20001</td>
+                        <td>HTTP SSL</td>
+                      </tr>
+                      <tr>
+                        <td>MQTT</td>
+                        <td>106.22.0.58</td>
+                        <td>26000</td>
+                        <td>MQTT SSL</td>
+                      </tr>
+                      <tr class="blank">
+                        <td colspan="4">&nbsp;</td>
+                      </tr>
+                      <tr class="blank">
+                        <td colspan="4">&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">데이터 모델</h3>
+
+                <table class="grid-list-b td-center">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>Data Model 이름</th>
+                      <th>Container 이름</th>
+                      <th>Data Field 이름</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>cnt-default Location</td>
+                      <td>cnt-default Location</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>cnt-default Location</td>
+                      <td>cnt-default Location</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>cnt-default Location</td>
+                      <td>cnt-default Location</td>
+                      <td>-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont cont-2">
+                <h3 class="title-lv3">기기 통계</h3>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">전체 통계</h4>
+                  <div class="grid-list-c">
+                    <dl>
+                      <dt>전체</dt>
+                      <dd>101</dd>
+                      <dt><span class="legend normal">활성화</span></dt>
+                      <dd>78</dd>
+                      <dt><span class="legend not">비활성화</span></dt>
+                      <dd>2</dd>
+                      <dt><span class="legend abnormal">사용중지</span></dt>
+                      <dd>2</dd>
+                    </dl>
+                  </div>
+                </div>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">데이터 수집 건 수</h4>
+                  <div class="grid-list-c">
+                    <dl>
+                      <dt>전체</dt>
+                      <dd>62,439</dd>
+                      <dt><span class="legend success">성공</span></dt>
+                      <dd>62,122</dd>
+                      <dt><span class="legend abnormal">실패</span></dt>
+                      <dd>317</dd>
+                    </dl>
+                  </div>
+                </div>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">제어 실행 건 수</h4>
+                  <div class="grid-list-c">
+                    <dl>
+                      <dt>전체</dt>
+                      <dd>145</dd>
+                      <dt><span class="legend success">성공</span></dt>
+                      <dd>79</dd>
+                      <dt><span class="legend ing">실행중</span></dt>
+                      <dd>66</dd>
+                      <dt><span class="legend abnormal">실패</span></dt>
+                      <dd>0</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page red">삭제</button>
+            <button type="button" class="btn btn-page blue">수정</button>
+            <button type="button" class="btn btn-page gray">목록</button>
+          </div>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

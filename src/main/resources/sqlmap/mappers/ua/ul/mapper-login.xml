@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ua.ul.mapper.LoginMapper">
+
+	<select id="selectUserLogin" parameterType="LoginVO" resultType="LoginVO">
+		/* mapper-login.xml selectUserLogin */
+		SELECT
+			A.USER_ID
+			 , A.INST_CD
+		     , A.DEPT_CD
+			 , A.USER_NM
+		     , A.TELNO_ENCPT
+			 , A.EML_ADDR_ENCPT
+			 , A.LGN_FAIL_NMTM
+			 , A.LAST_LGN_DT
+			 , A.PSWD_ENCPT
+			 , DATEDIFF(SYSDATE(), A.PSWD_CHG_DT) AS PSWD_CHANGE_DD
+		     , A.USE_YN
+		     , A.REG_DT
+		     , A.REG_ID
+		     , A.MDFCN_DT
+		     , A.MDFCN_ID
+			 , A.STTS_CD
+			 ,(
+			SELECT IF(TB.CNT = 0, 'Y','N')
+			FROM (
+					 SELECT COUNT(*) AS CNT
+					 FROM TB_SYS_USER_INFO
+					 WHERE USER_ID = #{userId}
+					   AND LAST_LGN_DT > DATE_SUB(SYSDATE(), INTERVAL 6 MONTH)
+				 )TB
+		)AS INORG_NO_LOGIN_YN
+			 , (SELECT GROUP_CONCAT(REPLACE(AUTHRT_CD,'ROLE_','') SEPARATOR ',') FROM TB_SYS_USER_AUTHRT WHERE USER_ID = A.USER_ID) AS AUTHOR_CODE
+		FROM TB_SYS_USER_INFO A
+		WHERE A.USER_ID = #{userId}
+		  AND A.PSWD_ENCPT = #{pswdEncpt}
+	</select>
+
+	<update id="updateUserStts" parameterType="LoginVO">
+		/* mapper-login.xml updateUserSttsLock */
+		UPDATE TB_SYS_USER_INFO
+		SET STTS_CD = #{sttsCd},
+		    LGN_FAIL_NMTM = '0',
+		    LAST_LGN_DT = now()
+		WHERE USER_ID = #{userId}
+	</update>
+
+	<update id="updateLoginFailCnt" parameterType="LoginVO">
+		/* mapper-login.xml updateLoginFailCnt */
+		UPDATE TB_SYS_USER_INFO
+		SET LGN_FAIL_NMTM = COALESCE(LGN_FAIL_NMTM, 0) + 1
+		  , STTS_CD = IF(LGN_FAIL_NMTM >= 4, 'LOCK', STTS_CD)
+		WHERE USER_ID = #{userId }
+	</update>
+
+	<update id="updateLoginLastCntnDt" parameterType="LoginVO">
+		/* mapper-login.xml updateLoginLastCntnDt */
+		UPDATE TB_SYS_USER_INFO
+		SET LAST_LGN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			,LGN_FAIL_NMTM = 0
+		WHERE USER_ID = #{userId }
+	</update>
+
+	<select id="selectUserIdByUserInfo" parameterType="LoginVO" resultType="LoginVO">
+        /* mapper-login.xml selectUserIdByUserInfo */
+        SELECT USER_ID,
+               STTS_CD
+        FROM TB_SYS_USER_INFO
+        WHERE USE_YN = 'Y'
+          AND USER_NM = #{userNm}
+          AND TELNO_ENCPT = #{telnoEncpt}
+          AND EML_ADDR_ENCPT = #{emlAddrEncpt}
+    </select>
+
+	<select id="autoLogin" parameterType="string" resultType="LoginVO">
+		/* mapper-login.xml autoLogin */
+		SELECT
+			A.USER_ID
+			 , A.INST_CD
+			 , A.DEPT_CD
+			 , A.USER_NM
+			 , A.TELNO_ENCPT
+			 , A.EML_ADDR_ENCPT
+			 , A.LGN_FAIL_NMTM
+			 , A.LAST_LGN_DT
+			 , A.PSWD_ENCPT
+			 , DATEDIFF(SYSDATE(), A.PSWD_CHG_DT) AS PSWD_CHANGE_DD
+			 , A.USE_YN
+			 , A.REG_DT
+			 , A.REG_ID
+			 , A.MDFCN_DT
+			 , A.MDFCN_ID
+			 , A.STTS_CD
+			 ,(
+			SELECT IF(TB.CNT = 0, 'Y','N')
+			FROM (
+					 SELECT COUNT(*) AS CNT
+					 FROM TB_SYS_USER_INFO
+					 WHERE USER_ID = #{userId}
+					   AND LAST_LGN_DT > DATE_SUB(SYSDATE(), INTERVAL 6 MONTH)
+				 )TB
+		)AS INORG_NO_LOGIN_YN
+			 , (SELECT GROUP_CONCAT(REPLACE(AUTHRT_CD,'ROLE_','') SEPARATOR ',') FROM TB_SYS_USER_AUTHRT WHERE USER_ID = A.USER_ID) AS AUTHOR_CODE
+		FROM TB_SYS_USER_INFO A
+		WHERE A.USER_ID = #{userId}
+		  AND A.USE_YN = 'Y'
+	</select>
+</mapper>

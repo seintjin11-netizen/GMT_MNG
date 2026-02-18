@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.fcnt.FcntMapper">
+
+    <select id="selectFcntList" resultType="FcntDVO">
+        SELECT
+            ri,
+            cnd,
+            `lock`,
+            lvl,
+            curT0,
+            colSn,
+            powerSe,
+            sus,
+            red,
+            green,
+            blue,
+            brigs,
+            cr
+        FROM fcnt
+    </select>
+
+    <select id="selectFcnt" parameterType="egovMap" resultType="FcntDVO">
+        SELECT ri,
+            cnd,
+            `lock`,
+            lvl,
+            curT0,
+            colSn,
+            powerSe,
+            sus,
+            red,
+            green,
+            blue,
+            brigs,
+            cr
+        FROM fcnt
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertFcnt" parameterType="FcntDVO">
+        INSERT INTO fcnt
+        (
+            ri,
+            cnd,
+            `lock`,
+            lvl,
+            curT0,
+            colSn,
+            powerSe,
+            sus,
+            red,
+            green,
+            blue,
+            brigs,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{cnd},
+            #{lock},
+            #{lvl},
+            #{curT0},
+            #{colSn},
+            #{powerSe},
+            #{sus},
+            #{red},
+            #{green},
+            #{blue},
+            #{brigs},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateFcnt" parameterType="FcntDVO">
+        UPDATE fcnt
+        SET cnd = #{cnd},
+            `lock` = #{lock},
+            lvl = #{lvl},
+            curT0 = #{curT0},
+            colSn = #{colSn},
+            powerSe = #{powerSe},
+            sus = #{sus},
+            red = #{red},
+            green = #{green},
+            blue = #{blue},
+            brigs = #{brigs},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteFcnt" parameterType="FcntDVO">
+        DELETE FROM fcnt
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

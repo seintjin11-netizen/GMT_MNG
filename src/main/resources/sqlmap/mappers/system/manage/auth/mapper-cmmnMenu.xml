@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.mm.mapper.CmmnMenuMapper">
+
+	<select id="selectCmmnMenuList" parameterType="hashMap" resultType="egovMap">
+		/* mapper-cmmnMenu.xml selectCmmnMenuList */
+		<!--  SELECT
+		  	 DISTINCT A.MENU_ID
+			, A.UP_MENU_ID
+			, A.MENU_NM
+			, A.MENU_SN
+			, A.MENU_URL
+			, A.MENU_INDCT_YN
+			, LEVEL AS A_MENU_LEVEL
+		FROM TBSMMA001 A LEFT OUTER JOIN TBSMMA002 AUTH ON A.MENU_ID = AUTH.MENU_ID
+		WHERE A.DEL_YN = 'N'
+		  AND A.USE_YN = 'Y'
+	      AND LEVEL NOT IN (1)
+	      AND AUTH.AUTHOR_CODE = #{authorCode }
+	      AND AUTH.USE_YN = 'Y'
+	      START WITH A.MENU_ID = 'MENU000000'
+	      CONNECT BY PRIOR  A.MENU_ID = A.UP_MENU_ID
+	      ORDER SIBLINGS BY MENU_SN -->
+		<!-- 해당 쿼리를 view 로 묶음 // VWSMMA001-->
+		/*SELECT
+		*
+		FROM VWSMMA001 A LEFT OUTER JOIN TBSMMA002 AUTH ON A.MENU_ID = AUTH.MENU_ID
+		WHERE AUTH.AUTHOR_CODE = #{authrtCd}*/
+	</select>
+
+	<select id="selectCmmnMenuManageList" resultType="MenuVO">
+		/* mapper-cmmnMenu.xml selectCmmnMenuManageList */
+		<!-- SELECT
+		  	  A.MENU_ID
+			, A.UP_MENU_ID
+			, A.MENU_NM
+			, A.MENU_SN
+			, A.MENU_URL
+			, A.MENU_INDCT_YN
+			, A.USE_YN
+			, LISTAGG(B.AUTHOR_CODE, ',') WITHIN GROUP(ORDER BY B.AUTHOR_CODE) AS AUTHOR_CODE
+		 FROM TBSMMA001 A LEFT OUTER JOIN TBSMMA002 B ON (A.MENU_ID = B.MENU_ID)
+		WHERE A.DEL_YN = 'N'
+		GROUP BY A.MENU_ID, A.UP_MENU_ID, A.MENU_NM, A.MENU_SN, A.MENU_URL, A.MENU_INDCT_YN, A.USE_YN
+		ORDER BY A.MENU_SN -->
+		<!--SELECT
+			A.MENU_ID
+			, A.UP_MENU_ID
+			, A.MENU_NM
+			, A.MENU_SN
+			, A.MENU_URL
+			, A.MENU_INDCT_YN
+			, A.USE_YN
+		    , GROUP_CONCAT(B.AUTHOR_CODE ORDER BY B.AUTHOR_CODE SEPARATOR ',') AS AUTHOR_CODE
+		FROM TBSMMA001 A
+		LEFT OUTER JOIN TBSMMA002 B ON A.MENU_ID = B.MENU_ID
+		&lt;!&ndash; WHERE A.DEL_YN = 'N' // DEL_YN 컬럼 삭제 &ndash;&gt;
+		WHERE A.USE_YN = 'Y'
+		GROUP BY
+			A.MENU_ID
+		    ,A.UP_MENU_ID
+		    ,A.MENU_NM
+		    ,A.MENU_SN
+		    ,A.MENU_URL
+		    ,A.MENU_INDCT_YN
+		    ,A.USE_YN
+		ORDER BY A.MENU_SN
+
+		퀀한 아직
+		-->
+		SELECT
+		A.MENU_ID
+		, A.UP_MENU_ID
+		, A.MENU_NM
+		, A.MENU_SN
+		, A.MENU_URL
+		, A.MENU_INDCT_YN
+		, A.USE_YN
+		FROM TB_SYS_MENU A
+		WHERE A.USE_YN = 'Y'
+		ORDER BY A.MENU_SN
+	</select>
+
+	<select id="selectMenuDetail" parameterType="string" resultType="egovMap">
+		/* mapper-cmmnMenu.xml selectMenuDetail */
+		SELECT
+			A.MENU_ID,
+			A.UP_MENU_ID,
+			A.MENU_NM,
+			A.MENU_SN,
+			A.MENU_URL,
+			A.MENU_INDCT_YN,
+			A.USE_YN,
+			U.MENU_NM AS UP_MENU_NM,
+			GROUP_CONCAT(B.AUTHRT_CD ORDER BY B.AUTHRT_CD SEPARATOR ',') AS AUTHRT_CD
+		FROM TB_SYS_MENU A
+				 LEFT OUTER JOIN TB_SYS_MENU_AUTHRT B
+								 ON A.MENU_ID = B.MENU_ID
+				 LEFT OUTER JOIN TB_SYS_MENU U
+								 ON A.UP_MENU_ID = U.MENU_ID
+		WHERE A.USE_YN = 'Y'
+		  AND A.MENU_ID = #{menuId}
+		GROUP BY
+			A.MENU_ID,
+			A.UP_MENU_ID,
+			A.MENU_NM,
+			A.MENU_SN,
+			A.MENU_URL,
+			A.MENU_INDCT_YN,
+			A.USE_YN,
+			U.MENU_NM
+		ORDER BY A.MENU_SN
+	</select>
+
+	<select id="selectCmmnMenuId" resultType="string" parameterType="String">
+		/* mapper-cmmnMenu.xml selectCmmnMenuId */
+		<!-- SELECT 'MENU'||LPAD(NVL(MAX(REPLACE(MENU_ID, 'MENU')), 0)+1, 6, 0) AS MENU_ID
+		FROM TBSMMA001 -->
+		<!--SELECT CONCAT('MENU', LPAD(IFNULL(MAX(CAST(REPLACE(MENU_ID, 'MENU', '') AS UNSIGNED)), 0) + 1, 6, '0')) AS MENU_ID
+		FROM TBSMMA001-->
+		/*SELECT
+			CASE
+				WHEN UP_MENU_ID = 'MENU000000' THEN
+					CONCAT('MENU', LPAD(IFNULL(MAX(CAST(REPLACE(MENU_ID, 'MENU', '') AS UNSIGNED)), 0) + 100, 6, '0'))
+				ELSE
+					CONCAT('MENU', LPAD(IFNULL(
+						(SELECT MAX(CAST(REPLACE(MENU_ID, 'MENU', '') AS UNSIGNED))
+						FROM TB_SYS_MENU
+						WHERE UP_MENU_ID =  #{upMenuId}),
+					CAST(REPLACE( #{upMenuId}, 'MENU', '') AS UNSIGNED)
+				) + 1, 6, '0'))
+				END AS NEW_MENU_ID
+		FROM TB_SYS_MENU
+		WHERE UP_MENU_ID = #{upMenuId}*/
+		SELECT
+			CONCAT('MENU',IFNULL(
+				(SELECT MAX(CAST(REPLACE(MENU_ID, 'MENU', '') AS UNSIGNED))
+				FROM TB_SYS_MENU
+				WHERE UP_MENU_ID = #{upMenuId}),
+				CAST(REPLACE(#{upMenuId}, 'MENU', '') AS UNSIGNED)
+			)+
+			CASE
+				WHEN (SELECT count(*) FROM TB_SYS_MENU WHERE UP_MENU_ID = #{upMenuId}) = 0 then
+				CASE
+					WHEN SUBSTRING(#{upMenuId}, 6) = '00000000000' THEN 100000000 -- 2depth
+					WHEN SUBSTRING(#{upMenuId}, 9) = '00000000' THEN 100000 -- 3depth
+					WHEN SUBSTRING(#{upMenuId}, 12) = '00000' THEN 100 -- 4depth
+					ELSE 1
+				END
+			ELSE
+				CASE
+					WHEN SUBSTRING(#{upMenuId}, 6) = '00000000000' THEN 100000000
+					WHEN SUBSTRING(#{upMenuId}, 9) = '00000000' THEN 100000
+					WHEN SUBSTRING(#{upMenuId}, 12) = '00000' THEN 100
+					ELSE 1
+				END
+			END
+			) AS NEW_MENU_ID
+			FROM TB_SYS_MENU tmm
+		LIMIT 1
+	</select>
+
+	<select id="selectAuthMenuList" resultType="egovMap">
+		/* mapper-cmmnMenu.xml selectAuthMenuList */
+		/*SELECT
+			REPLACE(A.AUTHOR_CODE,'ROLE_','') AS AUTHOR_CODE
+			, B.MENU_URL
+		FROM TBSMMA002 A
+		INNER JOIN TBSMMA001 B ON A.MENU_ID = B.MENU_ID AND B.MENU_URL IS NOT NULL
+		WHERE A.USE_YN = 'Y'*/
+	</select>
+
+	<update id="deleteCmmnMenuList" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnMenuList */
+		UPDATE TB_SYS_MENU
+		   <!-- SET DEL_YN = 'Y' // DEL_YN 컬럼 삭제 -->
+		SET USE_YN = 'N'
+		WHERE MENU_ID IN (
+		<foreach collection="menuList" item="item" index="index" separator=",">
+			#{item}
+		</foreach>
+		)
+	</update>
+
+	<delete id="deleteCmmnAuthorRoleMapngManageList" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnAuthorRoleMapngManage */
+		<!--DELETE FROM TBCCAA004
+		 WHERE ROLE_CODE IN (
+		 	<foreach collection="menuList" item="item" index="index" separator=",">
+		 	#{item}
+		 	</foreach>
+		 )-->
+	</delete>
+
+	<delete id="deleteCmmnRoleManageList" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnRoleManage */
+		<!--DELETE FROM TBCCAA002
+		 WHERE ROLE_CODE IN (
+		 	<foreach collection="menuList" item="item" index="index" separator=",">
+		 	#{item}
+		 	</foreach>
+		 )-->
+	</delete>
+
+	<insert id="processCmmnMenu" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml processCmmnMenu */
+
+		<!--  MERGE INTO TBSMMA001 A
+			USING DUAL
+			ON (A.MENU_ID = #{menuId })
+				WHEN MATCHED THEN
+					 UPDATE SET
+						UP_MENU_ID 			= #{upMenuId }
+						, MENU_NM           = #{menuNm }
+						, MENU_SN           = #{menuSn }
+						, MENU_URL          = #{menuUrl }
+						, MENU_INDCT_YN     = #{menuIndctYn }
+						, USE_YN            = #{useYn }
+						, MDFCN_DT          = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						, MDFCN_ID          = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+				WHEN NOT MATCHED THEN
+					INSERT (
+						MENU_ID
+						, UP_MENU_ID
+						, MENU_NM
+						, MENU_SN
+						, MENU_URL
+						, MENU_INDCT_YN
+						, USE_YN
+						, DEL_YN
+						, REG_DT
+						, REG_ID
+						, MDFCN_DT
+						, MDFCN_ID
+					) VALUES (
+						 #{menuId }
+						, #{upMenuId }
+						, #{menuNm }
+						, #{menuSn }
+						, #{menuUrl }
+						, #{menuIndctYn }
+						, #{useYn }
+						, 'N'
+						, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						, #{userId }
+						, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						, #{userId }
+					) -->
+		INSERT INTO TB_SYS_MENU(
+				MENU_ID
+				, UP_MENU_ID
+				, MENU_NM
+				, MENU_SN
+				, MENU_URL
+				, MENU_INDCT_YN
+				, USE_YN
+				, REG_DT
+				, REG_ID
+				, MDFCN_DT
+				, MDFCN_ID
+				) VALUES (
+					#{menuId}
+					, #{upMenuId}
+					, #{menuNm}
+					, #{menuSn}
+					, #{menuUrl}
+					, #{menuIndctYn}
+					, 'Y'
+					, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+					, #{userId}
+					, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+					, #{userId}
+		) ON DUPLICATE KEY UPDATE
+				UP_MENU_ID         = #{upMenuId}
+				, MENU_NM          = #{menuNm}
+				, MENU_SN          = #{menuSn}
+				, MENU_URL         = #{menuUrl}
+				, MENU_INDCT_YN    = #{menuIndctYn}
+				, USE_YN           = 'Y'
+				, MDFCN_DT         = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+				, MDFCN_ID         = #{userId}
+	</insert>
+
+	<insert id="processCmmnMenuAuthorCode" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml processCmmnMenuAuthorCode */
+
+		<!--  MERGE INTO TBSMMA002 A
+		USING (
+				<foreach collection="authorList" item="item" open="" close=""  index="index" separator="UNION">
+					SELECT
+						#{menuId } AS MENU_ID
+						, #{item.authorCode} AS AUTHOR_CODE
+						, #{useYn } AS USE_YN
+						, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') AS REG_DT
+						, #{userId } AS REG_ID
+						, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') AS MDFCN_DT
+						, #{userId } AS MDFCN_ID
+					FROM DUAL
+				</foreach>
+			) T
+			ON (A.MENU_ID = T.MENU_ID
+			AND A.AUTHOR_CODE = T.AUTHOR_CODE)
+		WHEN MATCHED THEN
+		UPDATE
+			SET
+				A.USE_YN = T.USE_YN
+				, A.MDFCN_DT = T.MDFCN_DT
+				, A.MDFCN_ID = T.MDFCN_ID
+		WHEN NOT MATCHED THEN
+			INSERT (
+				MENU_ID
+				, AUTHOR_CODE
+				, USE_YN
+				, REG_DT
+				, REG_ID
+				, MDFCN_DT
+				, MDFCN_ID
+			)
+			VALUES (
+				T.MENU_ID
+				, T.AUTHOR_CODE
+				, T.USE_YN
+				, T.REG_DT
+				, T.REG_ID
+				, T.MDFCN_DT
+				, T.MDFCN_ID
+			) -->
+
+		INSERT INTO TB_SYS_MENU_AUTHRT (
+		MENU_ID
+		, AUTHRT_CD
+		, REG_DT
+		, REG_ID
+		, MDFCN_DT
+		, MDFCN_ID
+		)
+		VALUES
+		<foreach collection="authorList" item="item" index="index" separator=",">
+			(
+			#{menuId}
+			, #{item}
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			, #{userId}
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			, #{userId}
+			)
+		</foreach>
+		ON DUPLICATE KEY UPDATE
+		MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		, MDFCN_ID = #{userId}
+
+	</insert>
+
+	<insert id="processCmmnRoleManage" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml processCmmnRoleManage */
+		<!-- INSERT INTO TBCCAA002 (
+			  ROLE_CODE
+			, ROLE_NM
+			, ROLE_PTTRN
+			, ROLE_DC
+			, ROLE_TY
+			, ROLE_SN
+			, USE_YN
+			, REG_DT
+		) VALUES (
+			  #{menuId }
+			, #{menuNm }
+			, CONCAT('\\A', #{menuUrl })
+			, #{menuNm }
+			, 'url'
+			, 1
+			, #{useYn }
+			, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+		)
+		ON CONFLICT (ROLE_CODE)
+		DO UPDATE SET
+			  ROLE_NM           = EXCLUDED.ROLE_NM
+			, ROLE_PTTRN        = EXCLUDED.ROLE_PTTRN
+			, ROLE_DC           = EXCLUDED.ROLE_DC
+			, ROLE_TY           = EXCLUDED.ROLE_TY
+			, ROLE_SN           = EXCLUDED.ROLE_SN
+			, USE_YN            = EXCLUDED.USE_YN
+			, REG_DT            = EXCLUDED.REG_DT -->
+
+		/*INSERT INTO TBCCAA002 (
+		ROLE_CODE
+		, ROLE_NM
+		, ROLE_PTTRN
+		, ROLE_DC
+		, ROLE_TY
+		, ROLE_SN
+		, USE_YN
+		, REG_DT
+		) VALUES (
+		#{menuId }
+		, #{menuNm }
+		, CONCAT('\\A', #{menuUrl })
+		, #{menuNm }
+		, 'url'
+		, 1
+		, #{useYn }
+		, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		) ON DUPLICATE KEY UPDATE
+		ROLE_NM           = EXCLUDED.ROLE_NM
+		, ROLE_PTTRN        = EXCLUDED.ROLE_PTTRN
+		, ROLE_DC           = EXCLUDED.ROLE_DC
+		, ROLE_TY           = EXCLUDED.ROLE_TY
+		, ROLE_SN           = EXCLUDED.ROLE_SN
+		, USE_YN            = EXCLUDED.USE_YN
+		, REG_DT            = EXCLUDED.REG_DT*/
+	</insert>
+
+	<insert id="processCmmnAuthorRoleMapngManage" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml processCmmnAuthorRoleMapngManage */
+		<!-- INSERT INTO TBCCAA004 (
+			  AUTHOR_CODE
+			, ROLE_CODE
+			, USE_YN
+			, REG_DT
+		) VALUES
+		<foreach collection="authorList" item="item" index="index" separator=",">
+		(
+			  #{item.authorCode }
+			, #{menuId }
+			, #{useYn }
+			, TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+		)
+		</foreach>
+		ON CONFLICT (AUTHOR_CODE, ROLE_CODE)
+		DO UPDATE SET
+			   USE_YN            = EXCLUDED.USE_YN -->
+
+		<!--INSERT INTO TBCCAA004 (
+			  AUTHOR_CODE
+			, ROLE_CODE
+			, USE_YN
+			, REG_DT
+		) VALUES
+		<foreach collection="authorList" item="item" index="index" separator=",">
+			(
+				  #{item.authorCode }
+				, #{menuId }
+				, #{useYn }
+				, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			)
+		</foreach>
+		ON DUPLICATE KEY UPDATE
+			USE_YN            = EXCLUDED.USE_YN-->
+	</insert>
+
+	<delete id="deleteCmmnMenuAllAuthorCode" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnMenuAllAuthorCode */
+		DELETE FROM TB_SYS_MENU_AUTHRT
+		WHERE MENU_ID IN
+		<foreach collection="menuList" item="item" open="(" separator="," close=")">
+			#{item}
+		</foreach>
+	</delete>
+	<delete id="deleteCmmnMenuAuthorCode" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnMenuAuthorCode */
+		DELETE FROM TB_SYS_MENU_AUTHRT
+		WHERE MENU_ID = #{menuId}
+		AND AUTHRT_CD NOT IN (
+		<foreach collection="authorList" item="item" index="index" separator=",">
+			#{item}
+		</foreach>
+		)
+	</delete>
+
+	<delete id="deleteCmmnAuthorRoleMapngManage" parameterType="hashMap">
+		/* mapper-cmmnMenu.xml deleteCmmnAuthorRoleMapngManage */
+		<!--DELETE FROM TBCCAA004
+		 WHERE ROLE_CODE = #{menuId }
+		   AND AUTHOR_CODE NOT IN (
+		 	<foreach collection="authorList" item="item" index="index" separator=",">
+		 	#{item.authorCode}
+		 	</foreach>
+		 )-->
+	</delete>
+
+	<select id="selectTopMenuIdByMenuUrl" parameterType="String">
+		/* mapper-cmmnMenu.xml selectTopMenuIdByMenuUrl */
+		SELECT
+			MAX(MENU_ID)
+		FROM TB_SYS_MENU
+		WHERE MENU_URL = #{menuUrl}
+	</select>
+
+	<select id="setMenuListAtTiles" parameterType="LoginVO" resultType="MenuVO">
+		/* mapper-cmmnMenu.xml setMenuListAtTiles */
+		SELECT
+			A.MENU_ID
+			 , A.UP_MENU_ID
+			 , A.MENU_NM
+			 , A.MENU_SN
+			 , A.MENU_URL
+			 , A.MENU_INDCT_YN
+			 , A.USE_YN
+		FROM TB_SYS_MENU A
+		INNER JOIN TB_SYS_MENU_AUTHRT B
+			ON A.MENU_ID = B.MENU_ID
+		WHERE A.USE_YN = 'Y'
+			<choose>
+				<when test='authorCode != null and authorCode != ""'>
+					AND B.AUTHRT_CD = #{authorCode}
+				</when>
+		  		<otherwise>
+					AND B.AUTHRT_CD = 'user'
+				</otherwise>
+			</choose>
+		ORDER BY A.MENU_SN
+	</select>
+</mapper>

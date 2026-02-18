@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.rm.mapper.ReportIssueMapper">
+
+  <select id="selectReportIssueList" parameterType="ReportIssueVO" resultType="ReportIssueVO">
+    SELECT
+    T.RNUM
+    , T.RPRT_ISSU_ID
+    , T.RPRT_FRM_ID
+    , T.RPRT_ISSU_SE
+    , T.RPRT_ISSU_FILE_ID
+    , F.ATCH_FILE_NM AS RPRT_ISSU_FILE_NM
+    , T.RPRT_ISSU_SRCE
+    , T.RPRT_PRT_YN
+    , T.USE_YN
+    , T.REG_DT
+    , T.REG_ID
+    FROM (
+        SELECT
+        ROW_NUMBER() over (ORDER BY REG_DT DESC) AS RNUM
+        , RPRT_ISSU_ID
+        , RPRT_FRM_ID
+        , RPRT_ISSU_SE
+        , RPRT_ISSU_FILE_ID
+        , RPRT_ISSU_SRCE
+        , RPRT_PRT_YN
+        , USE_YN
+        , DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+        , REG_ID
+        FROM REPORTISSUETEST
+        WHERE USE_YN = 'Y'
+        <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+          <!--  AND TO_CHAR(TO_DATE(REG_DT, 'YYYYMMDDHH24MISS'), 'YYYYMMDD')<![CDATA[>=]]> REPLACE(#{searchBeginRegDt }, '-', '') -->
+          AND DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') <![CDATA[>=]]> REPLACE(#{searchBeginRegDt}, '-', '')
+        </if>
+        <if test="searchEndRegDt != null and searchEndRegDt != ''">
+          <!--  AND TO_CHAR(TO_DATE(REG_DT, 'YYYYMMDDHH24MISS'), 'YYYYMMDD')<![CDATA[<=]]> REPLACE(#{searchEndRegDt }, '-', '') -->
+          AND DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') <![CDATA[<=]]> REPLACE(#{searchEndRegDt}, '-', '')
+        </if>
+        <if test="searchKeyword != null and searchKeyword != ''">
+          <if test="searchCondition == 1">
+            AND (
+            RPRT_ISSU_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+            OR RPRT_ISSU_SE LIKE CONCAT('%', #{searchKeyword}, '%')
+            OR REG_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+            )
+          </if>
+          <if test="searchCondition == 2">
+            AND RPRT_ISSU_SE LIKE CONCAT('%', #{searchKeyword}, '%')
+          </if>
+          <if test="searchCondition == 3">
+            AND REG_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+          </if>
+        </if>
+        )T LEFT JOIN TBCCFM002 F ON T.RPRT_ISSU_FILE_ID = F.FILE_ID
+        WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{recordCountPerPage}
+  </select>
+
+  <select id="selectReportIssue" parameterType="ReportIssueVO" resultType="ReportIssueVO">
+    SELECT
+    R.RPRT_ISSU_ID
+    , R.RPRT_FRM_ID
+    , R.RPRT_ISSU_SE
+    , R.RPRT_ISSU_FILE_ID
+    , F.ATCH_FILE_NM AS RPRT_ISSU_FILE_NM
+    , R.RPRT_ISSU_SRCE
+    , R.RPRT_PRT_YN
+    , R.USE_YN
+    , DATE_FORMAT(STR_TO_DATE(SUBSTRING(R.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+    , R.REG_ID
+    FROM REPORTISSUETEST R LEFT JOIN TBCCFM002 F ON R.RPRT_ISSU_FILE_ID = F.FILE_ID
+    WHERE R.USE_YN = 'Y'
+        AND R.RPRT_ISSU_ID = #{rprtIssuId}
+  </select>
+
+  <insert id="insertReportIssue" parameterType="ReportIssueVO">
+    INSERT INTO REPORTISSUETEST
+    (
+      RPRT_ISSU_ID
+      , RPRT_FRM_ID
+      , RPRT_ISSU_SE
+      , RPRT_ISSU_FILE_ID
+      , RPRT_ISSU_SRCE
+      , RPRT_PRT_YN
+      , USE_YN
+      , REG_DT
+      , REG_ID
+      ) VALUES (
+               CONCAT('RPTISSU', LPAD(NEXTVAL(REPORTISSUETEST_SEQ), 10, '0'))
+               , #{rprtFrmId}
+               , #{rprtIssuSe}
+               , #{rprtIssuFileId}
+               , #{rprtIssuSrce}
+               , #{rprtPrtYn}
+               , #{useYn}
+               , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+               , #{regId}
+               )
+  </insert>
+
+</mapper>

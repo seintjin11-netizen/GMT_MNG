@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.hit.HitMapper">
+
+    <select id="selectHitList" resultType="HitDVO">
+        SELECT
+            ct,
+            http,
+            mqtt,
+            coap,
+            ws
+        FROM hit
+    </select>
+
+    <select id="selectHit" parameterType="egovMap" resultType="HitDVO">
+        SELECT ct,
+            http,
+            mqtt,
+            coap,
+            ws
+        FROM hit
+        WHERE ct = #{ct}
+    </select>
+
+    <insert id="insertHit" parameterType="HitDVO">
+        INSERT INTO hit
+        (
+            ct,
+            http,
+            mqtt,
+            coap,
+            ws
+        )
+        VALUES
+        (
+            #{ct},
+            #{http},
+            #{mqtt},
+            #{coap},
+            #{ws}
+        )
+    </insert>
+
+    <update id="updateHit" parameterType="HitDVO">
+        UPDATE hit
+        SET http = #{http},
+            mqtt = #{mqtt},
+            coap = #{coap},
+            ws = #{ws}
+        WHERE ct = #{ct}
+    </update>
+
+    <delete id="deleteHit" parameterType="HitDVO">
+        DELETE FROM hit
+        WHERE ct = #{ct}
+    </delete>
+
+</mapper>

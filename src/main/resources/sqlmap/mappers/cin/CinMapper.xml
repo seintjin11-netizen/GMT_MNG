@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.cin.CinMapper">
+
+    <select id="selectCinList" resultType="CinDVO">
+        SELECT
+            pi,
+            ri,
+            cs,
+            cr,
+            cnf,
+            `or`,
+            con
+        FROM cin
+    </select>
+
+    <select id="selectCin" parameterType="egovMap" resultType="CinDVO">
+        SELECT pi,
+            ri,
+            cs,
+            cr,
+            cnf,
+            `or`,
+            con
+        FROM cin
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </select>
+
+    <insert id="insertCin" parameterType="CinDVO">
+        INSERT INTO cin
+        (
+            pi,
+            ri,
+            cs,
+            cr,
+            cnf,
+            `or`,
+            con
+        )
+        VALUES
+        (
+            #{pi},
+            #{ri},
+            #{cs},
+            #{cr},
+            #{cnf},
+            #{or},
+            #{con}
+        )
+    </insert>
+
+    <update id="updateCin" parameterType="CinDVO">
+        UPDATE cin
+        SET cs = #{cs},
+            cr = #{cr},
+            cnf = #{cnf},
+            `or` = #{or},
+            con = #{con}
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </update>
+
+    <delete id="deleteCin" parameterType="CinDVO">
+        DELETE FROM cin
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </delete>
+
+</mapper>

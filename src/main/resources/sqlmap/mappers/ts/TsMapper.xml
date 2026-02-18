@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.ts.TsMapper">
+
+    <select id="selectTsList" resultType="TsDVO">
+        SELECT
+            ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            `or`,
+            pei,
+            mdd,
+            mdn,
+            mdl,
+            mdc,
+            mdt
+        FROM ts
+    </select>
+
+    <select id="selectTs" parameterType="egovMap" resultType="TsDVO">
+        SELECT ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            `or`,
+            pei,
+            mdd,
+            mdn,
+            mdl,
+            mdc,
+            mdt
+        FROM ts
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertTs" parameterType="TsDVO">
+        INSERT INTO ts
+        (
+            ri,
+            cr,
+            mni,
+            mbs,
+            mia,
+            cni,
+            cbs,
+            `or`,
+            pei,
+            mdd,
+            mdn,
+            mdl,
+            mdc,
+            mdt
+        )
+        VALUES
+        (
+            #{ri},
+            #{cr},
+            #{mni},
+            #{mbs},
+            #{mia},
+            #{cni},
+            #{cbs},
+            #{or},
+            #{pei},
+            #{mdd},
+            #{mdn},
+            #{mdl},
+            #{mdc},
+            #{mdt}
+        )
+    </insert>
+
+    <update id="updateTs" parameterType="TsDVO">
+        UPDATE ts
+        SET cr = #{cr},
+            mni = #{mni},
+            mbs = #{mbs},
+            mia = #{mia},
+            cni = #{cni},
+            cbs = #{cbs},
+            `or` = #{or},
+            pei = #{pei},
+            mdd = #{mdd},
+            mdn = #{mdn},
+            mdl = #{mdl},
+            mdc = #{mdc},
+            mdt = #{mdt}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteTs" parameterType="TsDVO">
+        DELETE FROM ts
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

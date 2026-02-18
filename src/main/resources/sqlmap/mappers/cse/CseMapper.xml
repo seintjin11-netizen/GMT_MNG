@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.cse.CseMapper">
+
+	<select id="selectCseList" resultType="CbDVO">
+		SELECT ri, cst, csi, srt, poa, nl, ncp, srv
+		FROM cb
+	</select>
+
+	<select id="selectCse" parameterType="egovMap" resultType="CbDVO">
+		SELECT ri, cst, csi, srt, poa, nl, ncp, srv
+		FROM cb
+		WHERE ri = #{ri}
+	</select>
+
+	<insert id="insertCse" parameterType="CbDVO">
+		INSERT INTO cb
+		(
+			ri,
+			cst,
+			csi,
+			srt,
+			poa,
+			nl,
+			ncp,
+			srv
+		)
+		VALUES
+		(
+			#{ri},
+			#{cst},
+			#{csi},
+			#{srt},
+			#{poa},
+			#{nl},
+			#{ncp},
+			#{srv}
+		)
+	</insert>
+
+	<update id="updateCse" parameterType="CbDVO">
+		UPDATE cb
+		SET cst=#{cst},
+			csi=#{csi},
+			srt=#{srt},
+			poa=#{poa},
+			nl=#{nl},
+			ncp=#{ncp},
+			srv=#{srv}
+		WHERE ri = #{ri}
+	</update>
+
+	<delete id="deleteCse" parameterType="CbDVO">
+		DELETE FROM cb
+		WHERE ri = #{ri}
+	</delete>
+
+</mapper>

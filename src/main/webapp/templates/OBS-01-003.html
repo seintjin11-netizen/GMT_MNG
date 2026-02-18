@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>장애관리-장애현황 상세</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3 on"><span>장애 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#" class="on">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">장애현황</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>장애 관리</li>
+                <li>장애 현황</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <h2 class="title-lv2">김천시청 센서시설</h2>
+
+            <div class="detail-cont">
+              <div class="cont">
+                <h3 class="title-lv3">기본정보</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>서비스 ID</th>
+                      <td>eduSOSTTrackingPC</td>
+                      <th>서비스 이름</th>
+                      <td>김천시청 센서시설</td>
+                      <th>서비스 상태</th>
+                      <td>
+                        <div class="flex jc-start align-items-center">
+                          <span class="legend normal">사용중</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>데이터 수집 주기</th>
+                      <td>
+                        1분
+                        <span class="color-gray">(개별 기기 설정)</span>
+                      </td>
+                      <th>서비스 접근 URI</th>
+                      <td colspan="3">/~/CB00004/hipSOSTTrackingPC</td>
+                    </tr>
+                    <tr>
+                      <th>생성 날짜</th>
+                      <td>2024-12-45 14:11:22</td>
+                      <th>수정 날짜</th>
+                      <td colspan="3">2024-12-45 14:11:22</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">보안</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="7%" />
+                    <col />
+                    <col width="10%" />
+                    <col />
+                    <col width="8%" />
+                    <col />
+                    <col width="8%" />
+                    <col />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>기기 등록 정책</th>
+                      <td>Public</td>
+                      <th>Service Access Key</th>
+                      <td>S9a77247214cb86e30328e1bb28962994</td>
+                      <th>MQTT 인증 ID</th>
+                      <td>gangwon23_CB000004</td>
+                      <th>MQTT 인증 키</th>
+                      <td>PW6a4Ms88a3AGxOf</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">데이터 통지</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="5%" />
+                    <col width="10%" />
+                    <col width="7%" />
+                    <col />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>주기 보고</th>
+                      <td>사용</td>
+                      <th>단말등록</th>
+                      <td>미사용</td>
+                      <th>제어결과</th>
+                      <td>미사용</td>
+                      <th>Target URL</th>
+                      <td>https://106.0.2.101:20001/~/CB000004/ShipSOSTrackingP</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">장애현황 상세</h3>
+
+                <form class="search-form">
+                  <div class="search-form-rows flex">
+                    <div class="row flex w20 align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">기기상태</label>
+                      </div>
+                      <div class="flex jc-start">
+                        <select class="put-basic put-select size-100" id="">
+                          <option>전체</option>
+                          <option>-</option>
+                          <option>-</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row flex w20 align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">장애구분</label>
+                      </div>
+                      <div class="flex jc-start">
+                        <select class="put-basic put-select size-100" id="">
+                          <option>전체</option>
+                          <option>-</option>
+                          <option>-</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row w60 align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">조회기간</label>
+                      </div>
+                      <div class="flex jc-start date-wrap gap5">
+                        <input type="date" id="" class="put-basic size-130 put-date" />
+                        <span class="put-between">~</span>
+                        <input type="date" id="" class="put-basic size-130 put-date" />
+                        <button type="button" class="btn btn-date">오늘</button>
+                        <button type="button" class="btn btn-date">1주일</button>
+                        <button type="button" class="btn btn-date">1개월</button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /search-form-rows -->
+
+                  <div class="search-form-rows flex">
+                    <div class="row flex align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">기기검색</label>
+                      </div>
+                      <div class="flex jc-start gap15">
+                        <div class="flex gap5">
+                          <select class="put-basic put-select size-220" id="">
+                            <option>서비스 전체</option>
+                            <option>-</option>
+                            <option>-</option>
+                          </select>
+                          <input type="text" class="put-basic put-txt" id="" placeholder="기기 이름을 입력해주세요." />
+                        </div>
+                        <div class="btn-wrap search-btn-wrap gap5 mr90">
+                          <button type="button" class="btn btn-basic gray">초기화</button>
+                          <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /search-form-rows -->
+                </form>
+                <!-- ./search-form -->
+
+                <div class="grid-wrap">
+                  <table class="grid-list-a">
+                    <colgroup>
+                      <col width="3%" />
+                      <col width="3%" />
+                      <col />
+                      <col />
+                      <col />
+                      <col />
+                    </colgroup>
+                    <thead>
+                      <tr class="lg-pad">
+                        <th>
+                          <div class="check-wrap">
+                            <span>
+                              <input type="checkbox" name="" id="chk-all" class="put-check" />
+                              <label for="chk-all" class="check-label"></label>
+                            </span>
+                          </div>
+                        </th>
+                        <th>번호</th>
+                        <th>서비스명</th>
+                        <th>기기ID</th>
+                        <th>장애구분</th>
+                        <th>조치구분</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="check-wrap">
+                            <span>
+                              <input type="checkbox" name="" id="chk-1" class="put-check" />
+                              <label for="chk-1" class="check-label"></label>
+                            </span>
+                          </div>
+                        </td>
+                        <td>4</td>
+                        <td>김천시청 센서시설</td>
+                        <td>DOP-PSLM23</td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend normal icon-only">정상</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend normal">정상</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="check-wrap">
+                            <span>
+                              <input type="checkbox" name="" id="chk-2" class="put-check" />
+                              <label for="chk-2" class="check-label"></label>
+                            </span>
+                          </div>
+                        </td>
+                        <td>3</td>
+                        <td>김천시청 센서시설</td>
+                        <td>DOP-PSLM23</td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend abnormal icon-only">비정상</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend not">조치중</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="check-wrap">
+                            <span>
+                              <input type="checkbox" name="" id="chk-3" class="put-check" />
+                              <label for="chk-3" class="check-label"></label>
+                            </span>
+                          </div>
+                        </td>
+                        <td>2</td>
+                        <td>김천시청 센서시설</td>
+                        <td>DOP-PSLM23</td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend not icon-only">-</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend not">조치중</span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="check-wrap">
+                            <span>
+                              <input type="checkbox" name="" id="chk-4" class="put-check" />
+                              <label for="chk-4" class="check-label"></label>
+                            </span>
+                          </div>
+                        </td>
+                        <td>1</td>
+                        <td>김천시청 센서시설</td>
+                        <td>DOP-PSLM23</td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend normal icon-only">정상</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="flex">
+                            <span class="legend normal">정상</span>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- /grid-wrap -->
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h4 class="title-lv4">장애현황 대응이력 입력 및 기기 대응이력</h4>
+
+                <div class="result-top">
+                  <div class="btn-wrap gap10">
+                    <button type="button" class="btn btn-line-icon delete">삭제</button>
+                    <button type="button" class="btn btn-line with-icon download">다운로드</button>
+                  </div>
+                </div>
+                <!-- /result-top -->
+
+                <table class="grid-list-b td-center">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>번호</th>
+                      <th>장애구분</th>
+                      <th>장애원인</th>
+                      <th>담당자</th>
+                      <th>조치내용</th>
+                      <th>조치결과</th>
+                      <th>조치일시</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>3</td>
+                      <td>오류</td>
+                      <td>기기 계측 데이터 오류</td>
+                      <td>gangwon23</td>
+                      <td>기기 허용치 조정</td>
+                      <td>
+                        <div class="flex"><span class="legend normal">정상</span></div>
+                      </td>
+                      <td>2024-09-12 11:01:04</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>통신이상</td>
+                      <td>기기 통신이상으로 데이터 순간 결측</td>
+                      <td>gangwon23</td>
+                      <td>통신 정상화</td>
+                      <td>
+                        <div class="flex"><span class="legend normal">정상</span></div>
+                      </td>
+                      <td>2024-09-12 11:01:04</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>오류</td>
+                      <td>기기 계측 데이터 오류</td>
+                      <td>gangwon23</td>
+                      <td>기기 허용치 조정</td>
+                      <td>
+                        <div class="flex"><span class="legend normal">정상</span></div>
+                      </td>
+                      <td>2024-09-12 11:01:04</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="btn-wrap right gap10 mt10">
+                  <button type="button" class="btn btn-section btn-popopen1">등록</button>
+                </div>
+              </div>
+              <!-- /cont -->
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page red">삭제</button>
+            <button type="button" class="btn btn-page blue">수정</button>
+            <button type="button" class="btn btn-page gray">목록</button>
+          </div>
+
+          <!-- 모달(레이어) 팝업 : 기본크기 -->
+          <article class="modal-wrap layerpop1">
+            <div class="layerpop-container">
+              <!-- 모달 팝업 -->
+              <header class="modal-header">
+                <img class="logo" src="./img/modal-logo.png" alt="EyesBox V2.0 IoT플랫폼" />
+                <button type="button" class="btn btn-close">닫기</button>
+              </header>
+
+              <form class="modal-body">
+                <div class="modal-cont">
+                  <div class="flex jc-between">
+                    <h3 class="title-lv3">장애 현황 등록</h3>
+
+                    <p class="required-ment">필수입력</p>
+                  </div>
+
+                  <div class="input-form">
+                    <table class="grid-list-b">
+                      <colgroup>
+                        <col width="12%" />
+                        <col width="" />
+                      </colgroup>
+                      <tbody>
+                        <tr>
+                          <th class="va-m"><label for="">장애구분</label></th>
+                          <td>
+                            <div class="flex jc-start">
+                              <select class="put-basic put-select size-230" id="">
+                                <option>선택</option>
+                                <option>-</option>
+                                <option>-</option>
+                              </select>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th class="va-m"><label for="">장애 원인</label></th>
+                          <td>
+                            <div class="flex jc-start gap5">
+                              <input type="text" id="" class="put-basic put-txt size-230" placeholder="" />
+                            </div>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th><label for="" class="">내용</label></th>
+                          <td>
+                            <textarea class="put-basic put-txtarea" placeholder="내용을 입력해주세요"></textarea>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th class="va-m"><label for="" class="">조치 결과</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio2" id="radio-21" class="put-radio" checked />
+                                <label for="radio-21" class="radio-label">정상</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-22" class="put-radio" />
+                                <label for="radio-22" class="radio-label">확인</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-23" class="put-radio" />
+                                <label for="radio-23" class="radio-label">조치중</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-24" class="put-radio" />
+                                <label for="radio-24" class="radio-label">조치 완료</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-25" class="put-radio" />
+                                <label for="radio-25" class="radio-label">미조치 완료</label>
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- /modal-cont -->
+              </form>
+
+              <footer class="modal-footer btn-wrap center gap10">
+                <button type="button" class="btn btn-page gray">취소</button>
+                <button type="button" class="btn btn-page navy">등록</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+
+  <script>
+    //기본 모달팝업
+    let pop1 = modalpopUp($('.layerpop1'), $('.btn-popopen1'));
+  </script>
+</html>

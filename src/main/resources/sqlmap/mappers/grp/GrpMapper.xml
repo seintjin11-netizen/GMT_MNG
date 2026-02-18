@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.grp.GrpMapper">
+
+    <select id="selectGrpList" resultType="GrpDVO">
+        SELECT
+            ri,
+            cr,
+            mt,
+            cnm,
+            mnm,
+            mid,
+            macp,
+            mtv,
+            csy,
+            gn
+        FROM grp
+    </select>
+
+    <select id="selectGrp" parameterType="egovMap" resultType="GrpDVO">
+        SELECT ri,
+            cr,
+            mt,
+            cnm,
+            mnm,
+            mid,
+            macp,
+            mtv,
+            csy,
+            gn
+        FROM grp
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertGrp" parameterType="GrpDVO">
+        INSERT INTO grp
+        (
+            ri,
+            cr,
+            mt,
+            cnm,
+            mnm,
+            mid,
+            macp,
+            mtv,
+            csy,
+            gn
+        )
+        VALUES
+        (
+            #{ri},
+            #{cr},
+            #{mt},
+            #{cnm},
+            #{mnm},
+            #{mid},
+            #{macp},
+            #{mtv},
+            #{csy},
+            #{gn}
+        )
+    </insert>
+
+    <update id="updateGrp" parameterType="GrpDVO">
+        UPDATE grp
+        SET cr = #{cr},
+            mt = #{mt},
+            cnm = #{cnm},
+            mnm = #{mnm},
+            mid = #{mid},
+            macp = #{macp},
+            mtv = #{mtv},
+            csy = #{csy},
+            gn = #{gn}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteGrp" parameterType="GrpDVO">
+        DELETE FROM grp
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

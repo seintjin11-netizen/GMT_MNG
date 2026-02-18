@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.smd.SmdMapper">
+
+    <select id="selectSmdList" resultType="SmdDVO">
+        SELECT
+            ri,
+            cr,
+            dsp,
+            `or`,
+            soe,
+            rels,
+            dcrp
+        FROM smd
+    </select>
+
+    <select id="selectSmd" parameterType="egovMap" resultType="SmdDVO">
+        SELECT ri,
+            cr,
+            dsp,
+            `or`,
+            soe,
+            rels,
+            dcrp
+        FROM smd
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertSmd" parameterType="SmdDVO">
+        INSERT INTO smd
+        (
+            ri,
+            cr,
+            dsp,
+            `or`,
+            soe,
+            rels,
+            dcrp
+        )
+        VALUES
+        (
+            #{ri},
+            #{cr},
+            #{dsp},
+            #{or},
+            #{soe},
+            #{rels},
+            #{dcrp}
+        )
+    </insert>
+
+    <update id="updateSmd" parameterType="SmdDVO">
+        UPDATE smd
+        SET cr = #{cr},
+            dsp = #{dsp},
+            `or` = #{or},
+            soe = #{soe},
+            rels = #{rels},
+            dcrp = #{dcrp}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteSmd" parameterType="SmdDVO">
+        DELETE FROM smd
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

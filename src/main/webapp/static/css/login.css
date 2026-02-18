@@ -1,0 +1,143 @@
+/* 로그인 */
+.site-wrap.login::before {
+  content: '';
+  position: fixed;
+  width: calc(100% - 80rem);
+  height: 100%;
+  top: 0;
+  right: 0;
+  background: url(../img/login-bg.png) center center no-repeat;
+  background-size: cover;
+}
+
+.login-form {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-width: 80rem;
+  background: #fff;
+}
+
+.login-form > form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100% - 5.2rem);
+  gap: 5rem;
+}
+
+.login-form .logo {
+  margin-top: -5rem;
+  padding: 0 13rem;
+}
+
+.login-form .logo > img {
+  max-width: 16.2rem;
+}
+
+.login-form .login-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 46rem;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.login-form .put-login {
+  height: 7rem;
+  padding: 0 2.6rem;
+  font-size: 2.2rem;
+  border-radius: 2rem;
+  border-color: #236bb6;
+}
+
+.login-form .put-login::placeholder {
+  color: #a2a8ae;
+}
+
+.login-form .btn-login {
+  height: 7rem;
+  margin-top: 1rem;
+  font-size: 2rem;
+  border-radius: 2rem;
+}
+
+.login-form .bottom {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 5.2rem;
+  left: 0;
+  bottom: 0;
+  padding: 0 3.4rem 0 2.4rem;
+  background: #e5edf6;
+}
+
+.login-form .left {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.login-form .link {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.42px;
+  color: #474e56;
+  transition: 0.3s;
+}
+
+.login-form .left .link ~ .link::before {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 2rem;
+  left: -2.5rem;
+  top: 50%;
+  background: #a7b1bd;
+  transform: translateY(-50%);
+}
+
+.login-form .link:hover {
+  color: #2b77c7;
+}
+
+/* 회원가입 */
+.login-form.join > form {
+  justify-content: flex-start;
+  padding-top: 13rem;
+  gap: 2rem;
+}
+
+.member-cont {
+  width: 100%;
+  max-width: 65rem;
+  margin: 0 auto;
+}
+
+.member-cont .tit {
+  font-size: 2.4rem;
+  color: #000;
+  font-family: var(--strong-font);
+  font-weight: 400;
+  line-height: 1.5;
+  border-bottom: 2px dashed #bfd0e3;
+  margin-bottom: 2rem;
+}
+
+.find-ment {
+  min-height: 8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.find-ment > strong {
+  font-size: 1.6rem;
+}

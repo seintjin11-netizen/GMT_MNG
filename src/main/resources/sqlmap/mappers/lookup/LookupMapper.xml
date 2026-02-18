@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.lookup.LookupMapper">
+
+	<select id="selectLookupList" resultType="LookupDVO">
+		SELECT pi, ri, ty, ct, st, rn, lt, et, acpi, lbl, `at`, aa, sri, spi, subl
+		FROM lookup
+	</select>
+
+	<select id="selectLookup" parameterType="egovMap" resultType="LookupDVO">
+		SELECT pi, ri, ty, ct, st, rn, lt, et, acpi, lbl, `at`, aa, sri, spi, subl
+		FROM lookup
+		WHERE pi = #{pi}
+		AND ri = #{ri}
+		AND ty = #{ty}
+	</select>
+
+	<select id="selectNodeGroup" parameterType="egovMap" resultType="egovMap">
+		SELECT a.pi, a.ri, a.ty, a.ct, a.st, a.rn, a.lt, a.et, a.acpi, a.lbl, a.`at`, a.aa, a.sri, a.spi, a.subl
+		FROM lookup a
+		WHERE ri = #{rootNodeRi}
+		UNION
+		SELECT b.pi, b.ri, b.ty, b.ct, b.st, b.rn, b.lt, b.et, b.acpi, b.lbl, b.`at`, b.aa, b.sri, b.spi, b.subl
+		FROM lookup b
+		WHERE b.ty NOT IN (4, 30)
+		AND b.pi = #{rootNodeRi}
+		UNION
+		SELECT
+		    r.pi, r.ri, r.ty, r.ct, r.st, r.rn, r.lt, r.et, r.acpi, r.lbl, r.`at`, r.aa, r.sri, r.spi, r.subl
+		FROM
+		    (SELECT
+		         o.pi, o.ri, o.ty, o.ct, o.st, o.rn, o.lt, o.et, o.acpi, o.lbl, o.`at`, o.aa, o.sri, o.spi, o.subl,
+		         @row_number := IF(@ty = o.ty AND @pi = o.pi, @row_number + 1, 1) AS rownum,
+		         @ty := o.ty,
+		         @pi := o.pi
+		     FROM
+		         lookup o,
+		         (SELECT @row_number := 0, @ty := '', @pi := '') AS vars
+		     WHERE o.ty in (4, 30)
+		     AND ( o.pi = #{rootNodeRi} )
+		     ORDER BY
+		         o.pi, o.ty, o.lt DESC
+		    ) AS r
+		WHERE
+		    rownum &lt;= 10
+	</select>
+
+	<insert id="insertLookup" parameterType="LookupDVO">
+		INSERT INTO lookup
+		(
+			pi,
+			ri,
+			ty,
+			ct,
+			st,
+			rn,
+			lt,
+			et,
+			acpi,
+			lbl,
+			`at`,
+			aa,
+			sri,
+			spi,
+			subl
+		)
+		VALUES
+		(
+			#{pi},
+			#{ri},
+			#{ty},
+			#{ct},
+			#{st},
+			#{rn},
+			#{lt},
+			#{et},
+			#{acpi},
+			#{lbl},
+			#{at},
+			#{aa},
+			#{sri},
+			#{spi},
+			#{subl}
+		)
+	</insert>
+
+	<update id="updateLookup" parameterType="LookupDVO">
+		UPDATE lookup
+		SET ct=#{ct},
+			st=#{st},
+			rn=#{rn},
+			lt=#{lt},
+			et=#{et},
+			acpi=#{acpi},
+			lbl=#{lbl},
+			`at`=#{at},
+			aa=#{aa},
+			sri=#{sri},
+			spi=#{spi},
+			subl=#{subl}
+		WHERE pi = #{pi}
+		AND ri = #{ri}
+		AND ty = #{ty}
+	</update>
+
+</mapper>

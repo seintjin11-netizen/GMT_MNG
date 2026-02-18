@@ -1,0 +1,69 @@
+/* Icon : 아이콘 */
+i.icon {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  text-align: left;
+  text-indent: -9999px;
+  overflow: hidden;
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-file {
+  background-image: url(../../img/icon/icon_file.png);
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-history {
+  background-image: url(../../img/icon/icon_history.png);
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-delelte {
+  background-image: url(../../img/icon/icon_delete.png);
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-delelte:hover {
+  border: 1px solid #000;
+  opacity: 1;
+}
+
+.icon-up {
+  background-image: url(../../img/icon/ic_up.png);
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-down {
+  background-image: url(../../img/icon/ic_down.png);
+  background-position-x: center;
+  background-position-y: center;
+  background-repeat: no-repeat;
+}
+
+.icon-facebook {
+  background: url(../../img/icon/icon-facebook.png) center center no-repeat;
+}
+
+.icon-facebook:hover {
+  background: url(../../img/icon/icon-facebook-on.png) center center no-repeat #06449c;
+}
+
+.icon-tweeter {
+  background: url(../../img/icon/icon-tweeter.png) center center no-repeat;
+}
+
+.icon-tweeter:hover {
+  background: url(../../img/icon/icon-tweeter-on.png) center center no-repeat #02acf4;
+  border: 1px solid #02acf4;
+}

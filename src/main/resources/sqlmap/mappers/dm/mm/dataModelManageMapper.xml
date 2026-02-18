@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.dm.mm.mapper.DataModelManageMapper">
+
+    <resultMap id="DataModelManageMap" type="DataModelManageVO">
+        <id property="srvcDataMdlId" column="SRVC_DATA_MDL_ID" />
+        <result property="srvcId" column="SRVC_ID" />
+        <result property="dataMdlNm" column="DATA_MDL_NM" />
+        <result property="cntanrNm" column="CNTANR_NM" />
+        <result property="ri" column="RI" />
+        <result property="bscMdlYn" column="BSC_MDL_YN" />
+        <result property="dvcDataMdlId" column="DVC_DATA_MDL_ID" />
+        <result property="dvcId" column="DVC_ID" />
+        <result property="srvcNm" column="SRVC_NM" />
+        <result property="useYn" column="USE_YN" />
+        <collection property="modelFieldVOList" ofType="DataModelFieldVO" notNullColumn="DATA_MDL_FLD_ID">
+            <id property="dataMdlFldId" column="DATA_MDL_FLD_ID" />
+            <result property="srvcDataMdlId" column="SRVC_DATA_MDL_ID" />
+            <result property="dataFld" column="DATA_FLD" />
+            <result property="dataFldNm" column="DATA_FLD_NM" />
+            <result property="dataFrmtSeCd" column="DATA_FRMT_SE_CD" />
+        </collection>
+    </resultMap>
+
+    <!-- 데이터모델 목록을 use_yn 여부에 관계 없이 모두 조회한다.(데이터 모델 내 필드 목록까지 조회) -->
+    <select id="selectDataModelList" parameterType="DataModelManageVO" resultMap="DataModelManageMap">
+        /* dataModelManageMapper.xml selectDataModelList */
+        SELECT SDM.*,
+               SI.SRVC_NM,
+               DMF.DATA_MDL_FLD_ID,
+               DMF.DATA_FLD,
+               DMF.DATA_FLD_NM,
+               DMF.DATA_FRMT_SE_CD
+        FROM TB_MNG_SRVC_DATA_MDL SDM
+        INNER JOIN TB_MNG_SRVC_INFO SI
+            ON SDM.SRVC_ID = SI.SRVC_ID
+        LEFT JOIN TB_MNG_DATA_MDL_FLD DMF
+            ON SDM.SRVC_DATA_MDL_ID = DMF.SRVC_DATA_MDL_ID
+        WHERE 1 = 1
+            <if test="searchKeyword != null and searchKeyword != ''">
+                AND
+                <choose>
+                    <when test="searchSe == 'SRVC_NM'">
+                        SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                    </when>
+                    <when test="searchSe == 'DATA_FLD_NM'"> <!-- FILD -> FLD 오타 수정 -->
+                        DMF.DATA_FLD_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                    </when>
+                    <otherwise>
+                        (SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                        OR DMF.DATA_FLD_NM LIKE CONCAT('%', #{searchKeyword}, '%'))
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="srvcId != null and srvcId != ''">
+                AND SDM.SRVC_ID = #{srvcId}
+            </if>
+            <if test='bscMdlYn != null and bscMdlYn != ""'>
+                AND SDM.BSC_MDL_YN = #{bscMdlYn}
+            </if>
+            <if test='useYn != null and useYn != ""'>
+                AND SDM.USE_YN = #{useYn}
+            </if>
+            AND SI.USE_YN = 'Y'
+            AND SDM.USE_YN = 'Y'
+        ORDER BY SDM.SRVC_DATA_MDL_ID DESC
+    </select>
+
+    <select id="selectDataModelListExcel" resultType="egovMap">
+        SELECT SDM.*,
+               SI.SRVC_NM,
+               DMF.DATA_MDL_FLD_ID,
+               DMF.DATA_FLD,
+               DMF.DATA_FLD_NM,
+               DMF.DATA_FRMT_SE_CD
+        FROM GCP_MNG.TB_MNG_SRVC_DATA_MDL SDM
+                 INNER JOIN GCP_MNG.TB_MNG_SRVC_INFO SI
+                            ON SDM.SRVC_ID = SI.SRVC_ID
+                 LEFT JOIN GCP_MNG.TB_MNG_DATA_MDL_FLD DMF
+                           ON SDM.SRVC_DATA_MDL_ID = DMF.SRVC_DATA_MDL_ID
+    </select>
+
+    <!-- 기기 아이디로 기기 데이터 모델 테이블과 매핑된 데이터 모델 목록을 조회한다. -->
+    <select id="selectDvcDataModelList" parameterType="DataModelManageVO" resultMap="DataModelManageMap">
+        SELECT SDM.SRVC_DATA_MDL_ID,
+               SDM.SRVC_ID,
+               SDM.DATA_MDL_NM,
+               SDM.CNTANR_NM,
+               SDM.BSC_MDL_YN,
+               DDM.DVC_ID,
+               DDM.DVC_DATA_MDL_ID,
+               DDM.RI,
+               DDM.USE_YN,
+               DMF.DATA_MDL_FLD_ID,
+               DMF.DATA_FLD,
+               DMF.DATA_FLD_NM,
+               DMF.DATA_FRMT_SE_CD
+        FROM TB_MNG_SRVC_DATA_MDL SDM
+        JOIN TB_MNG_DVC_DATA_MDL DDM
+            ON SDM.SRVC_DATA_MDL_ID = DDM.SRVC_DATA_MDL_ID
+        LEFT JOIN TB_MNG_DATA_MDL_FLD DMF
+            ON SDM.SRVC_DATA_MDL_ID = DMF.SRVC_DATA_MDL_ID
+        WHERE DDM.DVC_ID = #{dvcId}
+        AND DDM.USE_YN = 'Y'
+        ORDER BY DDM.DVC_DATA_MDL_ID
+    </select>
+
+
+
+    <!--데이터 모델, 데이터 모델 필드 목록 추가/수정-->
+    <insert id="processDataModelAndFieldList" parameterType="list">
+        /* dataModelManageMapper.xml processDataModelAndFieldList */
+        <selectKey resultType="String" keyProperty="srvcDataMdlId" order="BEFORE">
+            <choose>
+                <when test='srvcDataMdlId != null and srvcDataMdlId != ""'>
+                    SELECT #{srvcDataMdlId} from dual
+                </when>
+                <otherwise>
+                    SELECT CONCAT('SRVCDATAMDL', LPAD(NEXTVAL(TB_MNG_SRVC_DATA_MDL_SEQ), 9, '0'))
+                </otherwise>
+            </choose>
+        </selectKey>
+        INSERT INTO TB_MNG_SRVC_DATA_MDL (
+            SRVC_DATA_MDL_ID,
+            SRVC_ID,
+            DATA_MDL_NM,
+            CNTANR_NM,
+            BSC_MDL_YN
+        ) VALUES (
+            #{srvcDataMdlId},
+            #{srvcId},
+            #{dataMdlNm},
+            #{cntanrNm},
+            #{bscMdlYn}
+        ) ON DUPLICATE KEY UPDATE
+            DATA_MDL_NM = #{dataMdlNm},
+            CNTANR_NM = #{cntanrNm},
+            BSC_MDL_YN = #{bscMdlYn}
+            ;
+        <foreach collection="modelFieldVOList" item="dataModelFieldVO" separator=";">
+            <choose>
+                <when test='dataModelFieldVO.dataMdlFldId != null and dataModelFieldVO.dataMdlFldId !=""'>
+                    UPDATE TB_MNG_DATA_MDL_FLD
+                    SET DATA_FLD = #{dataModelFieldVO.dataFld},
+                        DATA_FLD_NM = #{dataModelFieldVO.dataFldNm},
+                        DATA_FRMT_SE_CD = #{dataModelFieldVO.dataFrmtSeCd}
+                    WHERE DATA_MDL_FLD_ID = #{dataModelFieldVO.dataMdlFldId}
+                </when>
+                <otherwise>
+                    INSERT INTO TB_MNG_DATA_MDL_FLD (
+                        DATA_MDL_FLD_ID,
+                        SRVC_DATA_MDL_ID,
+                        DATA_FLD,
+                        DATA_FLD_NM,
+                        DATA_FRMT_SE_CD
+                    ) VALUES (
+                        (SELECT CONCAT('DATAMDLFLD', LPAD(NEXTVAL(TB_MNG_DATA_MDL_FLD_SEQ), 10, '0')) FROM DUAL),
+                        #{srvcDataMdlId},
+                        #{dataModelFieldVO.dataFld},
+                        #{dataModelFieldVO.dataFldNm},
+                        #{dataModelFieldVO.dataFrmtSeCd}
+                    )
+                </otherwise>
+            </choose>
+        </foreach>
+    </insert>
+
+    <!-- 기기 데이터 모델을 등록한다. -->
+    <insert id="createDvcDataModel" parameterType="DataModelManageVO">
+        /* dataModelManageMapper.xml createDvcDataModel */
+        <selectKey resultType="String" keyProperty="dvcDataMdlId" order="BEFORE">
+            SELECT CONCAT('DVCDATAMDL', LPAD(NEXTVAL(TB_MNG_DVC_DATA_MDL_SEQ), 10, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_DVC_DATA_MDL (
+        DVC_DATA_MDL_ID,
+        SRVC_DATA_MDL_ID,
+        SRVC_ID,
+        DVC_ID,
+        RI
+        ) VALUES (
+        #{dvcDataMdlId},
+        #{srvcDataMdlId},
+        #{srvcId},
+        #{dvcId},
+        <choose>
+            <when test='ri != null and ri != ""'>
+                #{ri}
+            </when>
+            <otherwise>
+                CONCAT(#{platformRoot}, '/', #{dvcDataMdlId})
+            </otherwise>
+        </choose>
+        )
+    </insert>
+
+    <!-- 서비스 데이터 모델 리스트 삭제 (srvcDataMdlId) -->
+    <update id="deleteDataModelListById" parameterType="list">
+        /* dataModelManageMapper.xml deleteDataModelListById */
+        UPDATE TB_MNG_SRVC_DATA_MDL
+        SET USE_YN = 'N'
+        WHERE SRVC_DATA_MDL_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+    <!-- 기기 데이터 모델 리스트 삭제 -->
+    <update id="deleteDvcDataModelListById" parameterType="list">
+        /* dataModelManageMapper.xml deleteDvcDataModelListById */
+        UPDATE TB_MNG_DVC_DATA_MDL
+        SET USE_YN = 'N'
+        WHERE SRVC_DATA_MDL_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+    <!-- 기기의 모든 기기 데이터 모델을 기기 ri로 삭제한다. -->
+    <update id="deleteDvcDataModelListByDvcId" parameterType="DeviceManageVO">
+        /* dataModelManageMapper.xml deleteDvcDataModelListByDvcId */
+        UPDATE TB_MNG_DVC_DATA_MDL DDM
+        JOIN TB_MNG_DVC_INFO DI ON DDM.DVC_ID = DI.DVC_ID
+        SET DDM.USE_YN = 'N'
+        WHERE DI.RI = #{ri}
+    </update>
+
+    <!-- 데이터 모델 필드 리스트 삭제 (dataMdlFldId) -->
+    <delete id="deleteDataModelFieldListById" parameterType="list">
+        /* dataModelManageMapper.xml deleteDataModelFieldListById */
+        DELETE FROM TB_MNG_DATA_MDL_FLD
+        WHERE DATA_MDL_FLD_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <!-- 데이터 모델 관리 데이터 모델 필드 등록/수정 -->
+    <insert id="processDataModelFldAjax" parameterType="list">
+        <foreach collection="modelFieldVOList" item="dataModelFieldVO" separator=";">
+            <choose>
+                <when test='dataModelFieldVO.dataMdlFldId != null and dataModelFieldVO.dataMdlFldId !=""'>
+                    UPDATE TB_MNG_DATA_MDL_FLD
+                    SET DATA_FLD = #{dataModelFieldVO.dataFld},
+                    DATA_FLD_NM = #{dataModelFieldVO.dataFldNm},
+                    DATA_FRMT_SE_CD = #{dataModelFieldVO.dataFrmtSeCd}
+                    WHERE DATA_MDL_FLD_ID = #{dataModelFieldVO.dataMdlFldId}
+                </when>
+                <otherwise>
+                    INSERT INTO TB_MNG_DATA_MDL_FLD (
+                        DATA_MDL_FLD_ID
+                        , SRVC_DATA_MDL_ID
+                        , DATA_FLD
+                        , DATA_FLD_NM
+                        , DATA_FRMT_SE_CD
+                    ) VALUES (
+                        (SELECT CONCAT('DATAMDLFLD', LPAD(NEXTVAL(TB_MNG_DATA_MDL_FLD_SEQ), 10, '0')) FROM DUAL),
+                        #{dataModelFieldVO.srvcDataMdlId}
+                        , #{dataModelFieldVO.dataFld}
+                        , #{dataModelFieldVO.dataFldNm}
+                        , #{dataModelFieldVO.dataFrmtSeCd}
+                    )
+                </otherwise>
+            </choose>
+        </foreach>
+    </insert>
+
+    <!-- 기기 데이터 모델 상세조회 & 데이터 필드 목록조회 -->
+    <select id="selectDvcDataModelByDvcDataMdlId" parameterType="DataModelManageVO" resultMap="DataModelManageMap">
+        /* dataModelManageMapper.xml selectDvcDataModelByDvcDataMdlId */
+        SELECT SDM.SRVC_DATA_MDL_ID,
+               SDM.SRVC_ID,
+               SDM.DATA_MDL_NM,
+               SDM.CNTANR_NM,
+               SDM.BSC_MDL_YN,
+               DDM.DVC_ID,
+               DDM.DVC_DATA_MDL_ID,
+               DDM.RI,
+               DDM.USE_YN,
+               DMF.DATA_MDL_FLD_ID,
+               DMF.DATA_FLD,
+               DMF.DATA_FLD_NM,
+               DMF.DATA_FRMT_SE_CD
+          FROM TB_MNG_DVC_DATA_MDL DDM
+         INNER JOIN TB_MNG_SRVC_DATA_MDL SDM
+            ON DDM.SRVC_DATA_MDL_ID = SDM.SRVC_DATA_MDL_ID
+          LEFT JOIN TB_MNG_DATA_MDL_FLD DMF
+            ON SDM.SRVC_DATA_MDL_ID = DMF.SRVC_DATA_MDL_ID
+         WHERE DDM.DVC_DATA_MDL_ID = #{dvcDataMdlId}
+           AND DDM.USE_YN = 'Y'
+    </select>
+
+</mapper>

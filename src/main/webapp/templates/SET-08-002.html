@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>시스템관리-알람(이벤트)관리 등록</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6 on"><span>시스템 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#" class="on">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">알람(이벤트)관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>시스템 관리</li>
+                <li>알람(이벤트) 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap p0">
+            <form>
+              <div class="detail-cont">
+                <div class="cont">
+                  <div class="flex jc-between">
+                    <h3 class="title-lv3">기본정보</h3>
+                    <p class="required-ment">필수입력</p>
+                  </div>
+
+                  <div class="input-form">
+                    <table class="grid-list-b">
+                      <colgroup>
+                        <col width="10%" />
+                        <col width="40%" />
+                        <col width="10%" />
+                        <col width="40%" />
+                      </colgroup>
+                      <tbody>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">서비스</label></th>
+                          <td>
+                            <div class="flex jc-start">
+                              <select class="put-basic put-select size-230" id="">
+                                <option>선택</option>
+                                <option>-</option>
+                                <option>-</option>
+                              </select>
+                            </div>
+                          </td>
+                          <th><label for="" class="required">알람(이벤트) 이름</label></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <input type="text" id="" class="put-basic put-txt w80" placeholder="" />
+                              <ul class="unorder-list">
+                                <li class="color-orange">알람(이벤트) 이름은 최대 50자 까지 입력 가능합니다.</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">요일 설정</label></th>
+                          <td colspan="3">
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio2" id="radio-21" class="put-radio" checked />
+                                <label for="radio-21" class="radio-label">전체</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-22" class="put-radio" />
+                                <label for="radio-22" class="radio-label">월</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-23" class="put-radio" />
+                                <label for="radio-23" class="radio-label">화</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-24" class="put-radio" />
+                                <label for="radio-24" class="radio-label">수</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-25" class="put-radio" />
+                                <label for="radio-25" class="radio-label">목</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-26" class="put-radio" />
+                                <label for="radio-26" class="radio-label">금</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-27" class="put-radio" />
+                                <label for="radio-27" class="radio-label">토</label>
+                              </span>
+                              <ul class="unorder-list">
+                                <li class="color-orange">요일은 한 개 이상 선택해야 합니다.</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th class="va-m"><label for="" class="required">사용 기간 제한</label></th>
+                          <td colspan="3">
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio4" id="radio-41" class="put-radio" checked />
+                                <label for="radio-41" class="radio-label">미사용</label>
+                              </span>
+
+                              <span>
+                                <input type="radio" name="radio4" id="radio-42" class="put-radio" />
+                                <label for="radio-42" class="radio-label">직접입력</label>
+                              </span>
+
+                              <div class="flex jc-start date-wrap gap5">
+                                <input type="date" id="" class="put-basic put-txt size-130" placeholder="" disabled />
+                                <span class="put-between">~</span>
+                                <input type="date" id="" class="put-basic put-txt size-130" placeholder="" disabled />
+                                <button type="button" class="btn btn-date">1주일</button>
+                                <button type="button" class="btn btn-date">1개월</button>
+                                <button type="button" class="btn btn-date">1년</button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- /cont -->
+
+                <div class="cont">
+                  <h3 class="title-lv3">알람(이벤트) 조건</h3>
+
+                  <div class="input-form">
+                    <table class="grid-list-b">
+                      <colgroup>
+                        <col width="10%" />
+                        <col width="" />
+                      </colgroup>
+                      <tbody>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">대상</label></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <div class="check-wrap">
+                                <span>
+                                  <input type="checkbox" name="" id="chk-all" class="put-check" />
+                                  <label for="chk-all" class="check-label">전체</label>
+                                </span>
+                              </div>
+                              <div class="flex flex-basis-100 jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="" value="[디바이스 그룹 이름][디바이스 이름(디바이스 ID)]" />
+                                <button type="button" class="btn btn-put">선택</button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">데이터</label></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <div class="flex flex-basis-100 jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="" value="[Data Container ID][Data Field 이름]" />
+                                <button type="button" class="btn btn-put">선택</button>
+                              </div>
+
+                              <div class="flex flex-basis-100 jc-start gap20">
+                                <select class="put-basic put-select size-100" id="">
+                                  <option>범위</option>
+                                  <option>범위 내</option>
+                                  <option>범위 외</option>
+                                </select>
+
+                                <div class="flex jc-start align-items-center gap5">
+                                  <span class="td-tit">데이터 값</span>
+                                  <select class="put-basic put-select size-60" id="">
+                                    <option value="EQ">=</option>
+                                    <option value="NEQ">≠</option>
+                                    <option value="AOV">≥</option>
+                                    <option value="OV">&gt;</option>
+                                    <option value="AUN">≤</option>
+                                    <option value="UN">&lt;</option>
+                                  </select>
+                                  <input type="text" class="put-basic put-txt size-100" id="" placeholder="" />
+                                </div>
+                              </div>
+
+                              <button type="button" class="btn btn-line with-icon">
+                                <i class="fa-solid fa-plus"></i>
+                                AND
+                              </button>
+
+                              <ul class="unorder-list">
+                                <li class="color-orange">최대 2개까지 추가 가능</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- AND 데이터 추가 시 -->
+                        <tr class="bg-blue small-pad">
+                          <th><span class="td-tit">AND</span></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <div class="flex flex-basis-100 jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="" value="[Data Container ID][Data Field 이름]" />
+                                <button type="button" class="btn btn-put">선택</button>
+                              </div>
+
+                              <div class="flex jc-start gap20">
+                                <select class="put-basic put-select size-100" id="">
+                                  <option>범위</option>
+                                  <option>범위 내</option>
+                                  <option>범위 외</option>
+                                </select>
+
+                                <div class="flex jc-start align-items-center gap5">
+                                  <span class="td-tit">데이터 값</span>
+                                  <select class="put-basic put-select size-60" id="">
+                                    <option value="EQ">=</option>
+                                    <option value="NEQ">≠</option>
+                                    <option value="AOV">≥</option>
+                                    <option value="OV">&gt;</option>
+                                    <option value="AUN">≤</option>
+                                    <option value="UN">&lt;</option>
+                                  </select>
+                                  <input type="text" class="put-basic put-txt size-100" id="" placeholder="" />
+
+                                  <button type="button" class="btn btn-line with-icon">
+                                    <i class="fa-solid fa-plus"></i>
+                                    AND
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- OR 추가시  -->
+                        <tr class="bg-gray">
+                          <th colspan="2"><span class="td-tit">OR</span></th>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">대상</label></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <div class="check-wrap">
+                                <span>
+                                  <input type="checkbox" name="" id="chk-all" class="put-check" />
+                                  <label for="chk-all" class="check-label">전체</label>
+                                </span>
+                              </div>
+                              <div class="flex flex-basis-100 jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="" value="[디바이스 그룹 이름][디바이스 이름(디바이스 ID)]" />
+                                <button type="button" class="btn btn-put">선택</button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">데이터</label></th>
+                          <td>
+                            <div class="flex flex-wrap jc-start gap5">
+                              <div class="flex flex-basis-100 jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="" value="[Data Container ID][Data Field 이름]" />
+                                <button type="button" class="btn btn-put">선택</button>
+                              </div>
+
+                              <div class="flex flex-basis-100 jc-start gap20">
+                                <select class="put-basic put-select size-100" id="">
+                                  <option>범위</option>
+                                  <option>범위 내</option>
+                                  <option>범위 외</option>
+                                </select>
+
+                                <div class="flex jc-start align-items-center gap5">
+                                  <span class="td-tit">데이터 값</span>
+                                  <select class="put-basic put-select size-60" id="">
+                                    <option value="EQ">=</option>
+                                    <option value="NEQ">≠</option>
+                                    <option value="AOV">≥</option>
+                                    <option value="OV">&gt;</option>
+                                    <option value="AUN">≤</option>
+                                    <option value="UN">&lt;</option>
+                                  </select>
+                                  <input type="text" class="put-basic put-txt size-100" id="" placeholder="" />
+                                </div>
+                              </div>
+
+                              <button type="button" class="btn btn-line with-icon">
+                                <i class="fa-solid fa-plus"></i>
+                                AND
+                              </button>
+
+                              <ul class="unorder-list">
+                                <li class="color-orange">최대 2개까지 추가 가능</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="btn-wrap center mt10">
+                    <button type="button" class="btn btn-line with-icon">
+                      <i class="fa-solid fa-plus"></i>
+                      OR
+                    </button>
+                  </div>
+                </div>
+                <!-- /cont -->
+
+                <div class="cont">
+                  <h3 class="title-lv3">알람(이벤트) 설정</h3>
+
+                  <div class="input-form">
+                    <table class="grid-list-b">
+                      <colgroup>
+                        <col width="10%" />
+                        <col width="40%" />
+                        <col width="10%" />
+                        <col width="40%" />
+                      </colgroup>
+                      <tbody>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">메시지 설정</label></th>
+                          <td colspan="3">
+                            <div class="flex flex-wrap jc-start gap5">
+                              <input type="text" id="" class="put-basic put-txt" placeholder="" value="[EVENT_NAME][DEVICE_NAME]:[CONTENT]" />
+                              <ul class="unorder-list">
+                                <li class="color-orange">대괄호 안의 내용 수정 시, 정확한 메시지 수신 불가</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">메시지 수신 설정</label></th>
+                          <td colspan="3">
+                            <div class="flex jc-start radio-wrap w50">
+                              <span>
+                                <input type="radio" name="radio3" id="radio-31" class="put-radio" checked />
+                                <label for="radio-31" class="radio-label">E-Mail</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio3" id="radio-32" class="put-radio" />
+                                <label for="radio-32" class="radio-label">URL</label>
+                              </span>
+
+                              <div class="flex jc-start gap5">
+                                <input type="text" id="" class="put-basic put-txt" placeholder="E-Mail 주소" />
+                                <button type="button" class="btn btn-line-icon">
+                                  <i class="fa-solid fa-plus"></i>
+                                </button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">수신 반복 설정</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio5" id="radio-51" class="put-radio" checked />
+                                <label for="radio-51" class="radio-label">미사용</label>
+                              </span>
+
+                              <span>
+                                <input type="radio" name="radio5" id="radio-52" class="put-radio" />
+                                <label for="radio-52" class="radio-label">반복 주기</label>
+                              </span>
+
+                              <div class="flex jc-start align-items-center gap10">
+                                <input type="number" id="" class="put-basic put-number size-50" placeholder="" disabled />
+                                <span class="put-between">시간</span>
+                                <input type="number" id="" class="put-basic put-number size-50" placeholder="" disabled />
+                                <span class="put-between">분</span>
+                              </div>
+                            </div>
+                          </td>
+                          <th><label for="" class="required">수신 제한 설정</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio5" id="radio-51" class="put-radio" checked />
+                                <label for="radio-51" class="radio-label">미사용</label>
+                              </span>
+
+                              <span>
+                                <input type="radio" name="radio5" id="radio-52" class="put-radio" />
+                                <label for="radio-52" class="radio-label">반복 주기</label>
+                              </span>
+
+                              <div class="flex jc-start align-items-center gap5">
+                                <input type="time" id="" class="put-basic put-time size-100" placeholder="" disabled />
+                                <span class="put-between">~</span>
+                                <input type="time" id="" class="put-basic put-time size-100" placeholder="" disabled />
+                              </div>
+
+                              <ul class="unorder-list">
+                                <li class="color-orange">수신 제한 시간에 이벤트가 발생할 경우, 수신 가능 시간이 된 후 메시지 전송됨</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- /cont -->
+              </div>
+            </form>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page gray">목록</button>
+            <button type="button" class="btn btn-page navy">저장</button>
+          </div>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

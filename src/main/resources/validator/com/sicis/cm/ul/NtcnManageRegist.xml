@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.1//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_1.dtd">
+
+<form-validation>
+
+    <formset>
+		<form name="ntcnInfoVO">
+			<field property="ntcnTtl" depends="required, maxlength">
+			<arg0 key="제목" />
+			<arg1 key="100" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>100</var-value>
+				</var>
+			</field>
+			<field property="useYn" depends="required">
+				<arg0 key="사용여부" />
+			</field>
+			<field property="sndngMthd" depends="required">
+				<arg0 key="알림발송방법" />
+			</field>
+			<field property="sndngSe" depends="required">
+				<arg0 key="알림발송구분" />
+			</field>
+			<field property="ntcnCn" depends="required, maxlength">
+			<arg0 key="알림내용" />
+			<arg1 key="4000" resource="true"/>
+				<var>
+					<var-name>maxlength</var-name>
+					<var-value>4000</var-value>
+				</var>
+			</field>
+		</form>
+    </formset>
+
+</form-validation>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.cm.mapper.CmmnCodeMapper">
+
+	<select id="selectCmmnCodeComboList" parameterType="CmmnCodeVO" resultType="CmmnCodeVO">
+		/* mapper_cmmnCode.xml selectCmmnCodeComboList */
+		SELECT
+			COM_CD AS CD ,
+		    COM_CD_NM AS CD_NM ,
+		    ETC_VL AS ETC_VL ,
+		    ROW_NUMBER() OVER(ORDER BY B.SORT_SN ASC) AS RNUM
+		FROM TB_SYS_COM_CD_GROUP A, TB_SYS_COM_CD B
+		WHERE A.GROUP_CD = B.GROUP_CD AND A.USE_YN = B.USE_YN AND A.GROUP_CD = #{groupCd}
+			<if test="etcVl != null and etcVl != ''">
+		  	AND B.ETC_VL = #{etcVl }
+		  </if>
+		AND A.USE_YN = 'Y' ORDER BY B.SORT_SN
+	</select>
+
+	<select id="selectCmmnGrpCodeList" parameterType="CmmnGrpCodeVO" resultType="CmmnGrpCodeVO">
+		/* mapper_cmmnCode.xml selectCmmnGrpCodeList */
+		SELECT A.GROUP_CD
+			 , A.GROUP_CD_NM
+			 , A.USE_YN
+			 , (CASE A.USE_YN WHEN 'Y' THEN '사용' ELSE '미사용' END) AS USE_YN_NM
+			 , ROW_NUMBER() OVER(ORDER BY A.GROUP_CD) AS RNUM
+		FROM TB_SYS_COM_CD_GROUP A
+		WHERE 1=1
+		<if test="searchKeyword != null and searchKeyword != ''"  >
+			<if test="searchType == 'code'">
+				AND GROUP_CD LIKE CONCAT('%', #{searchKeyword}, '%')
+		  	</if>
+		  	<if test="searchType == 'codeNm'" >
+				AND GROUP_CD_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+			</if>
+			<if test="searchType == 'all'" >
+				AND (GROUP_CD LIKE CONCAT('%', #{searchKeyword}, '%')
+				OR GROUP_CD_NM LIKE CONCAT('%', #{searchKeyword}, '%'))
+			</if>
+		</if>
+	</select>
+	<select id="selectGroupCodeOne" parameterType="String" resultType="CmmnGrpCodeVO">
+		SELECT A.GROUP_CD
+			 , A.GROUP_CD_NM
+			 , A.USE_YN
+			 , (CASE A.USE_YN WHEN 'Y' THEN '사용' ELSE '미사용' END) AS USE_YN_NM
+		FROM TB_SYS_COM_CD_GROUP A
+		WHERE GROUP_CD = #{groupCd}
+	</select>
+	<select id="selectCmmnCodeList" parameterType="String" resultType="CmmnCodeVO">
+		/* mapper_cmmnCode.xml selectCmmnCodeList */
+		SELECT B.GROUP_CD
+			, B.COM_CD
+			, B.COM_CD_NM
+			, B.CD_DSCTN
+			, B.ETC_VL
+			, B.SORT_SN
+			, B.USE_YN
+		    , B.CD_EXPLN
+		    , A.GROUP_CD_NM
+		, (CASE B.USE_YN WHEN 'Y' THEN '사용' ELSE '미사용' END) AS USE_YN_NM
+		, ROW_NUMBER() OVER(ORDER BY B.SORT_SN) AS RNUM
+		FROM TB_SYS_COM_CD_GROUP A,
+		TB_SYS_COM_CD B
+		WHERE A.GROUP_CD = B.GROUP_CD
+		<if test='groupCd != null and groupCd != ""'>
+			AND A.GROUP_CD = #{groupCd}
+		</if>
+	</select>
+
+	<select id="selectCmmnCodeOne" parameterType="hashMap" resultType="egovMap">
+		/* mapper_cmmnCode.xml selectCmmnCodeList */
+		SELECT B.GROUP_CD AS CM_GROUP_CD
+		, B.COM_CD
+		, B.COM_CD_NM
+		, B.CD_DSCTN
+		, B.ETC_VL
+		, B.SORT_SN
+		, B.USE_YN
+		, B.CD_EXPLN
+		, A.GROUP_CD_NM AS CM_GROUP_CD_NM
+		FROM TB_SYS_COM_CD_GROUP A,
+		TB_SYS_COM_CD B
+		WHERE A.GROUP_CD = B.GROUP_CD
+		<if test='comCd != null and comCd != ""'>
+			AND B.COM_CD = #{comCd}
+		</if>
+		<if test='groupCd != null and groupCd != ""'>
+			AND A.GROUP_CD = #{groupCd}
+			LIMIT 1
+		</if>
+	</select>
+
+	<select id="selectExistCmmnGrpCode" parameterType="CmmnGrpCodeVO" resultType="int">
+		/* mapper_cmmnCode.xml selectExistCmmnGrpCode */
+		SELECT COUNT(*)
+		FROM TB_SYS_COM_CD_GROUP
+		WHERE GROUP_CD = #{groupCd}
+	</select>
+
+    <insert id="createCmmnGrpCode" parameterType="CmmnGrpCodeVO">
+    	/* mapper_cmmnCode.xml createCmmnGrpCode */
+        INSERT INTO TB_SYS_COM_CD_GROUP (
+			GROUP_CD
+            , GROUP_CD_NM
+            , USE_YN
+			, REG_DT
+        	, REG_ID
+        	, MDFCN_DT
+        	, MDFCN_ID
+    ) VALUES (
+          #{groupCd}
+        , #{groupCdNm}
+        , #{useYn}
+        <!--&lt;!&ndash; , TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') &ndash;&gt;-->
+        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+        , #{regId}
+        <!--&lt;!&ndash; , TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') &ndash;&gt;-->
+        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+        , #{regId}
+        )
+    </insert>
+
+    <update id="updateCmmnGrpCode" parameterType="CmmnGrpCodeVO">
+    	/* mapper_cmmnCode.xml updateCmmnGrpCode */
+        UPDATE TB_SYS_COM_CD_GROUP
+            SET GROUP_CD_NM   = #{groupCdNm}
+              , USE_YN      = #{useYn}
+              <!--&lt;!&ndash; , MDFCN_DT    = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') &ndash;&gt;
+              , MDFCN_DT    = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+              , MDFCN_ID    = #{mdfcnId}-->
+		WHERE GROUP_CD = #{groupCd}
+    </update>
+
+    <update id="deleteCmmnGrpCode" parameterType="hashMap">
+    	/* mapper_cmmnCode.xml deleteCmmnGrpCode */
+        DELETE FROM TB_SYS_COM_CD_GROUP
+		WHERE GROUP_CD IN
+		<foreach collection="groupCdList" item="item" index="index" open="(" close=")" separator=",">
+		#{item}
+		</foreach>
+    </update>
+
+	<select id="selectExistCmmnCode" parameterType="CmmnCodeVO" resultType="int">
+		/* mapper_cmmnCode.xml selectExistCmmnCode */
+		SELECT COUNT(*)
+		FROM TB_SYS_COM_CD
+		WHERE COM_CD = #{comCd}
+		  AND GROUP_CD  = #{groupCd}
+	</select>
+
+    <insert id="createCmmnCode" parameterType="CmmnCodeVO">
+    	/* mapper_cmmnCode.xml createCmmnCode */
+        INSERT INTO TB_SYS_COM_CD (
+              COM_CD
+            , GROUP_CD
+            , COM_CD_NM
+            , CD_DSCTN
+            , ETC_VL
+            , SORT_SN
+            , USE_YN
+			, CD_EXPLN
+            , REG_DT
+            , REG_ID
+            , MDFCN_DT
+            , MDFCN_ID
+        ) VALUES (
+              #{comCd}
+            , #{groupCd}
+            , #{comCdNm}
+            , #{cdDsctn}
+            , #{etcVl}
+            , #{sortSn}
+            , #{useYn}
+            , #{cdExpln}
+            <!-- , TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') -->
+            , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+            , #{regId}
+            <!-- , TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') -->
+            , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+            , #{regId}
+        )
+    </insert>
+
+    <update id="updateCmmnCode" parameterType="CmmnCodeVO">
+    	/* mapper_cmmnCode.xml updateCmmnCode */
+        UPDATE TB_SYS_COM_CD
+            SET COM_CD_NM = #{comCdNm}
+              , CD_DSCTN    = #{cdDsctn}
+              , ETC_VL  = #{etcVl}
+              , SORT_SN    = #{sortSn}
+              , USE_YN     = #{useYn}
+              , CD_EXPLN     = #{cdExpln}
+              <!-- , MDFCN_DT   = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS') -->
+              , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+              , MDFCN_ID   = #{mdfcnId}
+		WHERE COM_CD = #{comCd}
+		  AND GROUP_CD  = #{groupCd}
+    </update>
+
+    <update id="deleteCmmnCode" parameterType="hashMap">
+    	/* mapper_cmmnCode.xml deleteCmmnCode */
+        DELETE FROM TB_SYS_COM_CD
+		WHERE COM_CD IN
+		<foreach collection="comCdList" item="item" index="index" open="(" close=")" separator=",">
+			#{item}
+		</foreach>
+    </update>
+
+	<select id="selectCmmnCodeGroupList" parameterType="hashMap" resultType="String">
+		SELECT COM_CD FROM TB_SYS_COM_CD
+		WHERE GROUP_CD IN(
+		<foreach collection="groupCdList" item="item" index="index" separator=",">
+		    #{item}
+		</foreach>
+		    )
+
+
+	</select>
+
+</mapper>

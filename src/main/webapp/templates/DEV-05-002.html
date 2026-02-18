@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>기기관리-펌웨어관리 상세</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2 on"><span>기기 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#" class="on">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">펌웨어관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>기기 관리</li>
+                <li>펌웨어 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <h2 class="title-lv2">onpoom_fota</h2>
+
+            <div class="detail-cont">
+              <div class="cont">
+                <h3 class="title-lv3">기본정보</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="10%" />
+                    <col width="23%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                  </colgroup>
+                  <tbody>
+                    <tr class="small-pad">
+                      <th>서비스</th>
+                      <td>김천시청 센서시설</td>
+                      <th>펌웨어 이름</th>
+                      <td>onpoom_fota</td>
+                      <th>펌웨어 상태</th>
+                      <td>
+                        <div class="flex jc-start align-items-center gap10">
+                          <span class="legend normal">사용가능</span>
+                          <button type="button" class="btn btn-put">사용중지</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="small-pad">
+                      <th>펌웨어 버전</th>
+                      <td>1.1.2</td>
+                      <th>펌웨어 최종수정일</th>
+                      <td>2023-04-12 19:38:22</td>
+                      <th>펌웨어 파일명</th>
+                      <td>
+                        <div class="flex jc-start align-items-center gap10">
+                          sample_main.bin
+                          <a href="#" class="btn btn-put" download>파일 다운로드</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>펌웨어 설명</th>
+                      <td colspan="5">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">펌웨어 버전 관리</h3>
+
+                <table class="grid-list-a">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr class="big-pad">
+                      <th>펌웨어 최종수정일</th>
+                      <th>펌웨어 버전</th>
+                      <th>데이터</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>1.1.2</td>
+                      <td>
+                        <div class="flex">
+                          <span class="legend normal">사용가능</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>1.1.0</td>
+                      <td>
+                        <div class="flex">
+                          <span class="legend normal">사용가능</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>1.0.7</td>
+                      <td>
+                        <div class="flex">
+                          <span class="legend normal">사용가능</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4 class="title-lv4 mt20">작업 이력</h4>
+                <table class="grid-list-b td-center">
+                  <colgroup>
+                    <col width="25%" />
+                    <col width="10%" />
+                    <col width="10%" />
+                    <col width="15%" />
+                    <col width="10%" />
+                    <col width="10%" />
+                    <col width="10%" />
+                    <col width="10%" />
+                  </colgroup>
+                  <thead>
+                    <tr class="small-pad">
+                      <th rowspan="2">작업일시</th>
+                      <th colspan="2">작업유형</th>
+                      <th rowspan="2">기기 수</th>
+                      <th colspan="4">결과</th>
+                    </tr>
+                    <tr class="small-pad">
+                      <th>작업상태</th>
+                      <th>예약 수정 / 전체 취소</th>
+                      <th>성공</th>
+                      <th>실패</th>
+                      <th>실행중</th>
+                      <th>대기중</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>업그레이드 즉시 실행</td>
+                      <td>-</td>
+                      <td>3</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td><a href="#" class="link btn-popopen1">3</a></td>
+                      <td>0</td>
+                    </tr>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>업그레이드 즉시 실행</td>
+                      <td>-</td>
+                      <td>3</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td><a href="#" class="link">3</a></td>
+                      <td>0</td>
+                    </tr>
+                    <tr>
+                      <td>2023-04-12 19:38:22</td>
+                      <td>업그레이드 즉시 실행</td>
+                      <td>-</td>
+                      <td>3</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td><a href="#" class="link">3</a></td>
+                      <td>0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page red">삭제</button>
+            <button type="button" class="btn btn-page blue">수정</button>
+            <button type="button" class="btn btn-page gray">목록</button>
+          </div>
+
+          <!-- 모달(레이어) 팝업 : 기본크기 -->
+          <article class="modal-wrap layerpop1">
+            <div class="layerpop-container h67">
+              <!-- 모달 팝업 -->
+              <header class="modal-header">
+                <img class="logo" src="./img/modal-logo.png" alt="EyesBox V2.0 IoT플랫폼" />
+                <button type="button" class="btn btn-close">닫기</button>
+              </header>
+
+              <form class="modal-body">
+                <div class="modal-cont">
+                  <h3 class="title-lv3">펌웨어 업그레이드 결과</h3>
+
+                  <div class="search-form">
+                    <div class="search-form-rows flex">
+                      <div class="row flex align-items-center">
+                        <div class="flex jc-start put-label">
+                          <label class="flex" for="">검색</label>
+                        </div>
+                        <div class="flex jc-start gap5">
+                          <select class="put-basic put-select size-100" id="">
+                            <option>전체</option>
+                            <option>-</option>
+                            <option>-</option>
+                          </select>
+                          <input type="text" class="put-basic put-txt" id="" placeholder="검색어를 입력해주세요." />
+                          <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- /search-form-rows -->
+                  </div>
+                  <!-- /search-form -->
+
+                  <div class="result-wrap">
+                    <div class="grid-wrap overflow-x">
+                      <table class="grid-list-b td-center mw100">
+                        <colgroup>
+                          <col />
+                          <col />
+                          <col />
+                          <col />
+                          <col />
+                        </colgroup>
+                        <thead>
+                          <tr>
+                            <th>디바이스 ID</th>
+                            <th>디바이스 이름</th>
+                            <th>실행 일시</th>
+                            <th>결과</th>
+                            <th>결과 메시지</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td>2024-08-19 09:17:59</td>
+                            <td>진행중</td>
+                            <td>-</td>
+                          </tr>
+                          <tr>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td>2024-08-19 09:17:59</td>
+                            <td>진행중</td>
+                            <td>-</td>
+                          </tr>
+                          <tr>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td class="tl">DOP-PSLMS23-355287110178872</td>
+                            <td>2024-08-19 09:17:59</td>
+                            <td>진행중</td>
+                            <td>-</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- pagination START -->
+                    <div class="pagination">
+                      <a href="#none" class="first">처음 페이지로 이동</a>
+                      <a href="#none" class="prev">이전 페이지로 이동</a>
+                      <a href="#none">1</a>
+                      <a href="#none">2</a>
+                      <a href="#none">3</a>
+                      <a href="#none">4</a>
+                      <a href="#none" class="on">5</a>
+                      <a href="#none">6</a>
+                      <a href="#none">7</a>
+                      <a href="#none">8</a>
+                      <a href="#none">9</a>
+                      <a href="#none">10</a>
+                      <a href="#none" class="next">다음 페이지로 이동</a>
+                      <a href="#none" class="last">마지막 페이지로 이동</a>
+                    </div>
+                    <!-- /pagination END -->
+                  </div>
+                  <!-- /result-wrap -->
+                </div>
+                <!-- /modal-cont -->
+              </form>
+
+              <footer class="modal-footer btn-wrap center gap10">
+                <button type="button" class="btn btn-page gray">취소</button>
+                <button type="button" class="btn btn-page navy">확인</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+
+  <script>
+    let pop1 = modalpopUp($('.layerpop1'), $('.btn-popopen1'));
+  </script>
+</html>

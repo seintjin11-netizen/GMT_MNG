@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.sm.sm.mapper.ServiceManageMapper">
+
+    <!-- 서비스 목록 총 건수 조회 -->
+    <select id="selectServiceListCnt" parameterType="ServiceManageVO" resultType="int">
+        /* serviceManageMapper.xml selectServiceListCnt */
+        /* 연계 x 쿼리 */
+        SELECT COUNT(SI.SRVC_ID)
+        FROM TB_MNG_SRVC_INFO SI
+        JOIN TB_SYS_USER_SRVC US ON SI.SRVC_ID = US.SRVC_ID
+        WHERE US.USER_ID = #{loginUserId}
+            AND SI.USE_YN = 'Y'
+            <if test="searchKeyword != null and searchKeyword != ''">
+                <choose>
+                    <when test="searchCondition == 1">
+                        AND SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                    </when>
+                    <when test="searchCondition == 2">
+                        AND SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                    </when>
+                    <otherwise>
+                        AND (
+                            SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                            OR SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                        )
+                    </otherwise>
+                </choose>
+            </if>
+        /* TODO: 연계 쿼리 작성 필요 */
+    </select>
+
+    <!-- 서비스 목록 조회 -->
+    <select id="selectServiceList" parameterType="ServiceManageVO" resultType="ServiceManageVO">
+        /* serviceManageMapper.xml selectServiceList */
+        SELECT ROW_NUMBER() OVER(ORDER BY T.REG_DT DESC, T.MDFCN_DT DESC) AS RNUM,
+               T.*,
+               COALESCE(DS.TOT_CNT, 0) AS DATA_COLLECT_TOT_CNT,
+               COALESCE(DS.SCS_CNT, 0) AS DATA_COLLECT_SUCCESS_CNT,
+               COALESCE(DS.FAIL_CNT, 0) AS DATA_COLLECT_FAIL_CNT,
+               COALESCE(CS.TOT_CNT, 0) AS CONTROL_TOT_CNT,
+               COALESCE(CS.SCS_CNT, 0) AS CONTROL_SUCCESS_CNT,
+               COALESCE(CS.EXCN_CNT, 0) AS CONTROL_EXCN_CNT,
+               COALESCE(CS.FAIL_CNT, 0) AS CONTROL_FAIL_CNT,
+               COALESCE(DU.DATA_USE_SZ, 0.00) AS DATA_USE
+        FROM (
+            SELECT SI.*
+            FROM TB_MNG_SRVC_INFO SI
+            WHERE 1 = 1
+                AND SI.USE_YN = 'Y'
+                <if test="searchKeyword != null and searchKeyword != ''">
+                    <choose>
+                        <when test="searchCondition == 1">
+                            AND SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                        </when>
+                        <when test="searchCondition == 2">
+                            AND SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                        </when>
+                        <otherwise>
+                            AND (
+                                SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                                OR SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                            )
+                        </otherwise>
+                    </choose>
+                </if>
+        ) AS T
+        INNER JOIN TB_SYS_USER_SRVC US
+            ON T.SRVC_ID = US.SRVC_ID
+            AND US.USER_ID = #{loginUserId}
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+            FROM VW_MNG_SRVC_DATA_STATS
+            GROUP BY SRVC_ID
+        ) DS ON T.SRVC_ID = DS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(EXCN_CNT) AS EXCN_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+            FROM VW_MNG_SRVC_CTRL_STATS
+            GROUP BY SRVC_ID
+        ) CS ON T.SRVC_ID = CS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   FORMAT(ROUND(DATA_USE_SZ, 2), 2) AS DATA_USE_SZ,
+                   MAX(REG_DT) AS REG_DT
+            FROM TB_MNG_SRVC_DATA_USE
+            GROUP BY SRVC_ID
+        ) DU ON T.SRVC_ID = DU.SRVC_ID
+        <if test="srvcRiList != null and srvcRiList.size() != 0">
+            WHERE T.RI IN
+            <foreach collection="srvcRiList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <!-- 서비스 상세 조회 -->
+    <select id="selectService" parameterType="ServiceManageVO" resultType="ServiceManageVO">
+        /* serviceManageMapper.xml selectService */
+        SELECT SI.*,
+               COALESCE(DS.TOT_CNT, 0) AS DATA_COLLECT_TOT_CNT,
+               COALESCE(DS.SCS_CNT, 0) AS DATA_COLLECT_SUCCESS_CNT,
+               COALESCE(DS.FAIL_CNT, 0) AS DATA_COLLECT_FAIL_CNT,
+               COALESCE(CS.TOT_CNT, 0) AS CONTROL_TOT_CNT,
+               COALESCE(CS.SCS_CNT, 0) AS CONTROL_SUCCESS_CNT,
+               COALESCE(CS.EXCN_CNT, 0) AS CONTROL_EXCN_CNT,
+               COALESCE(CS.FAIL_CNT, 0) AS CONTROL_FAIL_CNT,
+               COALESCE(DU.DATA_USE_SZ, 0.00) AS DATA_USE,
+               (SELECT COUNT(*) FROM TB_MNG_DVC_INFO WHERE SRVC_ID = SI.SRVC_ID AND USE_YN = 'Y') AS DVC_CNT,
+               (SELECT COUNT(*) FROM TB_MNG_DVC_INFO WHERE SRVC_ID = SI.SRVC_ID AND USE_YN = 'Y' AND DVC_ACTVTN_YN = 'Y') AS ACTIVATED,
+               (SELECT COUNT(*) FROM TB_MNG_DVC_INFO WHERE SRVC_ID = SI.SRVC_ID AND USE_YN = 'Y' AND DVC_ACTVTN_YN = 'N') AS DEACTIVATED
+        FROM TB_MNG_SRVC_INFO SI
+        INNER JOIN TB_SYS_USER_SRVC US
+            ON SI.SRVC_ID = US.SRVC_ID
+            AND US.USER_ID = #{loginUserId}
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+            FROM VW_MNG_SRVC_DATA_STATS
+            GROUP BY SRVC_ID
+        ) DS ON SI.SRVC_ID = DS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(EXCN_CNT) AS EXCN_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+            FROM VW_MNG_SRVC_CTRL_STATS
+            GROUP BY SRVC_ID
+        ) CS ON SI.SRVC_ID = CS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   FORMAT(ROUND(DATA_USE_SZ, 2), 2) AS DATA_USE_SZ,
+                   MAX(REG_DT) AS REG_DT
+            FROM TB_MNG_SRVC_DATA_USE
+            GROUP BY SRVC_ID
+        ) DU ON SI.SRVC_ID = DU.SRVC_ID
+        WHERE SI.RI = #{ri}
+        <if test='loginUserAuthorCode != "admin"'>
+            AND SI.USE_YN = 'Y'
+        </if>
+    </select>
+
+    <!-- 사용자관리- 서비스 목록 조회 -->
+    <select id="selectUserServiceList" resultType="egovMap">
+        SELECT
+            SRVC_ID
+            ,SRVC_NM
+        FROM TB_MNG_SRVC_INFO
+        WHERE USE_YN = 'Y'
+        ORDER BY REG_DT DESC
+    </select>
+
+    <!-- 사용자에게 부여된 서비스 목록을 조회한다. -->
+    <select id="selectAssignedServiceList" parameterType="LoginVO" resultType="egovMap">
+        /* serviceManageMapper.xml selectAssignedServiceList */
+        SELECT SI.*
+        FROM TB_SYS_USER_SRVC US
+        JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID
+        WHERE US.USER_ID = #{userId}
+        AND SI.USE_YN = 'Y'
+    </select>
+
+    <!-- 선택한 서비스를 이용할 수 있는 사용자 목록을 조회한다. -->
+    <select id="selectServiceUserList" parameterType="ServiceManageVO" resultType="egovMap">
+        /* serviceManageMapper.xml selectServiceUserList */
+        SELECT US.*,
+               UI.USER_NM
+        FROM TB_SYS_USER_SRVC US
+        JOIN TB_SYS_USER_INFO UI ON US.USER_ID = UI.USER_ID
+        WHERE US.SRVC_ID = #{srvcId}
+        AND UI.USE_YN = 'Y'
+        ORDER BY UI.USER_NM
+    </select>
+
+    <!-- 서비스 단일 삭제 -->
+    <update id="deleteService" parameterType="ServiceManageVO">
+        /* serviceManageMapper.xml deleteService */
+        UPDATE TB_MNG_SRVC_INFO
+        SET USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{mdfcnId}
+        WHERE RI = #{ri}
+    </update>
+
+    <!-- 서비스 다중 삭제 -->
+    <update id="deleteServiceList" parameterType="list">
+        /* serviceManageMapper.xml deleteServiceList */
+        UPDATE TB_MNG_SRVC_INFO
+        SET USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{list[0].mdfcnId}
+        WHERE RI IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.ri}
+        </foreach>
+    </update>
+
+    <select id="checkDuplicateService" parameterType="map" resultType="int">
+        /* serviceManageMapper.xml checkDuplicateService */
+        SELECT COUNT(*)
+        FROM TB_MNG_SRVC_INFO
+        WHERE USE_YN = 'Y'
+        <choose>
+            <when test='target == "srvcId"'>
+                AND SRVC_ID = #{targetValue}
+            </when>
+            <when test='target == "srvcNm"'>
+                AND SRVC_NM = #{targetValue}
+            </when>
+        </choose>
+        <if test='ri != null and ri != ""'>
+            AND RI != #{ri}
+        </if>
+    </select>
+
+    <insert id="processService" parameterType="ServiceManageVO">
+        /* serviceManageMapper.xml processService */
+        <selectKey resultType="String" keyProperty="srvcId" order="BEFORE">
+            <choose>
+                <when test='srvcId != null and srvcId != ""'>
+                    SELECT #{srvcId} FROM DUAL
+                </when>
+                <otherwise>
+                    SELECT CONCAT('SRVC', DATE_FORMAT(CURDATE(), '%Y%m%d'), LPAD(NEXTVAL(TB_MNG_SRVC_INFO_SEQ), 8, '0'))
+                </otherwise>
+            </choose>
+        </selectKey>
+        INSERT INTO TB_MNG_SRVC_INFO (
+            SRVC_ID,
+            RI,
+            SRVC_NM,
+            DATA_CLCT_CYCL_SE_CD,
+            DATA_CLCT_CYCL,
+            DVC_REG_PLCY_SE,
+            SRVC_ACS_KEY_USE_YN,
+            SRVC_ACS_KEY,
+            MQTT_USE_YN,
+            MQTT_ID,
+            MQTT_PSWD,
+            CYCL_RPT_YN,
+            CYCL_RPT_ADDR,
+            TRMNL_REG_YN,
+            TRMNL_REG_ADDR,
+            CNTRL_RSLT_YN,
+            CNTRL_RSLT_ADDR,
+            REG_DT,
+            REG_ID,
+            MDFCN_DT,
+            MDFCN_ID
+        ) VALUES (
+            #{srvcId},
+    <choose>
+        <when test='ri != null and ri != ""'>
+            #{ri},
+        </when>
+        <otherwise>
+            CONCAT(#{platformRoot}, '/', #{srvcId}),
+        </otherwise>
+    </choose>
+            #{srvcNm},
+            #{dataClctCyclSeCd},
+            #{dataClctCycl},
+            #{dvcRegPlcySe},
+            #{srvcAcsKeyUseYn},
+            #{srvcAcsKey},
+            #{mqttUseYn},
+            #{mqttId},
+            #{mqttPswd},
+            #{cyclRptYn},
+            #{cyclRptAddr},
+            #{trmnlRegYn},
+            #{trmnlRegAddr},
+            #{cntrlRsltYn},
+            #{cntrlRsltAddr},
+            NOW(),
+            #{regId},
+            NOW(),
+            #{mdfcnId}
+        ) ON DUPLICATE KEY UPDATE
+            SRVC_NM = #{srvcNm},
+            DATA_CLCT_CYCL_SE_CD = #{dataClctCyclSeCd},
+            DATA_CLCT_CYCL = #{dataClctCycl},
+            DVC_REG_PLCY_SE = #{dvcRegPlcySe},
+            SRVC_ACS_KEY_USE_YN = #{srvcAcsKeyUseYn},
+            SRVC_ACS_KEY = #{srvcAcsKey},
+            MQTT_USE_YN = #{mqttUseYn},
+            MQTT_ID = #{mqttId},
+            MQTT_PSWD = #{mqttPswd},
+            CYCL_RPT_YN = #{cyclRptYn},
+            CYCL_RPT_ADDR = #{cyclRptAddr},
+            TRMNL_REG_YN = #{trmnlRegYn},
+            TRMNL_REG_ADDR = #{trmnlRegAddr},
+            CNTRL_RSLT_YN = #{cntrlRsltYn},
+            CNTRL_RSLT_ADDR = #{cntrlRsltAddr},
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{mdfcnId}
+    </insert>
+    <select id="selectServiceDataModelList" resultType="ServiceManageVO">
+    /* serviceManageMapper.xml selectServiceDataModelList */
+    SELECT SRVC_NM, SRVC_ID
+    FROM TB_MNG_SRVC_INFO
+    WHERE USE_YN ='Y'
+    ORDER BY REG_DT desc
+    </select>
+
+    <!-- 대시보드 서비스 리스트 조회 -->
+    <select id="selectDashboardServiceList" parameterType="ServiceManageVO" resultType="ServiceManageVO">
+        /* serviceManageMapper.xml selectDashboardServiceList */
+        SELECT SI.*,
+               COALESCE(DS.TOT_CNT, 0) AS DATA_COLLECT_TOT_CNT,
+               COALESCE(CS.TOT_CNT, 0) AS CONTROL_TOT_CNT,
+               COALESCE(DU.DATA_USE_SZ, 0.00) AS DATA_USE,
+               (SELECT COUNT(*) FROM TB_MNG_DVC_INFO WHERE SRVC_ID = SI.SRVC_ID AND USE_YN = 'Y') AS DVC_CNT
+          FROM TB_MNG_SRVC_INFO SI
+         INNER JOIN TB_SYS_USER_SRVC US
+            ON SI.SRVC_ID = US.SRVC_ID
+           AND US.USER_ID = #{loginUserId}
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+              FROM VW_MNG_SRVC_DATA_STATS
+             GROUP BY SRVC_ID
+        ) DS ON SI.SRVC_ID = DS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   SUM(TOT_CNT) AS TOT_CNT,
+                   SUM(SCS_CNT) AS SCS_CNT,
+                   SUM(FAIL_CNT) AS FAIL_CNT
+            FROM VW_MNG_SRVC_CTRL_STATS
+            GROUP BY SRVC_ID
+        ) CS ON SI.SRVC_ID = CS.SRVC_ID
+        LEFT JOIN (
+            SELECT SRVC_ID,
+                   FORMAT(ROUND(DATA_USE_SZ, 2), 2) AS DATA_USE_SZ,
+                   MAX(REG_DT) AS REG_DT
+            FROM TB_MNG_SRVC_DATA_USE
+            GROUP BY SRVC_ID
+        ) DU ON SI.SRVC_ID = DU.SRVC_ID
+        WHERE SI.USE_YN = 'Y'
+        ORDER BY DATA_USE DESC, DVC_CNT DESC
+    </select>
+
+    <!-- 서비스 목록을 엑셀 다운로드 형식에 맞게 조회한다. -->
+    <select id="selectServiceListExcel" parameterType="ServiceManageVO" resultType="EgovMap">
+        /* serviceManageMapper.xml selectServiceListExcel */
+        SELECT T.*,
+        COALESCE(DS.TOT_CNT, 0) AS DATA_COLLECT_TOT_CNT,
+        COALESCE(DS.SCS_CNT, 0) AS DATA_COLLECT_SUCCESS_CNT,
+        COALESCE(DS.FAIL_CNT, 0) AS DATA_COLLECT_FAIL_CNT,
+        COALESCE(CS.TOT_CNT, 0) AS CONTROL_TOT_CNT,
+        COALESCE(CS.SCS_CNT, 0) AS CONTROL_SUCCESS_CNT,
+        COALESCE(CS.EXCN_CNT, 0) AS CONTROL_EXCN_CNT,
+        COALESCE(CS.FAIL_CNT, 0) AS CONTROL_FAIL_CNT,
+        COALESCE(DU.DATA_USE_SZ, 0.00) AS DATA_USE
+        FROM (
+        SELECT SI.*
+        FROM TB_MNG_SRVC_INFO SI
+        WHERE SI.USE_YN = 'Y'
+        <if test="searchKeyword != null and searchKeyword != ''">
+            <choose>
+                <when test="searchCondition == 1">
+                    AND SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                </when>
+                <when test="searchCondition == 2">
+                    AND SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                    SI.SRVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                    OR SI.RI LIKE CONCAT('%', #{searchKeyword}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>
+        ) AS T
+        INNER JOIN TB_SYS_USER_SRVC US
+        ON T.SRVC_ID = US.SRVC_ID
+        AND US.USER_ID = #{loginUserId}
+        LEFT JOIN (
+        SELECT SRVC_ID,
+        SUM(TOT_CNT) AS TOT_CNT,
+        SUM(SCS_CNT) AS SCS_CNT,
+        SUM(FAIL_CNT) AS FAIL_CNT
+        FROM VW_MNG_SRVC_DATA_STATS
+        GROUP BY SRVC_ID
+        ) DS ON T.SRVC_ID = DS.SRVC_ID
+        LEFT JOIN (
+        SELECT SRVC_ID,
+        SUM(TOT_CNT) AS TOT_CNT,
+        SUM(SCS_CNT) AS SCS_CNT,
+        SUM(EXCN_CNT) AS EXCN_CNT,
+        SUM(FAIL_CNT) AS FAIL_CNT
+        FROM VW_MNG_SRVC_CTRL_STATS
+        GROUP BY SRVC_ID
+        ) CS ON T.SRVC_ID = CS.SRVC_ID
+        LEFT JOIN (
+        SELECT SRVC_ID,
+        FORMAT(ROUND(DATA_USE_SZ, 2), 2) AS DATA_USE_SZ,
+        MAX(REG_DT) AS REG_DT
+        FROM TB_MNG_SRVC_DATA_USE
+        GROUP BY SRVC_ID
+        ) DU ON T.SRVC_ID = DU.SRVC_ID
+    </select>
+
+</mapper>

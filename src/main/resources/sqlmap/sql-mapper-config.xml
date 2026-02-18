@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<settings>
+		<setting name="mapUnderscoreToCamelCase" value="true" />
+		<setting name="jdbcTypeForNull" value="NULL" />
+		<setting name="callSettersOnNulls" value="true"/>
+	</settings>
+
+    <typeAliases>
+		<typeAlias alias="egovMap" type="org.egovframe.rte.psl.dataaccess.util.EgovMap"/>
+
+		<!-- 대시보드 -->
+		<!-- 서비스 운영 현황 (ic.so) -->
+
+		<!-- 기기 상태 및 주지보고 상태 현황 (ic.ps) -->
+		<typeAlias alias="DeviceStatusVO" type="com.gcp.iot.web.ic.ps.vo.DeviceStatusVO"/>
+
+		<typeAlias alias="AcpDVO" type="com.gcp.iot.web.vo.dvo.AcpDVO"/>
+		<typeAlias alias="AeDVO" type="com.gcp.iot.web.vo.dvo.AeDVO"/>
+		<typeAlias alias="CbDVO" type="com.gcp.iot.web.vo.dvo.CbDVO"/>
+		<typeAlias alias="CinDVO" type="com.gcp.iot.web.vo.dvo.CinDVO"/>
+		<typeAlias alias="CntDVO" type="com.gcp.iot.web.vo.dvo.CntDVO"/>
+		<typeAlias alias="CsrDVO" type="com.gcp.iot.web.vo.dvo.CsrDVO"/>
+		<typeAlias alias="FcntDVO" type="com.gcp.iot.web.vo.dvo.FcntDVO"/>
+		<typeAlias alias="GrpDVO" type="com.gcp.iot.web.vo.dvo.GrpDVO"/>
+		<typeAlias alias="HitDVO" type="com.gcp.iot.web.vo.dvo.HitDVO"/>
+		<typeAlias alias="LcpDVO" type="com.gcp.iot.web.vo.dvo.LcpDVO"/>
+		<typeAlias alias="LookupDVO" type="com.gcp.iot.web.vo.dvo.LookupDVO"/>
+		<typeAlias alias="MgoDVO" type="com.gcp.iot.web.vo.dvo.MgoDVO"/>
+		<typeAlias alias="MmsDVO" type="com.gcp.iot.web.vo.dvo.MmsDVO"/>
+		<typeAlias alias="NodDVO" type="com.gcp.iot.web.vo.dvo.NodDVO"/>
+		<typeAlias alias="ReqDVO" type="com.gcp.iot.web.vo.dvo.ReqDVO"/>
+		<typeAlias alias="SmdDVO" type="com.gcp.iot.web.vo.dvo.SmdDVO"/>
+		<typeAlias alias="SriDVO" type="com.gcp.iot.web.vo.dvo.SriDVO"/>
+		<typeAlias alias="SubDVO" type="com.gcp.iot.web.vo.dvo.SubDVO"/>
+		<typeAlias alias="TmDVO" type="com.gcp.iot.web.vo.dvo.TmDVO"/>
+		<typeAlias alias="TrDVO" type="com.gcp.iot.web.vo.dvo.TrDVO"/>
+		<typeAlias alias="TsiDVO" type="com.gcp.iot.web.vo.dvo.TsiDVO"/>
+		<typeAlias alias="TsDVO" type="com.gcp.iot.web.vo.dvo.TsDVO"/>
+		<typeAlias alias="MgcDVO" type="com.gcp.iot.web.vo.dvo.MgcDVO"/>
+		<typeAlias alias="ExinDVO" type="com.gcp.iot.web.vo.dvo.ExinDVO"/>
+
+		<!-- 플랫폼 구독 연계 (cc.bp) -->
+		<typeAlias alias="MeasurementDataManageVO" type="com.gcp.iot.web.cc.bp.vo.MeasurementDataManageVO"/>
+
+		<!-- 알림 (cc.bp) -->
+		<typeAlias alias="NtcnInfoVO" type="com.gcp.iot.web.cc.bp.vo.NtcnInfoVO"/>
+		<typeAlias alias="NtcnVO" type="com.gcp.iot.web.cc.bp.vo.NtcnVO"/>
+
+		<!-- 인증코드 (cc.bp) -->
+		<typeAlias alias="VerificationCodeVO" type="com.gcp.iot.web.cc.bp.vo.VerificationCodeVO"/>
+
+		<!-- User Access -->
+		<typeAlias alias="UserVO" type="com.gcp.iot.web.ss.um.vo.UserVO"/>
+		<typeAlias alias="LoginVO" type="com.gcp.iot.web.ua.ul.vo.LoginVO"/>
+		<typeAlias alias="UserRegistVO" type="com.gcp.iot.web.ua.ur.vo.UserRegistVO"/>
+
+		<!-- 서비스 관리 (sm.sm) -->
+		<typeAlias alias="ServiceManageVO" type="com.gcp.iot.web.sm.sm.vo.ServiceManageVO"/>
+
+		<!-- 기기 관리 (dm.dm) -->
+		<typeAlias alias="DeviceManageVO" type="com.gcp.iot.web.dm.dm.vo.DeviceManageVO"/>
+
+		<!-- 기기 그룹 관리 (dm.gm) -->
+		<typeAlias alias="DeviceGroupManageVO" type="com.gcp.iot.web.dm.gm.vo.DeviceGroupManageVO"/>
+
+		<!-- 데이터 모델 관리 (dm.mm) -->
+		<typeAlias alias="DataModelManageVO" type="com.gcp.iot.web.dm.mm.vo.DataModelManageVO"/>
+		<typeAlias alias="DataModelFieldVO" type="com.gcp.iot.web.dm.mm.vo.DataModelFieldVO"/>
+
+		<!-- 펌웨어 관리 (dm.fm) -->
+		<typeAlias alias="FirmwareManageVO" type="com.gcp.iot.web.dm.fm.vo.FirmwareManageVO"/>
+		<typeAlias alias="FirmwareJobVO" type="com.gcp.iot.web.dm.fm.vo.FirmwareJobVO"/>
+		<typeAlias alias="FirmwareDvcVO" type="com.gcp.iot.web.dm.fm.vo.FirmwareDvcVO"/>
+		<typeAlias alias="FirmwareRsltVO" type="com.gcp.iot.web.dm.fm.vo.FirmwareRsltVO"/>
+
+		<!-- 장애 관리 (fm.fs) -->
+		<typeAlias alias="FaultManageVO" type="com.gcp.iot.web.fm.fs.vo.FaultManageVO"/>
+		<typeAlias alias="FaultResponseHistoryVO" type="com.gcp.iot.web.fm.fs.vo.FaultResponseHistoryVO"/>
+
+		<!-- 시스템 관리 (ss) -->
+		<typeAlias alias="UserManageVO" type="com.gcp.iot.web.ss.um.vo.UserManageVO"/>
+		<typeAlias alias="AuthorCodeVO" type="com.gcp.iot.web.ss.um.vo.AuthorCodeVO"/>
+		<typeAlias alias="BbsVO" type="com.gcp.iot.web.ss.bbs.vo.BbsVO"/>
+		<typeAlias alias="DetailFileVO" type="com.gcp.iot.web.cc.fm.vo.DetailFileVO"/>
+		<typeAlias alias="CmmnCodeVO" type="com.gcp.iot.web.ss.cm.vo.CmmnCodeVO"/>
+		<typeAlias alias="CmmnGrpCodeVO" type="com.gcp.iot.web.ss.cm.vo.CmmnGrpCodeVO"/>
+		<typeAlias alias="reportVO" type="com.gcp.iot.web.ss.rm.vo.ReportVO"/>
+		<typeAlias alias="reportIssueVO" type="com.gcp.iot.web.ss.rm.vo.ReportIssueVO"/>
+		<typeAlias alias="MenuVO" type="com.gcp.iot.web.ss.mm.vo.MenuVO"/>
+		<typeAlias alias="UserSrvcVO" type="com.gcp.iot.web.ss.um.vo.UserSrvcVO"/>
+
+		<!-- 시스템 관리 - 알람(이벤트) 관리 (ss.em) -->
+		<typeAlias alias="AlarmEventManageVO" type="com.gcp.iot.web.ss.em.vo.AlarmEventManageVO"/>
+		<typeAlias alias="AlarmEventConditionManageVO" type="com.gcp.iot.web.ss.em.vo.AlarmEventConditionManageVO"/>
+		<typeAlias alias="AlarmEventDowVO" type="com.gcp.iot.web.ss.em.vo.AlarmEventDowVO"/>
+		<typeAlias alias="AlarmEventUrlVO" type="com.gcp.iot.web.ss.em.vo.AlarmEventUrlVO"/>
+
+
+		<!-- 시스템 관리 - 접속통계관리 (ss.am) -->
+		<typeAlias alias="loginHistoryVO" type="com.gcp.iot.web.ss.am.vo.LoginHistoryVO"/>
+		<typeAlias alias="HistoryVO" type="com.gcp.iot.web.ss.am.vo.HistoryVO"/>
+		<typeAlias alias="VisitHistoryVO" type="com.gcp.iot.web.ss.am.vo.VisitHistoryVO"/>
+
+		<!-- 연계 시스템 관리 (lm) -->
+		<typeAlias alias="LinkApiInfoVO" type="com.gcp.iot.web.lm.lm.vo.LinkApiInfoVO"/>
+		<typeAlias alias="LinkApiHdrVO" type="com.gcp.iot.web.lm.lm.vo.LinkApiHdrVO"/>
+		<typeAlias alias="LinkApiHstryVO" type="com.gcp.iot.web.lm.lm.vo.LinkApiHstryVO"/>
+
+		<typeAlias alias="ClmtyBrdcHstryVO" type="com.gcp.iot.web.cc.ts.ClmtyBrdcHstryVO"/>
+
+    </typeAliases>
+</configuration>

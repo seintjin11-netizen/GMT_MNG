@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN" "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+<tiles-definitions>
+	<definition name="eyesbox" template="/WEB-INF/tiles/layouts/layout-basic.jsp" preparer="com.gcp.iot.web.config.tiles.MenuPreparer">
+		<put-attribute name="header" value="/WEB-INF/tiles/layouts/header.jsp"/>
+		<put-attribute name="top" value="/WEB-INF/tiles/layouts/top.jsp"/>
+		<put-attribute name="contents" value=""/>
+		<put-attribute name="footer" value="/WEB-INF/tiles/layouts/footer.jsp"/>
+	</definition>
+
+	<definition name="eyesbox-dashboard" template="/WEB-INF/tiles/layouts/layout-dashboard.jsp" preparer="com.gcp.iot.web.config.tiles.MenuPreparer">
+		<put-attribute name="header" value="/WEB-INF/tiles/layouts/header.jsp"/>
+		<put-attribute name="top" value="/WEB-INF/tiles/layouts/top.jsp"/>
+		<put-attribute name="contents" value="/WEB-INF/views/ic/ic/dashboard.jsp"/>
+	</definition>
+
+	<!-- Login -->
+	<definition name="eyesbox-login" template="/WEB-INF/views/ua/ul/loginForm.jsp">
+	</definition>
+
+	<!-- Register -->
+	<definition name="eyesbox-join" template="/WEB-INF/views/ua/ur/joinForm.jsp">
+	</definition>
+
+	<!-- Find Account -->
+	<definition name="eyesbox-find-id-form" template="/WEB-INF/views/ua/ul/selectFindIdForm.jsp">
+	</definition>
+
+	<definition name="eyesbox-find-id-result" template="/WEB-INF/views/ua/ul/selectFindIdResultView.jsp">
+	</definition>
+
+	<definition name="eyesbox-find-pw-form" template="/WEB-INF/views/ua/ul/selectFindPwForm.jsp">
+	</definition>
+
+	<definition name="eyesbox-find-pw-result" template="/WEB-INF/views/ua/ul/selectFindPwResultView.jsp">
+	</definition>
+
+	<!-- Unlock Account -->
+	<definition name="eyesbox-unlock-account-form" template="/WEB-INF/views/ua/ul/selectUnlockAccountForm.jsp">
+	</definition>
+
+	<definition name="*/*" extends="eyesbox">
+		<put-attribute name="contents" value="/WEB-INF/views/{1}/{2}.jsp"/>
+	</definition>
+
+	<definition name="*/*/*" extends="eyesbox">
+		<put-attribute name="contents" value="/WEB-INF/views/{1}/{2}/{3}.jsp"/>
+	</definition>
+
+	<definition name="*/*/*/*" extends="eyesbox">
+		<put-attribute name="contents" value="/WEB-INF/views/{1}/{2}/{3}/{4}.jsp"/>
+	</definition>
+
+</tiles-definitions>

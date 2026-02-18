@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.um.mapper.UserManageMapper">
+	<!-- 사용자 목록 총 건수 조회 -->
+	<select id="selectUserManageListCnt" parameterType="UserManageVO" resultType="int">
+		/* mapper-userManage.xml selectUserManageListCnt */
+		SELECT COUNT(*)
+		FROM (
+		SELECT A.USER_ID AS USER_ID
+		, A.INST_CD AS INST_CD
+		, A.PSWD_ENCPT AS PSWD_ENCPT
+		, A.USER_NM AS USER_NM
+		, A.LGN_FAIL_NMTM AS LGN_FAIL_NMTM
+		, A.LAST_LGN_DT AS LAST_CNTN_DT
+		, A.USE_YN AS USE_YN
+		, DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+		, A.REG_ID AS REG_ID
+		, DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+		, A.MDFCN_ID AS MDFCN_ID
+		, C.COM_CD_NM AS DEPT_NM
+		, A.STTS_CD
+		, A.TELNO_ENCPT AS TELNO_ENCPT
+		, A.EML_ADDR_ENCPT AS EML_ADDR_ENCPT
+		FROM TB_SYS_USER_INFO A
+		LEFT OUTER JOIN TB_SYS_COM_CD C ON (A.DEPT_CD = C.COM_CD)
+		<!-- 			UNION ALL -->
+		<!-- 			SELECT C.DP_ID AS USER_ID -->
+		<!-- 					, '' AS INST_CD -->
+		<!-- 					, C.DP_PWD AS PSWD_ENCPT -->
+		<!-- 					, C.DP_NAME AS USER_NM -->
+		<!-- 					, 0 AS LGN_FAILR_CO -->
+		<!-- 					, '' AS LAST_CNTN_DT -->
+		<!-- 					, 'Y' AS USE_YN -->
+		<!-- 					, TO_CHAR(TO_DATE(C.REG_DT, 'YYYYMMDDHH24MISS'), 'YYYY-MM-DD') AS REG_DT -->
+		<!-- 					, DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT -->
+		<!-- 					, '' AS DEL_YN -->
+		<!-- 					, C.REG_ID AS REG_ID -->
+		<!-- 					, TO_CHAR(TO_DATE(C.MDFCN_DT, 'YYYYMMDDHH24MISS'), 'YYYY-MM-DD') AS MDFCN_DT -->
+		<!-- 					, DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT -->
+		<!-- 					, C.MDFCN_ID AS MDFCN_ID -->
+		<!-- 					, C.AUTHOR_CODE AS AUTHOR_CODE -->
+		<!-- 					, COALESCE( -->
+		<!-- 						( -->
+		<!-- 							SELECT -->
+		<!-- 								AUTHOR_NM -->
+		<!-- 							  FROM TBCCAA001 -->
+		<!-- 							 WHERE AUTHOR_CODE = C.AUTHOR_CODE -->
+		<!-- 						) -->
+		<!-- 					  , '익명 사용자') AS AUTHOR_NM -->
+		<!-- 			 FROM TBSMUM002 C -->
+		<!-- 			WHERE 1=1 -->
+		) U
+		WHERE 1=1
+		AND USE_YN = 'Y'
+		<if test="searchSttsCd != null and searchSttsCd != ''">
+			AND U.STTS_CD = #{searchSttsCd}
+		</if>
+		<!--<if test="searchAuthorCode != null and searchAuthorCode != ''">
+			AND U.AUTHOR_CODE = #{searchAuthorCode}
+		</if>
+		<if test="searchUseYn != null and searchUseYn != ''">
+			AND U.USE_YN = #{searchUseYn}
+		</if>
+		<if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+			AND REPLACE(U.REG_DT, '-', '')<![CDATA[>=]]> REPLACE(#{searchBeginRegDt }, '-', '')
+		</if>
+		<if test="searchEndRegDt != null and searchEndRegDt != ''">
+			AND REPLACE(U.REG_DT, '-', '')<![CDATA[<=]]> REPLACE(#{searchEndRegDt }, '-', '')
+		</if>-->
+		<if test="searchKeyword != null and searchKeyword != ''">
+			<if test="searchCondition == 1">
+				AND U.USER_NM LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 2">
+				AND U.USER_ID LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 3">
+				AND U.EML_ADDR_ENCPT LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 4">
+				AND U.TELNO_ENCPT LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+		</if>
+	</select>
+
+	<!-- 사용자 목록 조회 -->
+	<select id="selectUserManageList" parameterType="UserManageVO" resultType="UserManageVO">
+		/* mapper-userManage.xml selectUserManageList */
+		SELECT	RNUM
+			,U.USER_ID
+			,U.INST_CD
+			,U.PSWD_ENCPT
+			,U.USER_NM
+			,U.TELNO_ENCPT
+			,U.EML_ADDR_ENCPT
+			,U.LGN_FAIL_NMTM
+			,U.LAST_LGN_DT
+			,U.USE_YN
+			,U.REG_DT
+			,U.REG_ID
+			,U.MDFCN_DT
+			,U.MDFCN_ID
+			,U.STTS_CD
+		FROM (
+		SELECT ROW_NUMBER() OVER(ORDER BY REG_DT DESC) AS RNUM
+			,USER_ID
+			,INST_CD
+			,PSWD_ENCPT
+			,USER_NM
+			,TELNO_ENCPT
+			,EML_ADDR_ENCPT
+			,LGN_FAIL_NMTM
+			,LAST_LGN_DT
+			,USE_YN
+			,REG_DT
+			,REG_ID
+			,MDFCN_DT
+			,MDFCN_ID
+			,STTS_CD
+		FROM TB_SYS_USER_INFO
+		<!-- 					WHERE 1=1 -->
+		<!-- 					UNION ALL -->
+		<!-- 					SELECT C.DP_ID AS USER_ID -->
+		<!-- 							, '' AS INST_CD -->
+		<!-- 							, '' AS LAST_CNTN_DT -->
+		<!-- 							, TO_CHAR(TO_DATE(C.REG_DT, 'YYYYMMDDHH24MISS'), 'YYYY-MM-DD') AS REG_DT -->
+		<!-- 							,DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT -->
+		<!-- 							, '' AS DEL_YN -->
+		<!-- 							, C.REG_ID AS REG_ID -->
+		<!-- 							, TO_CHAR(TO_DATE(C.MDFCN_DT, 'YYYYMMDDHH24MISS'), 'YYYY-MM-DD') AS MDFCN_DT -->
+		<!-- 							,DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT -->
+		<!-- 							, C.AUTHOR_CODE AS AUTHOR_CODE -->
+		<!-- 							, COALESCE( -->
+		<!-- 								( -->
+		<!-- 									SELECT -->
+		<!-- 										AUTHOR_NM -->
+		<!-- 									  FROM TBCCAA001 -->
+		<!-- 									 WHERE AUTHOR_CODE = C.AUTHOR_CODE -->
+		<!-- 								) -->
+		<!-- 							  , '익명 사용자') AS AUTHOR_NM -->
+		<!-- 							, C.REG_STS AS REG_STS -->
+		<!-- 					 FROM TBSMUM002 C -->
+		<!-- 					WHERE 1=1 -->
+
+			WHERE 1=1
+			AND USE_YN = 'Y'
+			<if test="searchSttsCd != null and searchSttsCd != ''">
+				AND STTS_CD = #{searchSttsCd}
+			</if>
+			<if test="searchKeyword != null and searchKeyword != ''">
+				<if test="searchCondition == 1">
+					AND USER_NM LIKE  CONCAT('%',#{searchKeyword},'%')
+				</if>
+				<if test="searchCondition == 2">
+					AND USER_ID LIKE CONCAT('%',#{searchKeyword},'%')
+				</if>
+				<!--<if test="searchCondition == 3">
+					AND EML_ADDR_ENCPT LIKE  CONCAT('%',#{searchKeyword},'%')
+				</if>
+				<if test="searchCondition == 4">
+					AND TELNO_ENCPT LIKE CONCAT('%',#{searchKeyword},'%')
+				</if>-->
+			</if>
+			<!--<if test="searchAuthrtCd != null and searchAuthrtCd != ''">
+				AND U.AUTHOR_CODE = #{searchAuthrtCd}
+			</if>
+			<if test="searchUseYn != null and searchUseYn != ''">
+				AND U.USE_YN = #{searchUseYn}
+			</if>
+			<if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+				AND REPLACE(U.REG_DT, '-', '')<![CDATA[>=]]> REPLACE(#{searchBeginRegDt }, '-', '')
+			</if>
+			<if test="searchEndRegDt != null and searchEndRegDt != ''">
+				AND REPLACE(U.REG_DT, '-', '')<![CDATA[<=]]> REPLACE(#{searchEndRegDt }, '-', '')
+			</if>
+			<if test="searchKeyword != null and searchKeyword != ''">
+				<if test="searchCondition == 1">
+					AND (
+					U.USER_NM LIKE CONCAT('%',#{searchKeyword},'%')
+					OR U.USER_ID LIKE CONCAT('%',#{searchKeyword},'%')
+					)
+				</if>
+				<if test="searchCondition == 2">
+					AND U.USER_NM LIKE  CONCAT('%',#{searchKeyword},'%')
+				</if>
+				<if test="searchCondition == 4">
+					AND U.USER_ID LIKE CONCAT('%',#{searchKeyword},'%')
+				</if>
+			</if>-->
+		) U
+	</select>
+
+	<select id="selectUserListExcel" parameterType="UserManageVO" resultType="egovMap">
+		/* mapper-userManage.xml selectUserManageList */
+		SELECT	RNUM
+		,U.USER_ID
+		,U.USER_NM
+		,U.TELNO_ENCPT
+		,U.EML_ADDR_ENCPT
+		,U.REG_DT
+		,(CASE
+		    WHEN U.STTS_CD = 'ACTIVATE' THEN '활성화'
+		    ELSE '비활성화'
+		END) AS STTS_CD
+		FROM (
+		SELECT ROW_NUMBER() OVER(ORDER BY REG_DT DESC) AS RNUM
+		,USER_ID
+		,PSWD_ENCPT
+		,USER_NM
+		,TELNO_ENCPT
+		,EML_ADDR_ENCPT
+		,DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT,1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+		,STTS_CD
+		FROM TB_SYS_USER_INFO
+		WHERE 1=1
+		AND USE_YN = 'Y'
+		<if test="searchSttsCd != null and searchSttsCd != ''">
+			AND STTS_CD = #{searchSttsCd}
+		</if>
+		<if test="searchKeyword != null and searchKeyword != ''">
+			<if test="searchCondition == 1">
+				AND USER_NM LIKE  CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 2">
+				AND USER_ID LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 3">
+				AND EML_ADDR_ENCPT LIKE  CONCAT('%',#{searchKeyword},'%')
+			</if>
+			<if test="searchCondition == 4">
+				AND TELNO_ENCPT LIKE CONCAT('%',#{searchKeyword},'%')
+			</if>
+		</if>
+		) U
+	</select>
+	<resultMap id="userManageResultMap" type="UserManageVO">
+		<id property="userId" column="USER_ID"/>
+		<result property="pswdEncpt" column="PSWD_ENCPT"/>
+		<result property="userNm" column="USER_NM"/>
+		<result property="telnoEncpt" column="TELNO_ENCPT"/>
+		<result property="emlAddrEncpt" column="EML_ADDR_ENCPT"/>
+		<result property="lgnFailNmtm" column="LGN_FAIL_NMTM"/>
+		<result property="deptCd" column="DEPT_CD"/>
+		<result property="lastLgnDt" column="LAST_LGN_DT"/>
+		<result property="useYn" column="USE_YN"/>
+		<result property="useYnNm" column="USE_YN_NM"/>
+		<result property="regDt" column="REG_DT"/>
+		<result property="regId" column="REG_ID"/>
+		<result property="mdfcnDt" column="MDFCN_DT"/>
+		<result property="mdfcnId" column="MDFCN_ID"/>
+		<result property="pswdChgDt" column="PSWD_CHG_DT"/>
+		<result property="instCd" column="INST_CD"/>
+		<result property="sttsCd" column="STTS_CD"/>
+		<result property="authrtCd" column="AUTHRT_CD"/>
+		<result property="authrtNm" column="AUTHRT_NM"/>
+		<collection property="userSrvcList" ofType="UserSrvcVO">
+			<result property="srvcId" column="SRVC_ID"/>
+		</collection>
+	</resultMap>
+
+	<!-- 사용자 상세 조회 -->
+	<select id="selectUserManageDetail" parameterType="UserManageVO" resultMap="userManageResultMap">
+		/* mapper-userManage.xml selectUserManageDetail */
+		<!--SELECT
+			A.USER_ID
+			 , A.PSWD_ENCPT
+			 , A.USER_NM
+			 , DEC_B64('KEY1',A.CTTPC) AS CTTPC
+			 , DEC_B64('KEY1',A.EMAIL) AS EMAIL
+			 , A.LGN_FAILR_CO
+			 , A.DEPT_CODE
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.LAST_CNTN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS LAST_CNTN_DT
+			 , A.USE_YN
+			 , (CASE A.USE_YN WHEN 'Y' THEN '사용' ELSE '미사용' END) AS USE_YN_NM
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+			 , A.REG_ID
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+			 , A.MDFCN_ID
+			 , B.AUTHOR_CODE
+			 , (SELECT AUTHOR_NM FROM TBCCAA001 WHERE AUTHOR_CODE = B.AUTHOR_CODE) AS AUTHOR_NM
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(PSWD_CHANGE_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS PSWD_CHANGE_DT
+			 , A.INST_CD
+			 , GET_CODE_NAME('INST_CD', A.INST_CD) AS INST_CD_NM
+			 , A.REG_STS
+			 , GET_CODE_NAME('REG_STS', A.REG_STS) AS REG_STS_NM
+		FROM TBSMUM001 A LEFT OUTER JOIN TBSMUM002 B ON (A.USER_ID = B.USER_ID)
+		WHERE 1=1
+		  AND A.USER_ID = #{searchUserId }-->
+		SELECT
+				A.USER_ID
+				, A.PSWD_ENCPT
+				, A.USER_NM
+				, A.TELNO_ENCPT
+				, A.EML_ADDR_ENCPT
+				, A.LGN_FAIL_NMTM
+				, A.DEPT_CD
+				, DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.LAST_LGN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS LAST_LGN_DT
+				, A.USE_YN
+				, (CASE A.USE_YN WHEN 'Y' THEN '사용' ELSE '미사용' END) AS USE_YN_NM
+				, DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+				, A.REG_ID
+				, DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+				, A.MDFCN_ID
+				, DATE_FORMAT(STR_TO_DATE(SUBSTRING(PSWD_CHG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS PSWD_CHG_DT
+				, A.INST_CD
+				, A.STTS_CD
+				, B.AUTHRT_CD
+				, (SELECT AUTHRT_NM FROM TB_SYS_AUTHRT WHERE AUTHRT_CD = B.AUTHRT_CD) AS AUTHRT_NM
+				,C.SRVC_ID
+		FROM TB_SYS_USER_INFO A
+		INNER JOIN TB_SYS_USER_AUTHRT B ON A.USER_ID = B.USER_ID
+		LEFT join TB_SYS_USER_SRVC C ON C.USER_ID = A.USER_ID
+		WHERE A.USER_ID = #{userId}
+	</select>
+
+	<update id="updateUserPasswordInitl" parameterType="UserManageVO">
+		/* mapper-userManage.xml updateUserPasswordInitl */
+		UPDATE TB_SYS_USER_INFO
+		SET PSWD_ENCPT = #{pswdEncpt }
+		  , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		  , MDFCN_ID = #{mdfcnId }
+		WHERE USER_ID = #{userId }
+	</update>
+	<!--권한 목록 조회 -->
+	<select id="selectAuthorCodeList" resultType="AuthorCodeVO">
+		/* mapper-userManage.xml selectAuthorCodeList */
+		SELECT
+			AUTHRT_CD
+			 , AUTHRT_NM
+		FROM TB_SYS_AUTHRT
+		WHERE AUTHRT_CD NOT IN (
+			'IS_AUTHENTICATED_ANONYMOUSLY'
+			, 'IS_AUTHENTICATED_REMEMBERED'
+			, 'IS_AUTHENTICATED_FULLY'
+			/*	, 'ROLE_ANONYMOUS' */
+			/*	, 'ROLE_ADMIN' */
+			)
+		ORDER BY REG_DT
+	</select>
+
+	<select id="selectDeptList" resultType="CmmnCodeVO">
+		/* mapper-userManage.xml selectAuthorCodeList */
+		SELECT
+		COM_CD
+		, COM_CD_NM
+		FROM TBSMCD002
+		WHERE GRP_CD = 'DEPT_CODE'
+		<!-- 		  AND COM_CD NOT IN (
+                      DP_DEPT
+                  ) -->
+		ORDER BY REG_DT
+	</select>
+
+	<select id="selectClientUserManageDetail" parameterType="UserManageVO" resultType="UserManageVO">
+		/* mapper-userManage.xml selectClientUserManageDetail */
+		SELECT	C.DP_ID AS USER_ID
+			 , C.DP_PWD AS PSWD_ENCPT
+			 , C.DP_NAME AS USER_NM
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+			 , C.REG_ID AS REG_ID
+			 , DATE_FORMAT(STR_TO_DATE(SUBSTRING(C.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+			 , C.MDFCN_ID AS MDFCN_ID
+			 , C.AUTHOR_CODE AS AUTHOR_CODE
+			 , COALESCE(
+				(
+					SELECT
+						AUTHOR_NM
+					FROM TBCCAA001
+					WHERE AUTHOR_CODE = C.AUTHOR_CODE
+				)
+			, '익명 사용자') AS AUTHOR_NM
+			 , CE.TRACK_NO
+			 , CE.CERT_NO
+			 , C.LGN_FAILR_CO
+			 , C.REG_STS
+		FROM TBSMUM002 C , TBSMUM003 CE
+		WHERE C.DP_ID = CE.DP_ID
+		  AND C.DP_ID = #{searchUserId }
+	</select>
+
+	<update id="updateClientUserPasswordInitl" parameterType="UserManageVO">
+		/* mapper-userManage.xml updateClientUserPasswordInitl */
+		UPDATE TBSMUM002
+		SET DP_PWD = #{pswdEncpt}
+		  , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		  , MDFCN_ID = #{mdfcnId }
+		  , LGN_FAILR_CO = 0
+		WHERE DP_ID = #{userId }
+	</update>
+	<!--관리자 사용자 정보 수정 -->
+	<update id="ManageUpdateUserInfo" parameterType="UserManageVO">
+		/* mapper-userManage.xml ManageUpdateUserInfo */
+		UPDATE TB_SYS_USER_INFO
+		SET  TELNO_ENCPT = #{telnoEncpt}
+		  , EML_ADDR_ENCPT = #{emlAddrEncpt}
+		  , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		  , MDFCN_ID = #{mdfcnId}
+		  , STTS_CD = #{sttsCd}
+		WHERE USER_ID = #{userId}
+	</update>
+	<!--사용자 서비스 삭제-->
+	<delete id="deleteUserSrvc" parameterType="UserManageVO">
+		/* mapper-userManage.xml deleteUserSrvc */
+		DELETE FROM TB_SYS_USER_SRVC
+		WHERE USER_ID = #{userId}
+	</delete>
+
+	<insert id="createServiceAdminUserList" parameterType="ServiceManageVO">
+		INSERT INTO TB_SYS_USER_SRVC (
+		    USER_ID,
+		    SRVC_ID
+		)
+		SELECT UI.USER_ID, #{srvcId} FROM TB_SYS_USER_INFO UI
+		INNER JOIN TB_SYS_USER_AUTHRT UA
+			ON UI.USER_ID = UA.USER_ID
+			AND UA.AUTHRT_CD = 'admin'
+		UNION
+		SELECT #{regId}, #{srvcId} FROM DUAL
+	</insert>
+
+	<!--관리자 사용자 서비스 등록-->
+	<insert id="insertUserSrvc" parameterType="UserManageVO">
+		INSERT INTO TB_SYS_USER_SRVC (USER_ID, SRVC_ID)
+		VALUES
+		<foreach collection="userSrvcList" item="item" separator=",">
+			(#{item.userId}, #{item.srvcId})
+		</foreach>
+	</insert>
+	<!--관리자 사용자 비밀번호 변경-->
+	<update id="ManageUpdateUserPassword" parameterType="UserManageVO">
+		/* mapper-userManage.xml updateUserPassword */
+		UPDATE TB_SYS_USER_INFO
+		SET PSWD_ENCPT = #{pswdEncpt}
+		  , PSWD_CHG_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		  , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+		  , MDFCN_ID = #{mdfcnId}
+		WHERE USER_ID = #{userId}
+	</update>
+	<insert id="creatreUser" parameterType="UserManageVO">
+		INSERT INTO TB_SYS_USER_INFO
+		(
+		  USER_ID
+		, INST_CD
+		, DEPT_CD
+		, PSWD_ENCPT
+		, USER_NM
+		, TELNO_ENCPT
+		, EML_ADDR_ENCPT
+		, LGN_FAIL_NMTM
+		, LAST_LGN_DT
+		, PSWD_CHG_DT
+		, USE_YN
+		, REG_DT
+		, REG_ID
+		, MDFCN_DT
+		, MDFCN_ID
+		, STTS_CD
+		) VALUES (
+			   #{userId}
+			 , #{instCd}
+			 , #{deptCd}
+			 , #{pswdEncpt}
+			 , #{userNm}
+			 , #{telnoEncpt}
+			 , #{emlAddrEncpt}
+			 , 0
+			 , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			 , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			 , 'Y'
+			 , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			 , #{regId}
+			 , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			 , #{regId}
+			 , 'ACTIVATE'
+			 )
+	</insert>
+
+	<!--관리자 사용자 권한 등록-->
+	<insert id="insertUserAuth" parameterType="UserManageVO">
+		INSERT INTO
+		    TB_SYS_USER_AUTHRT
+		    (USER_ID, AUTHRT_CD)
+		VALUES (#{userId},#{authrtCd})
+ 	</insert>
+
+
+	<!-- 사용자 일괄 삭제 -->
+	<update id="deleteUserAll" parameterType="list">
+		UPDATE TB_SYS_USER_INFO
+		SET USE_YN = 'N',
+			MDFCN_DT = NOW(),
+			MDFCN_ID = #{list[0].mdfcnId}
+		WHERE USER_ID IN (
+		<foreach collection="list" item="item" open="(" separator="," close=")">
+				#{item.userId}
+		</foreach>
+		)
+	</update>
+</mapper>

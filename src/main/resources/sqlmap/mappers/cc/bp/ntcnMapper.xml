@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.cc.bp.mapper.NtcnMapper">
+
+    <!-- 알림 정보를 등록한다. -->
+    <insert id="createNtcn" parameterType="NtcnInfoVO">
+        /* ntcnMapper.xml createNtcn */
+        <selectKey resultType="String" keyProperty="ntcnId" order="BEFORE">
+            SELECT CONCAT('NTCN', LPAD(NEXTVAL(TB_SYS_NTCN_SEQ), 16, '0'))
+        </selectKey>
+        INSERT INTO TB_SYS_NTCN
+        (
+        NTCN_ID,
+        SNDNG_MTHD,
+        SNDNG_SE,
+        SRVC_NTCN_ID,
+        NTCN_TTL,
+        NTCN_CN,
+        USE_YN,
+        REG_DT,
+        REG_ID,
+        MDFCN_DT,
+        MDFCN_ID
+        ) VALUES (
+        #{ntcnId},
+        #{sndngMthd},
+        #{sndngSe},
+        #{srvcNtcnId},
+        #{ntcnTtl},
+        #{ntcnCn},
+        'Y',
+        now(),
+        #{regId},
+        now(),
+        #{regId}
+        )
+    </insert>
+
+    <!-- 발송결과내역과 알림발송자정보를 등록한다. -->
+    <insert id="createNtcnSendResult" parameterType="NtcnVO">
+        /* ntcnMapper.xml createNtcnSendResult */
+        INSERT INTO TB_SYS_NTCN_SNDR_HSTRY
+        (
+        NTCN_ID,
+        SNDNG_MTHD,
+        SNDNG_SE,
+        USER_ID,
+        USE_YN,
+        REG_DT,
+        REG_ID,
+        MDFCN_DT,
+        MDFCN_ID
+        ) VALUES (
+        #{ntcnId},
+        #{sndngMthd},
+        #{sndngSe},
+        #{userId},
+        'Y',
+        now(),
+        #{regId},
+        now(),
+        #{regId}
+        );
+
+        INSERT INTO TB_SYS_SNDNG_RSLT_CN
+        (
+        SNDNG_INNB,
+        NTCN_ID,
+        SNDNG_MTHD,
+        SNDNG_SE,
+        USER_ID,
+        SNDNG_TTL,
+        SNDNG_CN,
+        SNDNG_DT,
+        SNDNG_YN,
+        IDNTY_YN,
+        REG_DT,
+        REG_ID,
+        DEL_YN
+        ) VALUES (
+        LPAD(NEXTVAL(TB_SYS_SNDNG_RSLT_CN_SEQ), 10, '0'),
+        #{ntcnId},
+        #{sndngMthd},
+        #{sndngSe},
+        #{userId},
+        #{sndngTtl},
+        #{sndngCn},
+        #{sndngDt},
+        #{sndngYn},
+        #{idntyYn},
+        now(),
+        #{regId},
+        'N'
+        );
+    </insert>
+
+    <!-- 발송결과내역을 변경한다. -->
+    <update id="updateNtcnSendResult" parameterType="NtcnVO">
+        /* ntcnMapper.xml updateNtcnSnedResult */
+        UPDATE TB_SYS_SNDNG_RSLT_CN
+        SET SNDNG_DT = #{sndngDt},
+            SNDNG_YN = #{sndngYn}
+        WHERE SNDNG_INNB = #{sndngInnb}
+    </update>
+
+</mapper>

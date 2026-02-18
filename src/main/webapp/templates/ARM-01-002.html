@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>알림 상세</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap dashboard">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container" class="full shadow">
+        <div class="contents">
+          <div class="top">
+            <div class="current">
+              <img src="img/logo-txt.png" alt="EyesBox V2.0 IoT플랫폼" />
+              <span class="time">2024-08-27 18:30:10</span>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="title-status">
+            <div class="left">
+              <div class="row align-items-center">
+                <div class="flex jc-start put-label"><label for="">서비스선택</label></div>
+                <div class="flex jc-start">
+                  <select class="put-basic put-select" id="">
+                    <option>전체</option>
+                    <option>-</option>
+                    <option>-</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row align-items-center total-device">
+                <div class="flex jc-start put-label"><label for="">전체 등록 기기</label></div>
+                <div class="flex jc-start">
+                  <strong>184</strong>
+                </div>
+              </div>
+            </div>
+            <div class="right">
+              <div class="num-box">
+                <div class="tit">
+                  <span>최근 30일</span>
+                  <h4>등록기기</h4>
+                </div>
+                <strong class="total">5</strong>
+              </div>
+              <!-- /num-box -->
+
+              <div class="num-box">
+                <div class="tit">
+                  <span>최근 30일</span>
+                  <h4>활성화 기기</h4>
+                </div>
+                <strong class="total">-</strong>
+              </div>
+              <!-- /num-box -->
+
+              <div class="num-box">
+                <div class="tit">
+                  <span>최근 30일</span>
+                  <h4>삭제 기기</h4>
+                </div>
+                <strong class="total">45</strong>
+              </div>
+              <!-- /num-box -->
+
+              <div class="num-box">
+                <div class="tit">
+                  <span>기기</span>
+                  <h4>사용만료</h4>
+                </div>
+                <strong class="total">130</strong>
+              </div>
+              <!-- /num-box -->
+
+              <div class="num-box">
+                <div class="tit">
+                  <span>사용만료</span>
+                  <h4>30일 미만</h4>
+                </div>
+                <strong class="total">4</strong>
+              </div>
+              <!-- /num-box -->
+            </div>
+          </div>
+          <!-- /title-status -->
+
+          <div class="cont-wrap">
+            <div class="cont disk-usage">
+              <div class="tit-wrap">
+                <h3 class="title-lv3">전체 디스크 사용량</h3>
+                <a href="#" class="btn btn-icon round btn-more">더보기</a>
+              </div>
+
+              <!-- 반원그래프 -->
+              <div class="graph-wrap">
+                <div class="half-circle-graph">
+                  <img src="img/half-circle-graph.png" alt="반원그래프 샘플" />
+
+                  <div class="usage-wrap">
+                    <strong class="current-usage">132,048</strong>
+                    <span class="total-usage">
+                      전체
+                      <b>223,240</b>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <!-- /반원그래프 END -->
+
+              <div class="graph-info">
+                <table class="graph-table">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>순위</th>
+                      <th>서비스명</th>
+                      <th>디스크 사용량</th>
+                      <th>기기수</th>
+                      <th>데이터 수집</th>
+                      <th>제어실행</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar1"></i>
+                          모니터링 관제 시스템
+                        </div>
+                      </td>
+                      <td>64,704 MB</td>
+                      <td>90</td>
+                      <td>1,660,099</td>
+                      <td>2,254</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar2"></i>
+                          시설물 및 센서 관제 시스템
+                        </div>
+                      </td>
+                      <td>50,178 MB</td>
+                      <td>69</td>
+                      <td>1,287,257</td>
+                      <td>1,744</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar3"></i>
+                          화재안전관리 서비스
+                        </div>
+                      </td>
+                      <td>9,243 MB</td>
+                      <td>14</td>
+                      <td>221,038</td>
+                      <td>267</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar4"></i>
+                          디스크 연계관리 시스템
+                        </div>
+                      </td>
+                      <td>5,282 MB</td>
+                      <td>7</td>
+                      <td>123,120</td>
+                      <td>184</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar5"></i>
+                          ABC 관리 서비스
+                        </div>
+                      </td>
+                      <td>2,641 MB</td>
+                      <td>4</td>
+                      <td>56,696</td>
+                      <td>85</td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar6"></i>
+                          모니터링 관제 시스템
+                        </div>
+                      </td>
+                      <td>402 MB</td>
+                      <td>2</td>
+                      <td>18,211</td>
+                      <td>23</td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td>
+                        <div class="service-name">
+                          <i class="index bar7"></i>
+                          모니터링 관제 시스템
+                        </div>
+                      </td>
+                      <td>131 MB</td>
+                      <td>2</td>
+                      <td>2,230</td>
+                      <td>4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- /cont -->
+
+            <div class="cont right">
+              <div class="history-board">
+                <!-- 이벤트 발생 이력 START -->
+                <div class="event-history">
+                  <div class="tit-wrap">
+                    <h3 class="title-lv3">이벤트 발생 이력</h3>
+                    <a href="#" class="btn btn-icon round btn-more">더보기</a>
+                  </div>
+
+                  <div class="box-wrap">
+                    <div class="box">
+                      <span class="name">DOP-PSLMS-35528714556812</span>
+                      <p class="message with-icon mark1">초미세먼지 센서데이터 결측 발생, 확인 필요</p>
+                      <span class="date">2024-11-30</span>
+                    </div>
+                    <div class="box">
+                      <span class="name">DOP-PSLMS-35528714556812</span>
+                      <p class="message with-icon mark2">VOCs 센서데이터 허용치 초과, 확인필요</p>
+                      <span class="date">2024-11-30</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 알림 발생 이력 START -->
+                <div class="event-history">
+                  <div class="tit-wrap">
+                    <h3 class="title-lv3">알림 발생 이력</h3>
+                    <a href="#" class="btn btn-icon round btn-more">더보기</a>
+                  </div>
+
+                  <div class="box-wrap">
+                    <div class="box">
+                      <span class="name">모니터링 관제 시스템</span>
+                      <p class="message">(필수적용) 펌웨어 업데이트 예약 알림 안내</p>
+                      <span class="date">2024-11-30</span>
+                    </div>
+                    <div class="box">
+                      <span class="name">모니터링 관제 시스템</span>
+                      <p class="message">(필수적용) 펌웨어 업데이트 예약 알림 안내</p>
+                      <span class="date">2024-11-30</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /history-board -->
+
+              <div class="state-board">
+                <!-- 제어실행 및 데이터 수집현황 -->
+                <div class="data-state">
+                  <h3 class="title-lv3 dark">제어실행 및 데이터 수집 현황</h3>
+
+                  <article class="maintab-wrap subtab-wrap mt15">
+                    <ul class="maintab subtab compact-tab">
+                      <li class="active"><a href="#">제어실행</a></li>
+                      <li><a href="#">데이터 수집</a></li>
+                    </ul>
+
+                    <div class="tabcontents">
+                      <div class="tabcon active">
+                        <div class="chart-area">
+                          <div class="top">
+                            <ul class="maintab subtab2 compact-tab">
+                              <li class="active"><a href="#">오늘</a></li>
+                              <li><a href="#">1주일</a></li>
+                              <li><a href="#">1개월</a></li>
+                            </ul>
+                            <div class="legend-wrap">
+                              <img src="img/legend.png" alt="" />
+                            </div>
+                          </div>
+                          <div class="chart">
+                            <img src="img/chart.png" alt="" />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tabcon">
+                        <div class="chart-area">
+                          <div class="top">
+                            <ul class="maintab subtab2 compact-tab">
+                              <li><a href="#">오늘</a></li>
+                              <li><a href="#">1주일</a></li>
+                              <li class="active"><a href="#">1개월</a></li>
+                            </ul>
+                            <div class="legend-wrap">
+                              <img src="img/legend.png" alt="" />
+                            </div>
+                          </div>
+                          <div class="chart">
+                            <img src="img/chart.png" alt="" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="right">
+                  <!-- 기기 상태 및 주기보고 상태 현황황 -->
+                  <div class="dev-state">
+                    <h3 class="title-lv3 dark">기기 상태 및 주기보고 상태 현황</h3>
+
+                    <div class="cont bar-graph-wrap">
+                      <div class="tit-wrap">
+                        <h5 class="title-lv5">기기상태</h5>
+                        <span class="state-total">
+                          전체
+                          <b>245</b>
+                        </span>
+                      </div>
+                      <div class="bar-graph">
+                        <div class="value value1">
+                          <span>
+                            활성화
+                            <b>190</b>
+                          </span>
+                        </div>
+                        <div class="value value2">
+                          <span>
+                            비활성화
+                            <b>45</b>
+                          </span>
+                        </div>
+                        <div class="value value3">
+                          <span>
+                            미사용
+                            <b>10</b>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- /bar-graph-wrap -->
+
+                    <div class="cont bar-graph-wrap mt5">
+                      <div class="tit-wrap">
+                        <h5 class="title-lv5">주기보고 상태</h5>
+                        <span class="state-total">
+                          전체
+                          <b>245</b>
+                        </span>
+                      </div>
+                      <div class="bar-graph">
+                        <div class="value value1">
+                          <span>
+                            활성화
+                            <b>101</b>
+                          </span>
+                        </div>
+                        <div class="value value2">
+                          <span>
+                            비활성화
+                            <b>120</b>
+                          </span>
+                        </div>
+                        <div class="value value3">
+                          <span>
+                            미사용
+                            <b>24</b>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- /bar-graph-wrap -->
+                  </div>
+
+                  <!-- 펌웨어 작업이력 -->
+                  <div class="firmware-history">
+                    <div class="tit-wrap">
+                      <h3 class="title-lv3 dark">펌웨어 작업 이력</h3>
+                      <a href="#" class="btn btn-icon round btn-more">더보기</a>
+                    </div>
+
+                    <div class="grid-wrap mt5">
+                      <table class="grid-list-b">
+                        <colgroup>
+                          <col />
+                          <col />
+                          <col />
+                        </colgroup>
+                        <thead>
+                          <tr>
+                            <th>버전</th>
+                            <th>서비스</th>
+                            <th>작업일시</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>1.1.2</td>
+                            <td class="tl"><span class="txt-overflow">화재안전관리</span></td>
+                            <td>2024-08-19</td>
+                          </tr>
+                          <tr>
+                            <td>1.1.1</td>
+                            <td class="tl"><span class="txt-overflow">화재안전관리 모니터시설관제</span></td>
+                            <td>2024-08-19</td>
+                          </tr>
+                          <tr>
+                            <td>1.1.2</td>
+                            <td class="tl"><span class="txt-overflow">ABC관리 서비스</span></td>
+                            <td>2024-08-19</td>
+                          </tr>
+                          <tr>
+                            <td>1.1.0</td>
+                            <td class="tl"><span class="txt-overflow">화재안전관리 모니터시설관제</span></td>
+                            <td>2024-08-19</td>
+                          </tr>
+                          <tr>
+                            <td>0.9</td>
+                            <td class="tl"><span class="txt-overflow">Firmware 0.9 ABC관리 서비스</span></td>
+                            <td>2024-08-19</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /state-board -->
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+        </div>
+      </div>
+      <!-- /container END -->
+
+      <!-- 알람패널 -->
+      <article class="panel alarm-panel open">
+        <div class="top">
+          <h3 class="tit">알림</h3>
+          <button type="button" class="btn btn-icon btn-close-panel"></button>
+        </div>
+
+        <div class="cont alarm-detail-wrap">
+          <div class="alarm-box-wrap detail">
+            <div class="alarm-box">
+              <strong class="tit">펌웨어 업데이트 예약 알림 안내</strong>
+              <p class="alarm-txt">
+                Lorem Ipsum
+                <br />
+                로렘 입숨(lorem ipsum; 줄여서 립숨, lipsum)은 출판이나 그래픽 디자인 분야에서 폰트, 타이포그래피, 레이아웃 같은 그래픽 요소나 시각적 연출을 보여줄 때 사용하는 표준
+                채우기 텍스트로, 최종 결과물에 들어가는 실제적인 문장 내용이 채워지기 전에 시각 디자인 프로젝트 모형의 채움 글로도 이용된다. 이런 용도로 사용할 때 로렘 입숨을
+                그리킹(greeking)이라고도 부르며, 때로 로렘 입숨은 공간만 차지하는 무언가를 지칭하는 용어로도 사용된다.
+              </p>
+              <span class="alarm-date">2024-03-06</span>
+            </div>
+
+            <div class="btn-wrap center gap10">
+              <button type="button" class="btn btn-line alarm-delete">삭제</button>
+              <button type="button" class="btn btn-put">목록</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

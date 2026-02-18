@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>시스템관리-시스템알림관리</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#" class="on">시스템 알림 관리</a></li>
+                  <li><a href="#">개인정보 설정</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">시스템알림관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>시스템 관리</li>
+                <li>시스템 알림 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap p0">
+            <form>
+              <div class="detail-cont">
+                <div class="cont">
+                  <div class="flex jc-between">
+                    <h3 class="title-lv3">보안</h3>
+                    <p class="required-ment">필수입력</p>
+                  </div>
+
+                  <div class="input-form">
+                    <table class="grid-list-b">
+                      <colgroup>
+                        <col width="5%" />
+                        <col width="95%" />
+                      </colgroup>
+                      <tbody>
+                        <tr class="small-pad">
+                          <th><label for="" class="required">전체</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio1" id="radio-11" class="put-radio" checked />
+                                <label for="radio-11" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio1" id="radio-12" class="put-radio" />
+                                <label for="radio-12" class="radio-label">미수신</label>
+                              </span>
+                              <ul class="unorder-list">
+                                <li class="color-orange">전체가 미수신으로 되어있는 경우 '세부설정'이 수신이어도 푸시 알림을 받을 수 없습니다.</li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- /cont -->
+
+                <div class="cont">
+                  <h3 class="title-lv3">보안</h3>
+
+                  <div class="input-form">
+                    <table class="grid-list-b type3">
+                      <colgroup>
+                        <col width="8%" />
+                        <col width="25%" />
+                        <col width="8%" />
+                        <col width="25%" />
+                        <col width="8%" />
+                        <col width="25%" />
+                      </colgroup>
+                      <tbody>
+                        <tr>
+                          <th><label for="" class="">회사정보 수정</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio2" id="radio-21" class="put-radio" checked />
+                                <label for="radio-21" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio2" id="radio-22" class="put-radio" />
+                                <label for="radio-22" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                          <th><label for="" class="">조직정보 수정</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio3" id="radio-31" class="put-radio" checked />
+                                <label for="radio-31" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio3" id="radio-32" class="put-radio" />
+                                <label for="radio-32" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                          <th><label for="" class="">서비스 정보변경</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio4" id="radio-41" class="put-radio" checked />
+                                <label for="radio-41" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio4" id="radio-42" class="put-radio" />
+                                <label for="radio-42" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th><label for="" class="">공지사항</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio5" id="radio-51" class="put-radio" checked />
+                                <label for="radio-51" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio5" id="radio-52" class="put-radio" />
+                                <label for="radio-52" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                          <th><label for="" class="">새의견</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio6" id="radio-61" class="put-radio" checked />
+                                <label for="radio-61" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio6" id="radio-62" class="put-radio" />
+                                <label for="radio-62" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                          <th><label for="" class="">댓글</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio7" id="radio-71" class="put-radio" checked />
+                                <label for="radio-71" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio7" id="radio-72" class="put-radio" />
+                                <label for="radio-72" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th><label for="" class="">관리자설정 알림</label></th>
+                          <td>
+                            <div class="flex jc-start radio-wrap">
+                              <span>
+                                <input type="radio" name="radio8" id="radio-81" class="put-radio" checked />
+                                <label for="radio-81" class="radio-label">수신</label>
+                              </span>
+                              <span>
+                                <input type="radio" name="radio8" id="radio-82" class="put-radio" />
+                                <label for="radio-82" class="radio-label">미수신</label>
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- /cont -->
+              </div>
+            </form>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page gray">취소</button>
+            <button type="button" class="btn btn-page navy">저장</button>
+          </div>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

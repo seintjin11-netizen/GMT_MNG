@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.sm.ss.mapper.ServiceStatisticsMapper">
+
+    <!-- 서비스 키를 토대로 서비스 이름 조회 -->
+    <select id="selectSrvcNmById" parameterType="map" resultType="string">
+        /* serviceStatisticsMapper.xml selectSrvcNmById */
+        SELECT SI.SRVC_NM
+          FROM TB_MNG_SRVC_INFO SI
+         INNER JOIN TB_SYS_USER_SRVC US
+            ON SI.SRVC_ID = US.SRVC_ID
+           AND US.USER_ID = #{loginUserId}
+         WHERE SI.SRVC_ID = #{srvcId}
+           AND SI.USE_YN = 'Y'
+         LIMIT 1
+    </select>
+
+    <!-- 서비스 데이터 통계 조회 -->
+    <select id="selectServiceDataStatisticsList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceDataStatisticsList */
+        -- 일단위 조회
+        SELECT T.*
+          FROM (
+                SELECT ROW_NUMBER() OVER(ORDER BY SDU.REG_DT DESC, SDU.SRVC_ID ASC) AS RNUM,
+                       SDU.SRVC_ID,
+                       FORMAT(ROUND(SDU.DATA_USE_SZ, 2), 2) AS DATA_USE,
+                       SI.SRVC_NM,
+                       TO_CHAR(SDU.REG_DT, 'YYYY-MM-DD') AS STAT_DATE,
+                       COALESCE(SDS.TOT_CNT, 0) AS TOTAL_COUNT,
+                       COALESCE(SDS.SCS_CNT, 0) AS SUCCESS_COUNT,
+                       COALESCE(SDS.FAIL_CNT, 0) AS FAIL_COUNT
+                  FROM TB_MNG_SRVC_DATA_USE SDU
+                 INNER JOIN TB_SYS_USER_SRVC US ON SDU.SRVC_ID = US.SRVC_ID AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID AND SI.USE_YN = 'Y'
+                  LEFT JOIN VW_MNG_SRVC_DATA_STATS SDS
+                         ON SDU.SRVC_ID = SDS.SRVC_ID
+                        AND DATE(SDU.REG_DT) = DATE(SDS.STAT_DATE)
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SDU.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SDU.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SDU.REG_DT) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                 GROUP BY SDU.SRVC_ID, TO_CHAR(SDU.REG_DT, 'YYYY-MM-DD')
+                 ORDER BY SDU.REG_DT DESC, SDU.SRVC_ID ASC
+                ) T
+         WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- 서비스 데이터 통계 조회 -->
+    <select id="selectServiceDataStatisticsListCnt" parameterType="map" resultType="int">
+        /* serviceStatisticsMapper.xml selectServiceDataStatisticsListCnt */
+        -- 일단위 조회
+        SELECT COUNT(DISTINCT CONCAT(SDU.SRVC_ID, TO_CHAR(SDU.REG_DT, 'YYYY-MM-DD'))) AS TOT_CNT
+          FROM TB_MNG_SRVC_DATA_USE SDU
+         INNER JOIN TB_SYS_USER_SRVC US ON SDU.SRVC_ID = US.SRVC_ID AND US.USER_ID = #{loginUserId}
+         INNER JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID AND SI.USE_YN = 'Y'
+          LEFT JOIN VW_MNG_SRVC_DATA_STATS SDS
+                 ON SDU.SRVC_ID = SDS.SRVC_ID
+                AND DATE(SDU.REG_DT) = DATE(SDS.STAT_DATE)
+         WHERE 1 = 1
+        <if test='srvcId != null and srvcId != ""'>
+            AND SDU.SRVC_ID = #{srvcId}
+        </if>
+        <if test='searchBeginDt != null and searchBeginDt != ""'>
+            AND DATE(SDU.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+        </if>
+        <if test='searchEndDt != null and searchEndDt != ""'>
+            AND DATE(SDU.REG_DT) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+        </if>
+    </select>
+
+    <!-- 서비스 데이터 통계 차트 조회 -->
+    <select id="selectServiceDataStatisticsChartList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceDataStatisticsChartList */
+        -- 일단위 조회
+        SELECT TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+               SUM(T.TOT_CNT) AS TOTAL_COUNT,
+               SUM(T.SCS_CNT) AS SUCCESS_COUNT,
+               SUM(T.FAIL_CNT) AS FAIL_COUNT
+          FROM (
+                SELECT SDS.*
+                  FROM VW_MNG_SRVC_DATA_STATS SDS
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SDS.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                    AND SI.USE_YN = 'Y'
+                WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SDS.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SDS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SDS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                ) T
+         GROUP BY TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD')
+         ORDER BY T.STAT_DATE DESC
+    </select>
+
+    <!-- 엑셀 다운로드를 위한 서비스 데이터 수집통계 목록 조회 -->
+    <select id="selectServiceDataStatisticsListExcel" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceDataStatisticsListExcel */
+        SELECT T.*
+          FROM (
+                SELECT SDU.SRVC_ID,
+                       FORMAT(ROUND(SDU.DATA_USE_SZ, 2), 2) AS DATA_USE,
+                       SI.SRVC_NM,
+                       TO_CHAR(SDU.REG_DT, 'YYYY-MM-DD') AS STAT_DATE,
+                       COALESCE(SDS.TOT_CNT, 0) AS TOTAL_COUNT,
+                       COALESCE(SDS.SCS_CNT, 0) AS SUCCESS_COUNT,
+                       COALESCE(SDS.FAIL_CNT, 0) AS FAIL_COUNT
+                  FROM TB_MNG_SRVC_DATA_USE SDU
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SDU.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                   AND SI.USE_YN = 'Y'
+                  LEFT JOIN VW_MNG_SRVC_DATA_STATS SDS
+                    ON SDU.SRVC_ID = SDS.SRVC_ID
+                   AND DATE(SDU.REG_DT) = DATE(SDS.STAT_DATE)
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SDU.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SDU.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SDU.REG_DT) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                 GROUP BY SDU.SRVC_ID, TO_CHAR(SDU.REG_DT, 'YYYY-MM-DD')
+                 ORDER BY SDU.REG_DT DESC, SDU.SRVC_ID ASC
+                ) T
+    </select>
+
+    <!-- 서비스 알람(이벤트) 통계 조회 -->
+    <select id="selectServiceAlarmStatisticsList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceAlarmStatisticsList */
+        -- 일단위 조회
+        SELECT T.*
+          FROM (
+                SELECT ROW_NUMBER() OVER(ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC) AS RNUM,
+                       SB.SRVC_ID,
+                       SB.SRVC_NM,
+                       TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+                       SUM(SB.TOT_CNT) AS TOTAL_COUNT,
+                       SUM(SB.SCS_CNT) AS SUCCESS_COUNT,
+                       SUM(SB.FAIL_CNT) AS FAIL_COUNT
+                  FROM (
+                        SELECT SAS.*
+                          FROM VW_MNG_SRVC_ALRM_STATS SAS
+                         INNER JOIN TB_SYS_USER_SRVC US
+                            ON SAS.SRVC_ID = US.SRVC_ID
+                           AND US.USER_ID = #{loginUserId}
+                         INNER JOIN TB_MNG_SRVC_INFO SI
+                            ON US.SRVC_ID = SI.SRVC_ID
+                           AND SI.USE_YN = 'Y'
+                         WHERE 1 = 1
+                        <if test='srvcId != null and srvcId != ""'>
+                            AND SAS.SRVC_ID = #{srvcId}
+                        </if>
+                        <if test='searchBeginDt != null and searchBeginDt != ""'>
+                            AND DATE(SAS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                        </if>
+                        <if test='searchEndDt != null and searchEndDt != ""'>
+                            AND DATE(SAS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                        </if>
+                        ) SB
+                 GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+                 ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+                ) T
+         WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- 서비스 알람(이벤트) 통계 조회 -->
+    <select id="selectServiceAlarmStatisticsListCnt" parameterType="map" resultType="int">
+        /* serviceStatisticsMapper.xml selectServiceAlarmStatisticsListCnt */
+        -- 일단위 조회
+        SELECT COUNT(T.TOT_CNT)
+          FROM (
+                SELECT COUNT(TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')) AS TOT_CNT
+                  FROM (
+                        SELECT SAS.*
+                          FROM VW_MNG_SRVC_ALRM_STATS SAS
+                         INNER JOIN TB_SYS_USER_SRVC US
+                            ON SAS.SRVC_ID = US.SRVC_ID
+                           AND US.USER_ID = #{loginUserId}
+                         INNER JOIN TB_MNG_SRVC_INFO SI
+                            ON US.SRVC_ID = SI.SRVC_ID
+                           AND SI.USE_YN = 'Y'
+                         WHERE 1 = 1
+                        <if test='srvcId != null and srvcId != ""'>
+                            AND SAS.SRVC_ID = #{srvcId}
+                        </if>
+                        <if test='searchBeginDt != null and searchBeginDt != ""'>
+                            AND DATE(SAS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                        </if>
+                        <if test='searchEndDt != null and searchEndDt != ""'>
+                            AND DATE(SAS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                        </if>
+                        ) SB
+                 GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+                 ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+                ) T
+    </select>
+
+    <!-- 서비스 알람(이벤트) 통계 차트 조회 -->
+    <select id="selectServiceAlarmStatisticsChartList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceAlarmStatisticsChartList */
+        -- 일단위 조회
+        SELECT TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+               SUM(T.TOT_CNT) AS TOTAL_COUNT,
+               SUM(T.SCS_CNT) AS SUCCESS_COUNT,
+               SUM(T.FAIL_CNT) AS FAIL_COUNT
+          FROM (
+                SELECT SAS.*
+                  FROM VW_MNG_SRVC_ALRM_STATS SAS
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SAS.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                   AND SI.USE_YN = 'Y'
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SAS.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SAS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SAS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                ) T
+         GROUP BY TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD')
+         ORDER BY T.STAT_DATE DESC
+    </select>
+
+    <!-- 엑셀 다운로드를 위한 서비스 알람(이벤트) 발송통계 목록 조회 -->
+    <select id="selectServiceAlarmStatisticsListExcel" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceAlarmStatisticsListExcel */
+        SELECT SB.SRVC_ID,
+               SB.SRVC_NM,
+               TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+               SUM(SB.TOT_CNT) AS TOTAL_COUNT,
+               SUM(SB.SCS_CNT) AS SUCCESS_COUNT,
+               SUM(SB.FAIL_CNT) AS FAIL_COUNT
+          FROM (
+                SELECT SAS.*
+                  FROM VW_MNG_SRVC_ALRM_STATS SAS
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SAS.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                   AND SI.USE_YN = 'Y'
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SAS.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SAS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SAS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                ) SB
+         GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+         ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+    </select>
+
+    <!-- 서비스 제어 실행 통계 조회 -->
+    <select id="selectServiceControlStatisticsList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceControlStatisticsList */
+        -- 일단위 조회
+        SELECT T.*
+          FROM (
+                SELECT ROW_NUMBER() OVER(ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC) AS RNUM,
+                       SB.SRVC_ID,
+                       SB.SRVC_NM,
+                       TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+                       SUM(SB.TOT_CNT) AS TOTAL_COUNT,
+                       SUM(SB.SCS_CNT) AS SUCCESS_COUNT,
+                       SUM(SB.EXCN_CNT) AS EXCN_COUNT,
+                       SUM(SB.FAIL_CNT) AS FAIL_COUNT
+                  FROM (
+                        SELECT SCS.*
+                          FROM VW_MNG_SRVC_CTRL_STATS SCS
+                         INNER JOIN TB_SYS_USER_SRVC US
+                            ON SCS.SRVC_ID = US.SRVC_ID
+                           AND US.USER_ID = #{loginUserId}
+                         INNER JOIN TB_MNG_SRVC_INFO SI
+                            ON US.SRVC_ID = SI.SRVC_ID
+                           AND SI.USE_YN = 'Y'
+                         WHERE 1 = 1
+                        <if test='srvcId != null and srvcId != ""'>
+                            AND SCS.SRVC_ID = #{srvcId}
+                        </if>
+                        <if test='searchBeginDt != null and searchBeginDt != ""'>
+                            AND DATE(SCS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                        </if>
+                        <if test='searchEndDt != null and searchEndDt != ""'>
+                            AND DATE(SCS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                        </if>
+                        ) SB
+                 GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+                 ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+                ) T
+         WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- 서비스 제어 실행 통계 조회 -->
+    <select id="selectServiceControlStatisticsListCnt" parameterType="map" resultType="int">
+        /* serviceStatisticsMapper.xml selectServiceControlStatisticsListCnt */
+        -- 일단위 조회
+        SELECT COUNT(T.TOT_CNT)
+          FROM (
+                SELECT COUNT(TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')) AS TOT_CNT
+                  FROM (
+                        SELECT SCS.*
+                          FROM VW_MNG_SRVC_CTRL_STATS SCS
+                         INNER JOIN TB_SYS_USER_SRVC US
+                            ON SCS.SRVC_ID = US.SRVC_ID
+                           AND US.USER_ID = #{loginUserId}
+                         INNER JOIN TB_MNG_SRVC_INFO SI
+                            ON US.SRVC_ID = SI.SRVC_ID
+                           AND SI.USE_YN = 'Y'
+                         WHERE 1 = 1
+                        <if test='srvcId != null and srvcId != ""'>
+                            AND SCS.SRVC_ID = #{srvcId}
+                        </if>
+                        <if test='searchBeginDt != null and searchBeginDt != ""'>
+                            AND DATE(SCS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                        </if>
+                        <if test='searchEndDt != null and searchEndDt != ""'>
+                            AND DATE(SCS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                        </if>
+                        ) SB
+                 GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+                 ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+                ) T
+    </select>
+
+    <!-- 서비스 제어 실행 통계 차트 조회 -->
+    <select id="selectServiceControlStatisticsChartList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceControlStatisticsChartList */
+        -- 일단위 조회
+        SELECT TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+               SUM(T.TOT_CNT) AS TOTAL_COUNT,
+               SUM(T.SCS_CNT) AS SUCCESS_COUNT,
+               SUM(T.EXCN_CNT) AS EXCN_COUNT,
+               SUM(T.FAIL_CNT) AS FAIL_COUNT
+          FROM (
+                SELECT SCS.*
+                  FROM VW_MNG_SRVC_CTRL_STATS SCS
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SCS.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                   AND SI.USE_YN = 'Y'
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SCS.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SCS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SCS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                ) T
+         GROUP BY TO_CHAR(T.STAT_DATE, 'YYYY-MM-DD')
+         ORDER BY T.STAT_DATE DESC
+    </select>
+
+    <!-- 엑셀 다운로드를 위한 서비스 제어 실행 통계 목록 조회 -->
+    <select id="selectServiceControlStatisticsListExcel" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectServiceControlStatisticsListExcel */
+        SELECT SB.SRVC_ID,
+               SB.SRVC_NM,
+               TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD') AS STAT_DATE,
+               SUM(SB.TOT_CNT) AS TOTAL_COUNT,
+               SUM(SB.SCS_CNT) AS SUCCESS_COUNT,
+               SUM(SB.EXCN_CNT) AS EXCN_COUNT,
+               SUM(SB.FAIL_CNT) AS FAIL_COUNT
+          FROM (
+                SELECT SCS.*
+                  FROM VW_MNG_SRVC_CTRL_STATS SCS
+                 INNER JOIN TB_SYS_USER_SRVC US
+                    ON SCS.SRVC_ID = US.SRVC_ID
+                   AND US.USER_ID = #{loginUserId}
+                 INNER JOIN TB_MNG_SRVC_INFO SI
+                    ON US.SRVC_ID = SI.SRVC_ID
+                   AND SI.USE_YN = 'Y'
+                 WHERE 1 = 1
+                <if test='srvcId != null and srvcId != ""'>
+                    AND SCS.SRVC_ID = #{srvcId}
+                </if>
+                <if test='searchBeginDt != null and searchBeginDt != ""'>
+                    AND DATE(SCS.STAT_DATE) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')
+                </if>
+                <if test='searchEndDt != null and searchEndDt != ""'>
+                    AND DATE(SCS.STAT_DATE) <![CDATA[<=]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), INTERVAL 1 DAY)
+                </if>
+                ) SB
+         GROUP BY SB.SRVC_ID, TO_CHAR(SB.STAT_DATE, 'YYYY-MM-DD')
+         ORDER BY SB.STAT_DATE DESC, SB.SRVC_ID ASC
+    </select>
+
+    <!-- 대시보드 서비스 데이터 통계 차트 조회 -->
+    <select id="selectDashboardServiceDataStatisticsChartList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectDashboardServiceDataStatisticsChartList */
+        <![CDATA[
+        SELECT
+            CASE
+                WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d %H:00:00')
+                ELSE
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d')
+            END AS STAT_DATE,
+            SUM(T.TOT_CNT) AS TOTAL_COUNT,
+            SUM(T.SCS_CNT) AS SUCCESS_COUNT,
+            SUM(T.FAIL_CNT) AS FAIL_COUNT
+        FROM (
+            SELECT
+                CASE
+                    WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                        DATE_FORMAT(SDS.STAT_DATE, '%Y-%m-%d %H:00:00')
+                    ELSE
+                        DATE(SDS.STAT_DATE)
+                END AS STAT_DATE,
+                SDS.SCS_CNT,
+                SDS.FAIL_CNT,
+                SDS.TOT_CNT
+            FROM VW_MNG_SRVC_DATA_STATS SDS
+            INNER JOIN TB_SYS_USER_SRVC US ON SDS.SRVC_ID = US.SRVC_ID AND US.USER_ID = #{loginUserId}
+            INNER JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID AND SI.USE_YN = 'Y'
+            WHERE 1 = 1
+        ]]>
+            <if test='srvcRi != null and srvcRi != ""'>
+                AND SI.RI = #{srvcRi}
+            </if>
+            <if test='searchBeginDt != null and searchBeginDt != ""'>
+                AND SDS.STAT_DATE <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d %H:%i:%s')
+            </if>
+            <if test='searchEndDt != null and searchEndDt != ""'>
+                AND SDS.STAT_DATE <![CDATA[<]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d %H:%i:%s'), INTERVAL 1 HOUR)
+            </if>
+        <![CDATA[
+        ) T
+        GROUP BY
+            CASE
+                WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d %H:00:00')
+                ELSE
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d')
+            END
+        ORDER BY STAT_DATE DESC
+        ]]>
+    </select>
+
+    <!-- 대시보드 서비스 제어 실행 현황 차트 조회 -->
+    <select id="selectDashboardServiceControlStatisticsChartList" parameterType="map" resultType="egovMap">
+        /* serviceStatisticsMapper.xml selectDashboardServiceControlStatisticsChartList */
+        <![CDATA[
+        SELECT
+            CASE
+                WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d %H:00:00')
+                ELSE
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d')
+            END AS STAT_DATE,
+            SUM(T.TOT_CNT) AS TOTAL_COUNT,
+            SUM(T.SCS_CNT) AS SUCCESS_COUNT,
+            SUM(T.EXCN_CNT) AS EXCN_COUNT,
+            SUM(T.FAIL_CNT) AS FAIL_COUNT
+        FROM (
+            SELECT
+                CASE
+                    WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                        DATE_FORMAT(SCS.STAT_DATE, '%Y-%m-%d %H:00:00')
+                    ELSE
+                        DATE(SCS.STAT_DATE)
+                END AS STAT_DATE,
+                SCS.SCS_CNT,
+                SCS.EXCN_CNT,
+                SCS.FAIL_CNT,
+                SCS.TOT_CNT
+            FROM VW_MNG_SRVC_CTRL_STATS SCS
+            INNER JOIN TB_SYS_USER_SRVC US ON SCS.SRVC_ID = US.SRVC_ID AND US.USER_ID = #{loginUserId}
+            INNER JOIN TB_MNG_SRVC_INFO SI ON US.SRVC_ID = SI.SRVC_ID AND SI.USE_YN = 'Y'
+            WHERE 1 = 1
+        ]]>
+            <if test='srvcRi != null and srvcRi != ""'>
+                AND SI.RI = #{srvcRi}
+            </if>
+            <if test='searchBeginDt != null and searchBeginDt != ""'>
+                AND SCS.STAT_DATE <![CDATA[>=]]> STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d %H:%i:%s')
+            </if>
+            <if test='searchEndDt != null and searchEndDt != ""'>
+                AND SCS.STAT_DATE <![CDATA[<]]> DATE_ADD(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d %H:%i:%s'), INTERVAL 1 HOUR)
+            </if>
+        ) T
+        <![CDATA[
+        GROUP BY
+            CASE
+                WHEN DATEDIFF(STR_TO_DATE(#{searchEndDt}, '%Y-%m-%d'), STR_TO_DATE(#{searchBeginDt}, '%Y-%m-%d')) <= 1 THEN
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d %H:00:00')
+                ELSE
+                    DATE_FORMAT(T.STAT_DATE, '%Y-%m-%d')
+            END
+        ORDER BY STAT_DATE DESC
+        ]]>
+    </select>
+
+</mapper>

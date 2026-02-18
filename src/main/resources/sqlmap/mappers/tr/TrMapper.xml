@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.tr.TrMapper">
+
+    <select id="selectTrList" resultType="TrDVO">
+        SELECT
+            ri,
+            cr,
+            tid,
+            tctl,
+            tst,
+            tltm,
+            text,
+            tct,
+            tltp,
+            trqp,
+            trsp
+        FROM tr
+    </select>
+
+    <select id="selectTr" parameterType="egovMap" resultType="TrDVO">
+        SELECT ri,
+            cr,
+            tid,
+            tctl,
+            tst,
+            tltm,
+            text,
+            tct,
+            tltp,
+            trqp,
+            trsp
+        FROM tr
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertTr" parameterType="TrDVO">
+        INSERT INTO tr
+        (
+            ri,
+            cr,
+            tid,
+            tctl,
+            tst,
+            tltm,
+            text,
+            tct,
+            tltp,
+            trqp,
+            trsp
+        )
+        VALUES
+        (
+            #{ri},
+            #{cr},
+            #{tid},
+            #{tctl},
+            #{tst},
+            #{tltm},
+            #{text},
+            #{tct},
+            #{tltp},
+            #{trqp},
+            #{trsp}
+        )
+    </insert>
+
+    <update id="updateTr" parameterType="TrDVO">
+        UPDATE tr
+        SET cr = #{cr},
+            tid = #{tid},
+            tctl = #{tctl},
+            tst = #{tst},
+            tltm = #{tltm},
+            text = #{text},
+            tct = #{tct},
+            tltp = #{tltp},
+            trqp = #{trqp},
+            trsp = #{trsp}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteTr" parameterType="TrDVO">
+        DELETE FROM tr
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

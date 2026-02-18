@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.notification.mapper.NtcnManageMapper">
+
+<!--    <select id="selectNtcnManageList" parameterType="NtcnManageVO" resultType="NtcnManageVO">-->
+<!--        /* mapper-notificationManage.xml selectNtcnManageList */-->
+
+<!--        SELECT	T.RNUM-->
+<!--        , T.NTCN_ID-->
+<!--        , T.SNDNG_MTHD-->
+<!--        , T.SNDNG_MTHD_NM-->
+<!--        , T.SNDNG_SE-->
+<!--        , T.SNDNG_SE_NM-->
+<!--        , T.NTCN_TTL-->
+<!--        , T.NTCN_CN-->
+<!--        , T.USE_YN-->
+<!--        , T.REG_DT-->
+<!--        , T.REG_ID-->
+<!--        , T.MDFCN_DT-->
+<!--        , T.MDFCN_ID-->
+<!--        FROM (-->
+<!--        SELECT	ROW_NUMBER() OVER(ORDER BY A.REG_DT DESC) AS RNUM-->
+<!--        , A.NTCN_ID-->
+<!--        , A.SNDNG_MTHD-->
+<!--        , GET_CODE_NAME('SNDNG_MTHD', A.SNDNG_MTHD) AS SNDNG_MTHD_NM-->
+<!--        , A.SNDNG_SE-->
+<!--        , GET_CODE_NAME('SNDNG_SE', A.SNDNG_SE) AS SNDNG_SE_NM-->
+<!--        , NTCN_TTL-->
+<!--        , NTCN_CN-->
+<!--        , USE_YN-->
+<!--        , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT-->
+<!--        , A.REG_ID-->
+<!--        , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT-->
+<!--        , A.MDFCN_ID-->
+<!--        FROM TBSMAL001 A-->
+<!--        WHERE 1=1-->
+<!--        <if test="sndngMthd != null and sndngMthd != ''">-->
+<!--            AND A.SNDNG_MTHD = #{sndngMthd}-->
+<!--        </if>-->
+<!--        <if test="useYn != null and useYn != ''">-->
+<!--            AND A.USE_YN = #{useYn}-->
+<!--        </if>-->
+<!--        <if test="searchKeyword != null and searchKeyword != ''">-->
+<!--            <if test="searchCondition == 1">-->
+<!--                AND (-->
+<!--                A.NTCN_ID LIKE CONCAT('%',UPPER(#{searchKeyword}),'%')-->
+<!--                OR A.NTCN_TTL LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--                OR A.NTCN_CN LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--                )-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 2">-->
+<!--                AND A.NTCN_ID LIKE CONCAT('%',UPPER(#{searchKeyword}),'%')-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 3">-->
+<!--                AND A.NTCN_TTL LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 4">-->
+<!--                AND A.NTCN_CN LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--            </if>-->
+<!--        </if>-->
+<!--        ) T-->
+<!--        WHERE RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}-->
+<!--    </select>-->
+
+<!--    <select id="selectNtcnManageListCnt" parameterType="NtcnManageVO" resultType="int">-->
+<!--        /* mapper-notificationManage.xml selectNtcnManageListCnt */-->
+<!--        SELECT-->
+<!--        COUNT(*) AS TOT_CNT-->
+<!--        FROM TBSMAL001 A-->
+<!--        WHERE 1=1-->
+<!--        <if test="sndngMthd != null and sndngMthd != ''">-->
+<!--            AND A.SNDNG_MTHD = #{sndngMthd}-->
+<!--        </if>-->
+<!--        <if test="useYn != null and useYn != ''">-->
+<!--            AND A.USE_YN = #{useYn}-->
+<!--        </if>-->
+<!--        <if test="searchKeyword != null and searchKeyword != ''">-->
+<!--            <if test="searchCondition == 1">-->
+<!--                AND (-->
+<!--                A.NTCN_ID LIKE CONCAT('%',UPPER(#{searchKeyword}),'%')-->
+<!--                OR A.NTCN_TTL LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--                OR A.NTCN_CN LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--                )-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 2">-->
+<!--                AND A.NTCN_ID LIKE CONCAT('%',UPPER(#{searchKeyword}),'%')-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 3">-->
+<!--                AND A.NTCN_TTL LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--            </if>-->
+<!--            <if test="searchCondition == 4">-->
+<!--                AND A.NTCN_CN LIKE CONCAT('%',#{searchKeyword},'%')-->
+<!--            </if>-->
+<!--        </if>-->
+<!--    </select>-->
+
+<!--    <select id="selectNtcnManageDetail" parameterType="NtcnManageVO" resultType="NtcnManageVO">-->
+<!--        /* mapper-notificationManage.xml selectNtcnManageDetail */-->
+<!--        SELECT-->
+<!--            A.NTCN_ID-->
+<!--             , A.SNDNG_MTHD-->
+<!--             , GET_CODE_NAME('SNDNG_MTHD', A.SNDNG_MTHD) AS SNDNG_MTHD_NM-->
+<!--             , (SELECT GRP_CD_NM FROM TBSMCD001 WHERE GRP_CD = 'SNDNG_MTHD' ) AS SNDNG_MTHD_NM-->
+<!--             , A.SNDNG_SE-->
+<!--             , GET_CODE_NAME('SNDNG_SE', A.SNDNG_SE) AS SNDNG_SE_NM-->
+<!--             , (SELECT GRP_CD_NM FROM TBSMCD001 WHERE GRP_CD = 'SNDNG_SE' ) AS SNDNG_SE_NM-->
+<!--             , A.NTCN_TTL-->
+<!--             , A.USE_YN-->
+<!--             , A.NTCN_CN-->
+<!--             , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT-->
+<!--             , (SELECT USER_NM FROM TBSMUM001 WHERE USER_ID = A.REG_ID) AS REGISTER-->
+<!--             , DATE_FORMAT(STR_TO_DATE(SUBSTRING(A.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT-->
+<!--             , A.MDFCN_ID-->
+<!--             , (SELECT USER_NM FROM TBSMUM001 WHERE USER_ID = A.MDFCN_ID) AS UPDUSR-->
+<!--        FROM TBSMAL001 A-->
+<!--        WHERE 1=1-->
+<!--          AND A.NTCN_ID = #{ntcnId }-->
+<!--    </select>-->
+
+<!--    <update id="updateNtcnManage" parameterType="NtcnManageVO">-->
+<!--        /* mapper-notificationManage.xml updateNtcnManage */-->
+<!--        UPDATE TBSMAL001-->
+<!--        SET SNDNG_MTHD = #{sndngMthd }-->
+<!--          , SNDNG_SE = #{sndngSe }-->
+<!--          , NTCN_TTL = #{ntcnTtl }-->
+<!--          , NTCN_CN = #{ntcnCn }-->
+<!--          , USE_YN = #{useYn }-->
+<!--          , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')-->
+<!--          , MDFCN_ID = #{mdfcnId }-->
+<!--        WHERE NTCN_ID = #{ntcnId }-->
+<!--    </update>-->
+
+<!--    <insert id="createNtcnManage" parameterType="NtcnManageVO">-->
+<!--        <selectKey resultType="String" keyProperty="ntcnId" order="BEFORE">-->
+<!--            SELECT CONCAT('NTCN', LPAD(NEXTVAL(TBSMAL001_SEQ), 6, '0'))-->
+<!--        </selectKey>-->
+
+<!--        INSERT INTO TBSMAL001-->
+<!--        (	NTCN_ID-->
+<!--        , SNDNG_MTHD-->
+<!--        , SNDNG_SE-->
+<!--        , NTCN_TTL-->
+<!--        , NTCN_CN-->
+<!--        , USE_YN-->
+<!--        , REG_DT-->
+<!--        , REG_ID-->
+<!--        , MDFCN_DT-->
+<!--        , MDFCN_ID-->
+<!--        ) VALUES (-->
+<!--        #{ntcnId}-->
+<!--        , #{sndngMthd }-->
+<!--        , #{sndngSe }-->
+<!--        , #{ntcnTtl }-->
+<!--        , #{ntcnCn }-->
+<!--        , #{useYn }-->
+<!--        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')-->
+<!--        , #{regId }-->
+<!--        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')-->
+<!--        , #{regId }-->
+<!--        )-->
+<!--    </insert>-->
+
+<!--    <update id="updateNtcnUseYn" parameterType="NtcnManageVO">-->
+<!--        /* mapper-notificationManage.xml updateNtcnUseYn */-->
+<!--        UPDATE TBSMAL001-->
+<!--        SET USE_YN = 'N'-->
+<!--          , MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')-->
+<!--          , MDFCN_ID = #{mdfcnId }-->
+<!--        WHERE SNDNG_SE = #{sndngSe }-->
+<!--          AND SNDNG_MTHD = #{sndngMthd}-->
+<!--    </update>-->
+
+</mapper>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.cc.bp.mapper.VerificationCodeManageMapper">
+
+    <!-- 인증 코드를 등록한다. -->
+    <insert id="createVerificationCode" parameterType="VerificationCodeVO">
+        /* verificationCodeManageMapper.xml createVerificationCode */
+        INSERT INTO TB_MNG_CERT_CD
+        (
+        INNB,
+        CERT_CD,
+        USER_ID,
+        EXPRY_DT
+        ) VALUES (
+        LPAD(NEXTVAL(TB_MNG_CERT_CD_SEQ), 10, '0'),
+        #{certCd},
+        #{userId},
+        #{expryDt}
+        )
+    </insert>
+
+    <!-- 인증코드를 조회한다. -->
+    <select id="selectVerificationCode" parameterType="VerificationCodeVO" resultType="VerificationCodeVO">
+        SELECT *
+        FROM TB_MNG_CERT_CD
+        WHERE CERT_CD = #{certCd}
+            AND USER_ID = #{userId}
+    </select>
+
+    <!-- 만료일시가 지난 인증코드를 삭제한다. -->
+    <delete id="deleteExpiredVerificationCode">
+        DELETE FROM TB_MNG_CERT_CD
+        WHERE EXPRY_DT <![CDATA[<]]> NOW()
+    </delete>
+</mapper>

@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.lm.lm.mapper.LinkedSystemManagementMapper">
+
+    <resultMap id="LinkApiInfoResultMap" type="LinkApiInfoVO" autoMapping="true">
+        <id column="LINK_API_ID" property="linkApiId" />
+        <collection property="linkApiHstryList" ofType="LinkApiHstryVO" column="LINK_API_HSTRY_ID" autoMapping="true">
+            <id column="LINK_API_HSTRY_ID" property="linkApiHstryId" />
+        </collection>
+    </resultMap>
+
+    <resultMap id="LinkApiInfoDetailResultMap" type="LinkApiInfoVO" autoMapping="true">
+        <id column="LINK_API_ID" property="linkApiId" />
+        <collection property="linkApiHdrList"
+                    ofType="LinkApiHdrVO"
+                    column="HDR_KEY"
+                    autoMapping="true"
+                    notNullColumn="HDR_KEY">
+            <id column="LINK_API_ID" property="linkApiId" />
+            <id column="HDR_KEY" property="hdrKey" />
+        </collection>
+    </resultMap>
+
+    <!-- 연계 시스템 리스트 조회 -->
+    <select id="selectLinkedSystemList" parameterType="LinkApiInfoVO" resultMap="LinkApiInfoResultMap">
+        /* linkedSystemManagementMapper.xml selectLinkedSystemList */
+        SELECT R.RNUM
+             , R.LINK_API_ID
+             , R.LINK_API_NM
+             , R.LINK_API_TYPE_SE_CD
+             , GET_CODE_NAME('LS_TYPE_SE_CD', R.LINK_API_TYPE_SE_CD) AS LINK_API_TYPE_SE_NM
+             , R.LINK_API_MTHD_SE_CD
+             , GET_CODE_NAME('LS_MTHD_SE_CD', R.LINK_API_MTHD_SE_CD) AS LINK_API_MTHD_SE_NM
+             , R.LINK_API_EXPLN
+             , R.LINK_API_URL
+             , R.LINK_API_BODY_YN
+             , R.LINK_API_BODY_VL
+             , R.USE_YN
+             , R.REG_DT
+             , R.REG_ID
+             , R.MDFCN_DT
+             , R.MDFCN_ID
+             , R.LINK_API_HSTRY_ID
+             , R.API_RSPNS_CD
+        FROM (
+            SELECT ROW_NUMBER() over (ORDER BY API.REG_DT DESC, API.MDFCN_DT DESC) AS RNUM
+                 , API.LINK_API_ID
+                 , API.LINK_API_NM
+                 , API.LINK_API_TYPE_SE_CD
+                 , API.LINK_API_MTHD_SE_CD
+                 , API.LINK_API_EXPLN
+                 , API.LINK_API_URL
+                 , API.LINK_API_BODY_YN
+                 , API.LINK_API_BODY_VL
+                 , API.USE_YN
+                 , API.REG_DT
+                 , API.REG_ID
+                 , API.MDFCN_DT
+                 , API.MDFCN_ID
+                 , HST.API_RSPNS_CD
+                 , HST.LINK_API_HSTRY_ID
+            FROM
+                tb_mng_link_api_info AS API
+                <!-- 최신 연계시스템 이력1개의 상태를 가져옴 -->
+                LEFT JOIN (
+                    SELECT
+                        LINK_API_ID, MAX(REG_DT) AS REG_DT
+                    FROM
+                        tb_mng_link_api_hstry
+                    GROUP BY
+                        LINK_API_ID
+                ) AS latest
+                       ON API.LINK_API_ID = latest.LINK_API_ID
+                LEFT JOIN tb_mng_link_api_hstry AS HST
+                       ON latest.LINK_API_ID = HST.LINK_API_ID
+                      AND latest.REG_DT = HST.REG_DT
+            WHERE API.USE_YN = 'Y'
+            <if test="searchKeyword != null and searchKeyword != ''">
+                <if test="searchCondition == 0">
+                    AND (API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                        OR  API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%'))
+                </if>
+                <if test="searchCondition == 1">
+                    AND API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                </if>
+                <if test="searchCondition == 2">
+                    AND API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%')
+                </if>
+            </if>
+            <if test="linkApiMthdSeCd != null and linkApiMthdSeCd != ''">
+                AND API.LINK_API_MTHD_SE_CD = #{linkApiMthdSeCd}
+            </if>
+
+        ) AS R
+        WHERE R.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- 연계 시스템 리스트 조회 Cnt -->
+    <select id="selectLinkedSystemListCnt" parameterType="LinkApiInfoVO" resultType="int">
+        /* linkedSystemManagementMapper.xml selectLinkedSystemList */
+        SELECT
+            COUNT(*)
+        FROM
+            tb_mng_link_api_info AS API
+        <!-- 최신 연계시스템 이력1개의 상태를 가져옴 -->
+        LEFT JOIN (
+            SELECT
+                LINK_API_ID, MAX(REG_DT) AS REG_DT
+            FROM
+                tb_mng_link_api_hstry
+            GROUP BY
+                LINK_API_ID
+        ) AS latest
+            ON API.LINK_API_ID = latest.LINK_API_ID
+        LEFT JOIN tb_mng_link_api_hstry AS HST
+            ON latest.LINK_API_ID = HST.LINK_API_ID
+            AND latest.REG_DT = HST.REG_DT
+        WHERE API.USE_YN = 'Y'
+        <if test="searchKeyword != null and searchKeyword != ''">
+            <if test="searchCondition == 0">
+                AND (API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                OR  API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%'))
+            </if>
+            <if test="searchCondition == 1">
+                AND API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+            <if test="searchCondition == 2">
+                AND API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+        </if>
+        <if test="linkApiMthdSeCd != null and linkApiMthdSeCd != ''">
+            AND API.LINK_API_MTHD_SE_CD = #{linkApiMthdSeCd}
+        </if>
+    </select>
+
+    <!-- 연계 시스템 삭제 -->
+    <delete id="deleteLinkedSystemList" parameterType="list">
+        /* linkedSystemManagementMapper.xml deleteLinkedSystemList */
+        UPDATE tb_mng_link_api_info
+           SET USE_YN = 'N'
+             , MDFCN_ID = #{list[0].mdfcnId}
+             , MDFCN_DT = NOW()
+         WHERE LINK_API_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.linkApiId}
+        </foreach>
+    </delete>
+
+    <!-- 연계 시스템 엑셀 리스트 조회 -->
+    <select id="selectLinkedListExcel" parameterType="LinkApiInfoVO" resultType="egovMap">
+        /* linkedSystemManagementMapper.xml selectLinkedListExcel */
+        SELECT ROW_NUMBER() over (ORDER BY API.REG_DT DESC, API.MDFCN_DT DESC) AS RNUM
+             , API.LINK_API_ID
+             , API.LINK_API_NM
+             , API.LINK_API_TYPE_SE_CD
+             , GET_CODE_NAME('LS_TYPE_SE_CD', API.LINK_API_TYPE_SE_CD) AS LINK_API_TYPE_SE_NM
+             , API.LINK_API_MTHD_SE_CD
+             , GET_CODE_NAME('LS_MTHD_SE_CD', API.LINK_API_MTHD_SE_CD) AS LINK_API_MTHD_SE_NM
+             , API.LINK_API_EXPLN
+             , API.LINK_API_URL
+             , API.LINK_API_BODY_YN
+             , API.LINK_API_BODY_VL
+             , API.USE_YN
+             , API.REG_DT
+             , API.REG_ID
+             , API.MDFCN_DT
+             , API.MDFCN_ID
+             , CASE WHEN HST.API_RSPNS_CD LIKE '2%' THEN CONCAT('정상(', HST.API_RSPNS_CD, ')')
+                    WHEN HST.API_RSPNS_CD LIKE '4%' THEN CONCAT('비정상(', HST.API_RSPNS_CD, ')')
+                    WHEN HST.API_RSPNS_CD LIKE '5%' THEN CONCAT('비정상(', HST.API_RSPNS_CD, ')')
+                    ELSE '결측'
+               END AS API_RSPNS_CD
+             , HST.LINK_API_HSTRY_ID
+        FROM
+            tb_mng_link_api_info AS API
+        <!-- 최신 연계시스템 이력1개의 상태를 가져옴 -->
+        LEFT JOIN (
+            SELECT
+                LINK_API_ID, MAX(REG_DT) AS REG_DT
+            FROM
+                tb_mng_link_api_hstry
+            GROUP BY
+                LINK_API_ID
+        ) AS latest
+               ON API.LINK_API_ID = latest.LINK_API_ID
+        LEFT JOIN tb_mng_link_api_hstry AS HST
+               ON latest.LINK_API_ID = HST.LINK_API_ID
+              AND latest.REG_DT = HST.REG_DT
+        WHERE API.USE_YN = 'Y'
+        <if test="searchKeyword != null and searchKeyword != ''">
+            <if test="searchCondition == 0">
+                AND (API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                OR  API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%'))
+            </if>
+            <if test="searchCondition == 1">
+                AND API.LINK_API_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+            <if test="searchCondition == 2">
+                AND API.LINK_API_URL LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+        </if>
+        <if test="linkApiMthdSeCd != null and linkApiMthdSeCd != ''">
+            AND API.LINK_API_MTHD_SE_CD = #{linkApiMthdSeCd}
+        </if>
+    </select>
+
+    <!-- 연계 시스템 디테일 조회 -->
+    <select id="selectLinkedDetailView" parameterType="LinkApiInfoVO" resultMap="LinkApiInfoDetailResultMap">
+        /* linkedSystemManagementMapper.xml selectLinkedDetailView */
+        SELECT ROW_NUMBER() over (ORDER BY API.REG_DT DESC, API.MDFCN_DT DESC) AS RNUM
+             , API.LINK_API_ID
+             , API.LINK_API_NM
+             , LINK_API_TYPE_SE_CD
+             , GET_CODE_NAME('LS_TYPE_SE_CD', API.LINK_API_TYPE_SE_CD) AS LINK_API_TYPE_SE_NM
+             , LINK_API_MTHD_SE_CD
+             , GET_CODE_NAME('LS_MTHD_SE_CD', API.LINK_API_MTHD_SE_CD) AS LINK_API_MTHD_SE_NM
+             , API.LINK_API_EXPLN
+             , API.LINK_API_URL
+             , API.LINK_API_BODY_YN
+             , API.LINK_API_BODY_VL
+             , API.USE_YN
+             , API.REG_DT
+             , API.REG_ID
+             , API.MDFCN_DT
+             , API.MDFCN_ID
+             , HDR.HDR_KEY
+             , HDR.ESNTL_INPT_YN
+             , HDR.BSC_VL
+             , HDR.HDR_EXPLN
+        FROM
+            tb_mng_link_api_info AS API
+        <!-- 연계시스템 헤더정보 가져오기 -->
+        LEFT JOIN tb_mng_link_api_hdr AS HDR
+               ON API.LINK_API_ID = HDR.LINK_API_ID
+              AND HDR.USE_YN = 'Y'
+        WHERE
+            API.LINK_API_ID = #{linkApiId}
+    </select>
+
+    <!-- 연계시스템 테스트 이력 조회 -->
+    <select id="selectLinkedHistoryList" parameterType="LinkApiHstryVO" resultType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml selectLinkedHistoryList */
+        SELECT R.RNUM
+             , R.LINK_API_HSTRY_ID
+             , R.LINK_API_ID
+             , R.API_EXCN_DT
+             , R.API_TRGT_ID
+             , R.API_DMND_CN
+             , R.API_RSPNS_CD
+             , R.API_RSLT
+             , R.REG_DT
+             , R.REG_ID
+        FROM (
+            SELECT ROW_NUMBER() over (ORDER BY HST.REG_DT DESC) AS RNUM
+                 , HST.LINK_API_HSTRY_ID
+                 , HST.LINK_API_ID
+                 , HST.API_EXCN_DT
+                 , HST.API_TRGT_ID
+                 , HST.API_DMND_CN
+                 , HST.API_RSPNS_CD
+                 , HST.API_RSLT
+                 , HST.REG_DT
+                 , HST.REG_ID
+            FROM
+                tb_mng_link_api_hstry AS HST
+            WHERE 1 = 1
+            <if test="linkApiId != null and linkApiId != ''">
+                AND HST.LINK_API_ID = #{linkApiId}
+            </if>
+            <if test="searchKeyword != null and searchKeyword != ''">
+                AND HST.API_TRGT_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+            <if test="searchCondition != null and searchCondition != ''">
+                <choose>
+                    <when test="searchCondition eq 1">
+                        AND HST.API_RSPNS_CD LIKE '2%'
+                    </when>
+                    <when test="searchCondition eq 2">
+                        AND (HST.API_RSPNS_CD LIKE '4%' OR HST.API_RSPNS_CD LIKE '5%')
+                    </when>
+                    <when test="searchCondition eq 3">
+                        AND (
+                            HST.API_RSPNS_CD NOT LIKE '2%' AND
+                            HST.API_RSPNS_CD NOT LIKE '4%' AND
+                            HST.API_RSPNS_CD NOT LIKE '5%'
+                        )
+                    </when>
+                </choose>
+            </if>
+            <if test="searchBgnDt != null and searchBgnDt != ''">
+                <![CDATA[
+                  AND HST.API_EXCN_DT >= CONCAT(#{searchBgnDt}, ' 00:00:00')
+                ]]>
+            </if>
+            <if test="searchEndDt != null and searchEndDt != ''">
+                <![CDATA[
+                  AND HST.API_EXCN_DT < DATE_ADD(#{searchEndDt}, INTERVAL 1 DAY)
+                ]]>
+            </if>
+            <if test="loginUserId != null and loginUserId != ''">
+                AND REG_ID = #{loginUserId}
+            </if>
+            ORDER BY HST.API_EXCN_DT DESC
+        ) AS R
+        WHERE R.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- 연계시스템 테스트 이력 Cnt -->
+    <select id="selectLinkedHistoryListCnt" parameterType="LinkApiHstryVO" resultType="int">
+        /* linkedSystemManagementMapper.xml selectLinkedHistoryListCnt */
+        SELECT
+            COUNT(*)
+        FROM
+            tb_mng_link_api_hstry AS HST
+        WHERE 1 = 1
+        <if test="linkApiId != null and linkApiId != ''">
+            AND HST.LINK_API_ID = #{linkApiId}
+        </if>
+        <if test="searchKeyword != null and searchKeyword != ''">
+            AND HST.API_TRGT_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+        </if>
+        <if test="searchCondition != null and searchCondition != ''">
+            <choose>
+                <when test="searchCondition eq 1">
+                    AND HST.API_RSPNS_CD LIKE '2%'
+                </when>
+                <when test="searchCondition eq 2">
+                    AND (HST.API_RSPNS_CD LIKE '4%' OR HST.API_RSPNS_CD LIKE '5%')
+                </when>
+                <when test="searchCondition eq 3">
+                    AND (
+                        HST.API_RSPNS_CD NOT LIKE '2%' AND
+                        HST.API_RSPNS_CD NOT LIKE '4%' AND
+                        HST.API_RSPNS_CD NOT LIKE '5%'
+                    )
+                </when>
+            </choose>
+        </if>
+        <if test="searchBgnDt != null and searchBgnDt != ''">
+            <![CDATA[
+              AND HST.API_EXCN_DT >= CONCAT(#{searchBgnDt}, ' 00:00:00')
+            ]]>
+        </if>
+        <if test="searchEndDt != null and searchEndDt != ''">
+            <![CDATA[
+              AND HST.API_EXCN_DT < DATE_ADD(#{searchEndDt}, INTERVAL 1 DAY)
+            ]]>
+        </if>
+        <if test="loginUserId != null and loginUserId != ''">
+            AND HST.REG_ID = #{loginUserId}
+        </if>
+    </select>
+
+    <!-- 연계시스템 테스트 이력 엑셀 조회 -->
+    <select id="selectLinkedHistoryListExcel" parameterType="LinkApiHstryVO" resultType="egovMap">
+        /* linkedSystemManagementMapper.xml downloadLinkedHistoryListExcel */
+        SELECT ROW_NUMBER() over (ORDER BY HST.REG_DT DESC) AS RNUM
+             , HST.LINK_API_HSTRY_ID
+             , HST.LINK_API_ID
+             , HST.API_EXCN_DT
+             , HST.API_TRGT_ID
+             , HST.API_DMND_CN
+             , HST.API_RSLT
+             , HST.REG_DT
+             , HST.REG_ID
+             , CASE WHEN HST.API_RSPNS_CD LIKE '2%' THEN CONCAT('정상(', HST.API_RSPNS_CD, ')')
+                    WHEN HST.API_RSPNS_CD LIKE '4%' THEN CONCAT('비정상(', HST.API_RSPNS_CD, ')')
+                    WHEN HST.API_RSPNS_CD LIKE '5%' THEN CONCAT('비정상(', HST.API_RSPNS_CD, ')')
+                    ELSE '결측'
+               END AS API_RSPNS_CD
+        FROM
+            tb_mng_link_api_hstry AS HST
+        WHERE 1 = 1
+        <if test="linkApiId != null and linkApiId != ''">
+            AND HST.LINK_API_ID = #{linkApiId}
+        </if>
+        <if test="searchKeyword != null and searchKeyword != ''">
+            AND HST.API_TRGT_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+        </if>
+        <if test="searchCondition != null and searchCondition != ''">
+            <choose>
+                <when test="searchCondition eq 1">
+                    AND HST.API_RSPNS_CD LIKE '2%'
+                </when>
+                <when test="searchCondition eq 2">
+                    AND (HST.API_RSPNS_CD LIKE '4%' OR HST.API_RSPNS_CD LIKE '5%')
+                </when>
+                <when test="searchCondition eq 3">
+                    AND (
+                        HST.API_RSPNS_CD NOT LIKE '2%' AND
+                        HST.API_RSPNS_CD NOT LIKE '4%' AND
+                        HST.API_RSPNS_CD NOT LIKE '5%'
+                    )
+                </when>
+            </choose>
+        </if>
+        <if test="searchBgnDt != null and searchBgnDt != ''">
+            <![CDATA[
+              AND HST.API_EXCN_DT >= CONCAT(#{searchBgnDt}, ' 00:00:00')
+            ]]>
+        </if>
+        <if test="searchEndDt != null and searchEndDt != ''">
+            <![CDATA[
+              AND HST.API_EXCN_DT < DATE_ADD(#{searchEndDt}, INTERVAL 1 DAY)
+            ]]>
+        </if>
+        <if test="loginUserId != null and loginUserId != ''">
+            AND HST.REG_ID = #{loginUserId}
+        </if>
+        ORDER BY HST.API_EXCN_DT DESC
+    </select>
+
+    <insert id="processLinkedSystem" parameterType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml processLinkedSystem */
+        <selectKey resultType="String" keyProperty="linkApiId" order="BEFORE">
+            SELECT CONCAT('LSAI', DATE_FORMAT(CURDATE(), '%Y%m%d'), LPAD(NEXTVAL(TB_MNG_LINK_API_INFO_SEQ), 8, '0'))
+        </selectKey>
+        INSERT INTO tb_mng_link_api_info (
+              LINK_API_ID
+            , LINK_API_NM
+            , LINK_API_TYPE_SE_CD
+            , LINK_API_MTHD_SE_CD
+            , LINK_API_EXPLN
+            , LINK_API_URL
+            , LINK_API_BODY_YN
+            , LINK_API_BODY_VL
+            , USE_YN
+            , REG_DT
+            , REG_ID
+        ) VALUES(
+              #{linkApiId}
+            , #{linkApiNm}
+            , #{linkApiTypeSeCd}
+            , #{linkApiMthdSeCd}
+            , #{linkApiExpln}
+            , #{linkApiUrl}
+            , #{linkApiBodyYn}
+            , #{linkApiBodyVl}
+            , 'Y'
+            , NOW()
+            , #{loginUserId}
+        )
+    </insert>
+
+    <insert id="processLinkedSystemHdr" parameterType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml processLinkedSystemHdr */
+        INSERT INTO tb_mng_link_api_hdr (
+              LINK_API_ID
+            , HDR_KEY
+            , ESNTL_INPT_YN
+            , BSC_VL
+            , HDR_EXPLN
+            , USE_YN
+            , REG_DT
+            , REG_ID
+        ) VALUES(
+              #{linkApiId}
+            , #{hdrKey}
+            , #{esntlInptYn}
+            , #{bscVl}
+            , #{hdrExpln}
+            , 'Y'
+            , NOW()
+            , #{loginUserId}
+        )
+    </insert>
+
+    <select id="selectLinkedHdr" parameterType="LinkApiHdrVO" resultType="LinkApiHdrVO">
+        /* linkedSystemManagementMapper.xml selectLinkedHdr */
+        SELECT
+              LINK_API_ID
+            , HDR_KEY
+            , ESNTL_INPT_YN
+            , BSC_VL
+            , HDR_EXPLN
+            , USE_YN
+            , REG_DT
+            , REG_ID
+            , MDFCN_DT
+            , MDFCN_ID
+        FROM
+            tb_mng_link_api_hdr
+        WHERE
+            LINK_API_ID = #{linkApiId}
+        AND
+            HDR_KEY = #{hdrKey}
+    </select>
+
+    <update id="updateLinkedSystem" parameterType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml updateLinkedSystem */
+        UPDATE
+            tb_mng_link_api_info
+        SET
+            LINK_API_NM = #{linkApiNm}
+          , LINK_API_TYPE_SE_CD = #{linkApiTypeSeCd}
+          , LINK_API_MTHD_SE_CD = #{linkApiMthdSeCd}
+          , LINK_API_EXPLN = #{linkApiExpln}
+          , LINK_API_URL = #{linkApiUrl}
+          , LINK_API_BODY_YN = #{linkApiBodyYn}
+          , LINK_API_BODY_VL = #{linkApiBodyVl}
+          , MDFCN_DT = NOW()
+          , MDFCN_ID = #{loginUserId}
+        WHERE
+            LINK_API_ID = #{linkApiId}
+    </update>
+
+    <update id="updateLinkedSystemHdr" parameterType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml updateLinkedSystemHdr */
+        UPDATE
+            tb_mng_link_api_hdr
+        SET
+              ESNTL_INPT_YN = #{esntlInptYn}
+            , BSC_VL = #{bscVl}
+            , HDR_EXPLN = #{hdrExpln}
+            , MDFCN_DT = NOW()
+            , MDFCN_ID = #{loginUserId}
+        WHERE
+            LINK_API_ID = #{linkApiId}
+          AND
+            HDR_KEY = #{hdrKey}
+    </update>
+
+    <delete id="deleteLinkedSystemHdrList" parameterType="LinkApiInfoVO">
+        DELETE FROM
+           tb_mng_link_api_hdr
+        WHERE
+            LINK_API_ID = #{linkApiId}
+    </delete>
+
+    <insert id="processLinkedSystemHstry" parameterType="LinkApiHstryVO">
+        <selectKey resultType="String" keyProperty="linkApiHstryId" order="BEFORE">
+            SELECT CONCAT('LSHI', DATE_FORMAT(CURDATE(), '%Y%m%d'), LPAD(NEXTVAL(TB_MNG_LINK_API_HSTRY_SEQ), 8, '0'))
+        </selectKey>
+        INSERT INTO tb_mng_link_api_hstry (
+              LINK_API_HSTRY_ID
+            , LINK_API_ID
+            , API_EXCN_DT
+            , API_TRGT_ID
+            , API_DMND_CN
+            , API_RSPNS_CD
+            , API_RSLT
+            , REG_DT
+            , REG_ID
+        ) VALUES (
+              #{linkApiHstryId}
+            , #{linkApiId}
+            , NOW()
+            , #{apiTrgtId}
+            , #{apiDmndCn}
+            , #{apiRspnsCd}
+            , #{apiRslt}
+            , NOW()
+            , #{loginUserId}
+        )
+    </insert>
+
+    <select id="selectLinkedHistoryDetail" parameterType="LinkApiHstryVO" resultType="LinkApiHstryVO">
+        /* linkedSystemManagementMapper.xml selectLinkedHistoryDetail */
+        SELECT HST.LINK_API_HSTRY_ID
+             , HST.LINK_API_ID
+             , HST.API_EXCN_DT
+             , HST.API_TRGT_ID
+             , HST.API_DMND_CN
+             , HST.API_RSPNS_CD
+             , HST.API_RSLT
+             , HST.REG_DT
+             , HST.REG_ID
+        FROM
+            tb_mng_link_api_hstry AS HST
+        WHERE
+            HST.LINK_API_HSTRY_ID = #{linkApiHstryId}
+    </select>
+</mapper>

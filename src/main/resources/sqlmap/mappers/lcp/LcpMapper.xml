@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.lcp.LcpMapper">
+
+    <select id="selectLcpList" resultType="LcpDVO">
+        SELECT
+            ri,
+            los,
+            lou,
+            lot,
+            lor,
+            loi,
+            lon,
+            lost,
+            cr
+        FROM lcp
+    </select>
+
+    <select id="selectLcp" parameterType="egovMap" resultType="LcpDVO">
+        SELECT ri,
+            los,
+            lou,
+            lot,
+            lor,
+            loi,
+            lon,
+            lost,
+            cr
+        FROM lcp
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertLcp" parameterType="LcpDVO">
+        INSERT INTO lcp
+        (
+            ri,
+            los,
+            lou,
+            lot,
+            lor,
+            loi,
+            lon,
+            lost,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{los},
+            #{lou},
+            #{lot},
+            #{lor},
+            #{loi},
+            #{lon},
+            #{lost},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateLcp" parameterType="LcpDVO">
+        UPDATE lcp
+        SET los = #{los},
+            lou = #{lou},
+            lot = #{lot},
+            lor = #{lor},
+            loi = #{loi},
+            lon = #{lon},
+            lost = #{lost},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteLcp" parameterType="LcpDVO">
+        DELETE FROM lcp
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

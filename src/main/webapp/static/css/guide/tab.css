@@ -1,0 +1,307 @@
+/* Main Tab : 메인탭 */
+.maintab-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.maintab {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  font-size: 0;
+  border: 1px solid #3c85d3;
+  box-shadow: 4px 4px 20px 0px #e3edf3;
+  border-top-width: 2px;
+}
+
+.stick {
+  z-index: 1100;
+  position: fixed;
+  width: calc(100% - 280px);
+  top: 80px;
+  right: 0;
+  background: #fff;
+  box-shadow: 0 3px 5px rgba(100, 100, 100, 0.4);
+}
+
+.maintab > li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  box-sizing: border-box;
+  -webkit-transition-property: color, border-color, background-color, box-shadow;
+  -webkit-transition-duration: 0.2s;
+  -webkit-transition-timing-function: ease-in-out;
+  transition-property: color, border-color, background-color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.maintab > li ~ li {
+  border-left: 1px solid #d6d9e2;
+}
+
+.maintab > li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 5.4rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.48px;
+  text-align: center;
+  color: #6b727f;
+  -webkit-transition-property: color, border-color, background-color, box-shadow;
+  -webkit-transition-duration: 0.2s;
+  -webkit-transition-timing-function: ease-in-out;
+  transition-property: color, border-color, background-color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.maintab > li.active a {
+  font-weight: 700;
+  color: #fff;
+  background: #2b77c7;
+}
+
+.maintab > li.active:hover a,
+.maintab > li.active {
+  cursor: default;
+}
+
+.maintab:not(.subtab, .tab-indecate) > li:not(.active) a:hover {
+  background: #e6f1f7;
+}
+
+.tabcontents {
+  display: block;
+}
+
+.tabcontents .tabcon {
+  display: none;
+  font-size: 1.6rem;
+}
+
+.tabcontents > div.active {
+  display: block !important;
+}
+
+.subtab {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 5px;
+  border: none;
+  box-shadow: none;
+}
+
+.subtab li {
+  display: flex;
+  font-size: 0;
+  border: none;
+  transition: none;
+  border-left: 0;
+}
+
+.subtab li ~ li {
+  border-left: 0;
+}
+
+.subtab li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14rem;
+  height: 3.5rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  text-align: center;
+  color: #7e8893;
+  border-radius: 4px 4px 0 0;
+  background: #eef1f4;
+  box-sizing: border-box;
+  border-bottom: 1px solid #d3dce5;
+}
+
+.subtab > li:not(.active) a:hover {
+  background: #c4ced9;
+}
+
+.subtab li.active a {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.56px;
+  color: #3c85d3;
+  border: 1px solid #d3dce5;
+  background: #fff;
+  border-bottom: 0;
+}
+
+.subtab-wrap .tabcontents {
+  margin-top: -1px;
+  padding: 2rem;
+  border: 1px solid #d3dce5;
+  border-radius: 0 4px 4px 4px;
+  background: #fff;
+}
+
+/* 서브탭2 */
+.subtab2 {
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: #e2ecf7;
+  box-shadow: none;
+}
+.subtab2 li ~ li {
+  border: 0;
+}
+.subtab2 li a {
+  display: flex;
+  height: 2.6rem;
+  padding: 0 !important;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.56px;
+  color: #979ca1;
+  min-width: 6rem !important;
+}
+.subtab2 > li.active a {
+  border-radius: 4px;
+  background: #4c8dd2;
+}
+
+/* 인디케이트 탭  : 순차탭 */
+.tab-indecate {
+  display: inline-flex;
+  overflow: hidden;
+  width: 100%;
+  height: 51px;
+  font-size: 14px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+.tab-indecate li {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  height: 100%;
+  text-decoration: none;
+}
+
+.tab-indecate li:first-child {
+  padding-left: 0px;
+}
+
+.tab-indecate li:last-child {
+  padding-right: 0;
+}
+
+.tab-indecate li:last-child:after {
+  content: none;
+}
+
+.tab-indecate li:hover {
+  border: none;
+  background: var(--color-mint);
+}
+
+.tab-indecate li:hover {
+  border: none;
+}
+
+.tab-indecate > li.active:hover,
+.tab-indecate > li.active {
+  border: none;
+  background: var(--color-main);
+}
+
+.tab-indecate li:after {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  top: 0;
+  right: -24px;
+  background-color: #fff;
+  box-shadow: 1px -1px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease-in-out;
+  transform: scale(0.707) rotate(45deg);
+}
+
+.tab-indecate li:hover::after {
+  background-color: var(--color-mint);
+}
+
+.tab-indecate li:focus::after,
+.tab-indecate li.active::after,
+.tab-indecate li.active:focus::after,
+.tab-indecate li.active:hover::after {
+  background-color: var(--color-blue);
+}
+
+.tab-indecate li a {
+  z-index: 20;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  height: 100%;
+  margin: auto;
+
+  margin: auto;
+  padding-left: 20px;
+  padding-right: 0;
+  font-size: 1.6rem;
+  color: #666;
+  text-decoration: none;
+}
+
+.tab-indecate li.active a,
+.tab-indecate li a:focus,
+.tab-indecate li a:hover,
+.tab-indecate li.active a:hover {
+  font-size: 1.6rem;
+  color: #fff;
+  border: none;
+  background: none;
+}
+
+/* compact tab left align */
+.compact-tab {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: auto;
+}
+
+.compact-tab li {
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: initial;
+}
+
+.compact-tab li a {
+  padding-left: 20px;
+  padding-right: 20px;
+  min-width: 100px;
+}
+
+.tab-indecate.compact-tab li a {
+  padding-left: 36px;
+  padding-right: 24px;
+}

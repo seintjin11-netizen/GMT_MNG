@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.ss.rm.mapper.ReportFormMapper">
+
+    <select id="selectReportFormList" parameterType="ReportVO" resultType="ReportVO">
+        SELECT	T.RNUM
+        , T.RPRT_FRM_ID
+        , T.RPRT_FRM_TITLE
+        , T.RPRT_FRM_CN
+        , T.RPRT_FRM_FILE_ID
+        , T.RPRT_FRM_SRCE
+        , T.USE_YN
+        , T.REG_DT
+        , T.REG_ID
+        , T.MDFCN_DT
+        , T.MDFCN_ID
+        FROM (
+        SELECT
+        ROW_NUMBER() OVER(ORDER BY REG_DT DESC) AS RNUM
+        ,RPRT_FRM_ID
+        ,RPRT_FRM_TITLE
+        ,RPRT_FRM_CN
+        ,RPRT_FRM_FILE_ID
+        ,RPRT_FRM_SRCE
+        ,USE_YN
+        ,DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+        ,REG_ID
+        ,DATE_FORMAT(STR_TO_DATE(SUBSTRING(MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+        ,MDFCN_ID
+        FROM REPORTTEST
+        WHERE USE_YN = 'Y'
+        <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+            <!--  AND TO_CHAR(TO_DATE(REG_DT, 'YYYYMMDDHH24MISS'), 'YYYYMMDD')<![CDATA[>=]]> REPLACE(#{searchBeginRegDt }, '-', '') -->
+            AND DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') <![CDATA[>=]]> REPLACE(#{searchBeginRegDt}, '-', '')
+        </if>
+        <if test="searchEndRegDt != null and searchEndRegDt != ''">
+            <!--  AND TO_CHAR(TO_DATE(REG_DT, 'YYYYMMDDHH24MISS'), 'YYYYMMDD')<![CDATA[<=]]> REPLACE(#{searchEndRegDt }, '-', '') -->
+            AND DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') <![CDATA[<=]]> REPLACE(#{searchEndRegDt}, '-', '')
+        </if>
+        <if test="searchKeyword != null and searchKeyword != ''">
+            <if test="searchCondition == 1">
+                AND (
+                RPRT_FRM_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+                OR RPRT_FRM_TITLE LIKE CONCAT('%', #{searchKeyword}, '%')
+                OR REG_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+                )
+            </if>
+            <if test="searchCondition == 2">
+                AND RPRT_FRM_TITLE LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+            <if test="searchCondition == 3">
+                AND REG_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+            </if>
+        </if>
+        )T
+        WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{recordCountPerPage}
+    </select>
+
+    <select id="selectReportForm" parameterType="ReportVO" resultType="ReportVO">
+        SELECT
+        RPRT_FRM_ID
+        , RPRT_FRM_TITLE
+        , RPRT_FRM_CN
+        , RPRT_FRM_SE
+        , RPRT_FRM_FILE_ID
+        , RPRT_FRM_SRCE
+        , USE_YN
+        , DATE_FORMAT(STR_TO_DATE(SUBSTRING(REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT
+        , REG_ID
+        , DATE_FORMAT(STR_TO_DATE(SUBSTRING(MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+        , MDFCN_ID
+        FROM REPORTTEST
+        WHERE USE_YN = 'Y'
+            AND RPRT_FRM_ID = #{rprtFrmId}
+    </select>
+
+    <insert id="insertReportForm" parameterType="ReportVO">
+        INSERT INTO REPORTTEST
+        (
+        RPRT_FRM_ID
+        , RPRT_FRM_TITLE
+        , RPRT_FRM_CN
+        , RPRT_FRM_SE
+        , RPRT_FRM_FILE_ID
+        , RPRT_FRM_SRCE
+        , USE_YN
+        , REG_DT
+        , REG_ID
+        , MDFCN_DT
+        , MDFCN_ID
+        ) VALUES (
+        CONCAT('RPRTFRM', LPAD(NEXTVAL(REPORTTEST_SEQ), 10, '0'))
+        , #{rprtFrmTitle}
+        , #{rprtFrmCn}
+        , #{rprtFrmSe}
+        , #{rprtFrmFileId}
+        , #{rprtFrmSrce}
+        , #{useYn}
+        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+        , #{regId}
+        , DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+        , #{mdfcnId}
+        )
+    </insert>
+
+    <update id="updateReportForm" parameterType="ReportVO">
+        UPDATE REPORTTEST
+        SET RPRT_FRM_TITLE = #{rprtFrmTitle}
+            , RPRT_FRM_CN = #{rprtFrmCn}
+            , <if test="rprtFrmFileId != null and rprtFrmFileId != ''">
+                  RPRT_FRM_FILE_ID = #{rprtFrmFileId},
+              </if>
+              <if test="rprtFrmSrce != null and rprtFrmSrce != ''">
+                  FRM_SRCE = #{rprtFrmSrce},
+              </if>
+              MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+            , MDFCN_ID = #{mdfcnId}
+        WHERE USE_YN = 'Y'
+            AND RPRT_FRM_ID = #{rprtFrmId}
+    </update>
+
+    <update id="deleteReportForm" parameterType="ReportVO">
+        /* mapper-userManage.xml updateUserManage */
+        UPDATE REPORTTEST R
+        LEFT JOIN TBCCFM001 F1 ON R.RPRT_FRM_FILE_ID = F1.FILE_ID
+        LEFT JOIN TBCCFM002 F2 On F1.FILE_ID = F2.FILE_ID
+        SET R.USE_YN = 'N'
+            , R.MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+            , R.MDFCN_ID = #{mdfcnId }
+            , F1.USE_YN = 'N'
+            , F1.MDFCN_ID = #{mdfcnId}
+            , F1.MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+            , F2.USE_YN = 'N'
+            , F2.MDFCN_ID = #{mdfcnId}
+            , F2.MDFCN_DT = DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+        WHERE R.USE_YN = 'Y'
+            AND R.RPRT_FRM_ID = #{rprtFrmId}
+    </update>
+
+</mapper>

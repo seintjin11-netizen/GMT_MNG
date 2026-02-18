@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.dm.fm.mapper.FirmwareManageMapper">
+
+    <resultMap id="FirmwareManageMap" type="FirmwareManageVO">
+        <id property="frmwVerId" column="FRMW_VER_ID" />
+        <result property="frmwNm" column="FRMW_NM" />
+        <result property="srvcNm" column="SRVC_NM" />
+        <result property="srvcId" column="SRVC_ID" />
+        <result property="frmwId" column="FRMW_ID" />
+        <result property="frmwNm" column="FRMW_NM" />
+        <result property="frmwVer" column="FRMW_VER" />
+        <result property="frmwFileId" column="FRMW_FILE_ID" />
+        <result property="frmwFileNm" column="FRMW_FILE_NM" />
+        <result property="frmwExpln" column="FRMW_EXPLN" />
+        <result property="frmwUseYn" column="FRMW_USE_YN" />
+        <result property="regDt" column="REG_DT" />
+        <result property="regId" column="REG_ID" />
+        <result property="mdfcnDt" column="MDFCN_DT" />
+        <result property="mdfcnId" column="MDFCN_ID" />
+        <result property="delYn" column="DEL_YN" />
+        <collection property="firmwareJobList" ofType="FirmwareJobVO">
+            <id property="frmwJobId" column="FRMW_JOB_ID" />
+            <result property="frmwVerId" column="FRMW_VER_ID" />
+            <result property="jobDt" column="JOB_DT" />
+            <result property="jobStts" column="JOB_STTS" />
+            <result property="rsvtMdfcnYn" column="RSVT_MDFCN_YN" />
+            <result property="wholRtrcnYn" column="WHOL_RTRCN_YN" />
+            <result property="regDt" column="REG_DT" />
+            <result property="mdfcnDt" column="MDFCN_DT" />
+            <result property="dvcCnt" column="DVC_CNT" />
+            <collection property="firmwareDvcList" ofType="FirmwareDvcVO">
+                <id property="frwmJobDvcId" column="FRMW_JOB_DVC_ID" />
+                <result property="frmwJobId" column="FRMW_JOB_ID" />
+                <result property="frmwVerId" column="FRMW_VER_ID" />
+                <result property="dvcId" column="DVC_ID" />
+                <result property="jobRslt" column="JOB_RSLT" />
+                <result property="regDt" column="REG_DT" />
+                <result property="regId" column="REG_ID" />
+                <result property="mdfcnDt" column="MDFCN_DT" />
+                <result property="mdfcnId" column="MDFCN_ID" />
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="selectFrameworListCnt" parameterType="FirmwareManageVO" resultType="int">
+        /* FirmwareManageMapper.xml selectFrameworListCnt */
+        SELECT
+            COUNT(*) AS TOT_CNT
+            FROM TB_MNG_FRMW_INFO fm
+            INNER JOIN TB_MNG_FRMW_VER_INFO fmv ON fm.FRMW_ID = fmv.FRMW_ID
+            INNER JOIN tb_mng_srvc_info srv ON fm.SRVC_ID = srv.SRVC_ID
+            INNER JOIN TB_SYS_USER_SRVC srvu ON srv.srvc_id = srvu.srvc_id
+            WHERE 1=1
+                AND fmv.DEL_YN = 'N'
+                AND srv.USE_YN = 'Y'
+                AND srvu.user_id = #{loginUserId}
+                <if test="searchFrmwVerUseYn != null and searchFrmwVerUseYn != ''">
+                    AND fmv.FRMW_USE_YN = #{searchFrmwVerUseYn}
+                </if>
+                <if test="searchFrmwVer != null and searchFrmwVer != ''">
+                    AND fmv.FRMW_VER =#{searchFrmwVer}
+                </if>
+                <if test="searchSrvcId != null and searchSrvcId != ''">
+                    AND srv.SRVC_Id = #{searchSrvcId}
+                </if>
+                <if test="searchfrmwNm != null and searchfrmwNm != ''">
+                    AND fm.FRMW_NM = #{searchfrmwNm}
+                </if>
+                <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                    AND DATE(fmv.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+
+                </if>
+                <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                    AND DATE(fmv.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+                </if>
+    </select>
+    <select id="selectFrameworList" parameterType="FirmwareManageVO" resultType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml selectFrameworList */
+        SELECT
+            T.RNUM,
+            T.SRVC_NM,
+            T.FRMW_ID,
+            T.FRMW_NM,
+            T.FRMW_VER_ID,
+            T.FRMW_VER,
+            T.FRMW_FILE_ID,
+            T.ATCH_FILE_NM AS FRMW_FILE_NM,
+            T.FRMW_EXPLN,
+            T.FRMW_USE_YN,
+            T.REG_DT,
+            T.MDFCN_DT
+        FROM (
+        SELECT ROW_NUMBER() OVER(ORDER BY fmv.REG_DT DESC) AS RNUM,
+            srv.SRVC_NM,
+            fm.FRMW_ID,
+            fm.FRMW_NM,
+            fmv.FRMW_VER_ID,
+            fi.ATCH_FILE_NM,
+            fmv.FRMW_VER,
+            fmv.FRMW_FILE_ID,
+            fmv.FRMW_EXPLN,
+            fmv.FRMW_USE_YN,
+            fmv.REG_DT,
+            fmv.MDFCN_DT
+        FROM TB_MNG_FRMW_INFO fm
+        INNER JOIN TB_MNG_FRMW_VER_INFO fmv ON fm.FRMW_ID = fmv.FRMW_ID
+        INNER JOIN TB_MNG_SRVC_INFO srv ON fm.SRVC_ID = srv.SRVC_ID
+        INNER JOIN TB_SYS_USER_SRVC srvu ON srv.srvc_id = srvu.srvc_id
+        LEFT JOIN TB_SYS_ATCH_FILE_INFO_DTL fi ON fmv.FRMW_FILE_ID = fi.file_id
+        WHERE 1=1
+            AND fmv.DEL_YN = 'N'
+            AND srv.USE_YN = 'Y'
+            AND srvu.user_id = #{loginUserId}
+            <if test="searchFrmwVerUseYn != null and searchFrmwVerUseYn != ''">
+                AND fmv.FRMW_USE_YN = #{searchFrmwVerUseYn}
+            </if>
+            <if test="searchFrmwVer != null and searchFrmwVer != ''">
+                AND fmv.FRMW_VER =#{searchFrmwVer}
+            </if>
+            <if test="searchSrvcId != null and searchSrvcId != ''">
+                AND srv.SRVC_Id = #{searchSrvcId}
+            </if>
+            <if test="searchfrmwNm != null and searchfrmwNm != ''">
+
+                AND fm.FRMW_NM LIKE CONCAT('%', #{searchfrmwNm}, '%')
+            </if>
+            <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                AND DATE(fmv.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+
+            </if>
+            <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                AND DATE(fmv.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+            </if>
+        ) T
+        order by T.REG_DT DESC
+    </select>
+
+    <select id="selectFrameworDashboardList" parameterType="FirmwareManageVO" resultMap="FirmwareManageMap">
+         SELECT
+            fj.JOB_DT,
+            fv.FRMW_VER,
+            si.SRVC_NM
+        FROM TB_SYS_USER_SRVC us
+                INNER JOIN TB_MNG_SRVC_INFO si ON us.SRVC_ID = si.SRVC_ID
+                INNER JOIN TB_MNG_FRMW_INFO fi ON si.SRVC_ID = fi.SRVC_ID
+                INNER JOIN TB_MNG_FRMW_VER_INFO fv ON fi.FRMW_ID = fv.FRMW_ID
+                INNER JOIN TB_MNG_FRMW_JOB_INFO fj ON fv.FRMW_VER_ID = fj.FRMW_VER_ID
+        WHERE us.user_id = #{loginUserId}
+        AND fv.DEL_YN = 'N'
+        AND si.USE_YN = 'Y'
+        <if test="searchSrvcId != null and searchSrvcId != ''">
+            AND si.ri = #{searchSrvcId}
+        </if>
+        ORDER BY fj.JOB_DT LIMIT 5
+    </select>
+    <!--<select id="selectFrameworDetail" parameterType="FirmwareManageVO" resultMap="FirmwareManageMap">
+        SELECT DISTINCT
+            srv.SRVC_NM,
+            srv.SRVC_ID,
+            fm.FRMW_ID,
+            fm.FRMW_NM,
+            fmv.FRMW_VER_ID,
+            fmv.FRMW_VER,
+            fmv.FRMW_FILE_ID,
+            fmv.FRMW_EXPLN,
+            fmv.FRMW_USE_YN,
+            fmv.REG_DT,
+            fmv.MDFCN_DT,
+            job.FRMW_JOB_ID,
+            job.JOB_DT,
+            job.JOB_STTS,
+            job.RSVT_MDFCN_YN,
+            job.WHOL_RTRCN_YN,
+            job.REG_DT AS JOB_REG_DT,
+            job.MDFCN_DT AS JOB_MDFCN_DT
+        FROM TB_MNG_FRMW_INFO fm
+                 INNER JOIN TB_MNG_FRMW_VER_INFO fmv ON fm.FRMW_ID = fmv.FRMW_ID
+                 INNER JOIN tb_mng_srvc_info srv ON fm.SRVC_ID = srv.SRVC_ID
+                 INNER JOIN TB_SYS_USER_SRVC srvu ON srv.SRVC_ID = srvu.SRVC_ID
+                 LEFT JOIN tb_mng_frmw_job_info job ON fmv.FRMW_VER_ID = job.FRMW_VER_ID
+        WHERE 1=1
+          and srv.use_yn = 'Y'
+          and fmv.del_yn ='N'
+          and fmv.FRMW_VER_ID = #{frmwVerId}
+    </select>-->
+
+    <select id="selectFrmwListExcel" parameterType="FirmwareManageVO" resultType="egovMap">
+        /* FirmwareManageMapper.xml selectFrameworListExcel */
+        SELECT
+            T.SRVC_NM,
+            T.FRMW_NM,
+            T.FRMW_VER,
+            T.ATCH_FILE_NM AS FRMW_FILE_NM,
+            (CASE T.FRMW_USE_YN
+            WHEN 'Y' THEN '사용'
+            WHEN 'N' THEN '미사용'
+            END) AS FRMW_USE_YN,
+            T.REG_DT,
+            T.MDFCN_DT
+        FROM (
+            SELECT
+                srv.SRVC_NM,
+                fm.FRMW_NM,
+                fi.ATCH_FILE_NM,
+                fmv.FRMW_VER,
+                fmv.FRMW_USE_YN,
+                DATE_FORMAT(STR_TO_DATE(SUBSTRING(fmv.REG_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS REG_DT,
+                DATE_FORMAT(STR_TO_DATE(SUBSTRING(fmv.MDFCN_DT, 1, 19), '%Y-%m-%d %H:%i:%s'), '%Y-%m-%d') AS MDFCN_DT
+            FROM TB_MNG_FRMW_INFO fm
+            INNER JOIN TB_MNG_FRMW_VER_INFO fmv ON fm.FRMW_ID = fmv.FRMW_ID
+            INNER JOIN TB_MNG_SRVC_INFO srv ON fm.SRVC_ID = srv.SRVC_ID
+            LEFT JOIN TB_SYS_ATCH_FILE_INFO_DTL fi ON fmv.FRMW_FILE_ID = fi.file_id
+            WHERE 1=1
+            AND fmv.DEL_YN = 'N'
+            AND srv.USE_YN = 'Y'
+            <if test="searchFrmwVerUseYn != null and searchFrmwVerUseYn != ''">
+                AND fmv.FRMW_USE_YN = #{searchFrmwVerUseYn}
+            </if>
+            <if test="searchFrmwVer != null and searchFrmwVer != ''">
+                AND fmv.FRMW_VER = #{searchFrmwVer}
+            </if>
+            <if test="searchSrvcId != null and searchSrvcId != ''">
+                AND srv.SRVC_Id = #{searchSrvcId}
+            </if>
+            <if test="searchfrmwNm != null and searchfrmwNm != ''">
+                AND fm.FRMW_NM LIKE CONCAT('%', #{searchfrmwNm}, '%')
+            </if>
+            <if test="searchBeginRegDt != null and searchBeginRegDt != ''">
+                AND DATE(fmv.REG_DT) <![CDATA[>=]]> STR_TO_DATE(#{searchBeginRegDt}, '%Y-%m-%d')
+            </if>
+            <if test="searchEndRegDt != null and searchEndRegDt != ''">
+                AND DATE(fmv.REG_DT) <![CDATA[<=]]> STR_TO_DATE(#{searchEndRegDt}, '%Y-%m-%d')
+            </if>
+        ) T
+    </select>
+
+    <select id="selectFrmwDetail" parameterType="FirmwareManageVO" resultMap="FirmwareManageMap">
+        /* FirmwareManageMapper.xml selectFrameworDetail */
+        SELECT DISTINCT
+            srv.SRVC_NM,
+            srv.SRVC_ID,
+            fm.FRMW_ID,
+            fm.FRMW_NM,
+            fmv.FRMW_VER_ID,
+            fmv.FRMW_VER,
+            fmv.FRMW_FILE_ID,
+            fmv.FRMW_EXPLN,
+            fmv.FRMW_USE_YN,
+            fmv.REG_DT,
+            fmv.MDFCN_DT,
+            job.FRMW_JOB_ID,
+            job.JOB_DT,
+            (CASE job.JOB_STTS
+                WHEN 'EXCN' THEN '실행중'
+                WHEN 'SUCCESS' THEN '완료'
+                WHEN 'FAIL' THEN '실패'
+                ELSE '대기중'
+            END) AS JOB_STTS,
+            job.RSVT_MDFCN_YN,
+            job.WHOL_RTRCN_YN,
+            job.REG_DT AS JOB_REG_DT,
+            job.MDFCN_DT AS JOB_MDFCN_DT,
+            fd.FRMW_JOB_DVC_ID,
+            fd.JOB_RSLT,
+            (SELECT COUNT(*)
+             FROM TB_MNG_FRMW_DVC_INFO di2
+             WHERE di2.FRMW_JOB_ID = job.FRMW_JOB_ID) as DVC_CNT,
+            fid.ATCH_FILE_NM as FRMW_FILE_NM
+        FROM TB_MNG_FRMW_INFO fm
+                 INNER JOIN TB_MNG_FRMW_VER_INFO fmv ON fm.FRMW_ID = fmv.FRMW_ID
+                 INNER JOIN TB_MNG_SRVC_INFO srv ON fm.SRVC_ID = srv.SRVC_ID
+                 INNER JOIN TB_SYS_USER_SRVC srvu ON srv.SRVC_ID = srvu.SRVC_ID
+                 LEFT JOIN TB_MNG_FRMW_JOB_INFO job ON fmv.FRMW_VER_ID = job.FRMW_VER_ID
+                 LEFT JOIN TB_SYS_ATCH_FILE_INFO_DTL fid ON fmv.FRMW_FILE_ID = fid.FILE_ID
+                 LEFT JOIN TB_MNG_FRMW_DVC_INFO fd ON job.FRMW_JOB_ID = fd.FRMW_JOB_ID
+        WHERE 1=1
+          AND srv.use_yn = 'Y'
+          AND fmv.del_yn ='N'
+          AND fmv.FRMW_VER_ID = #{frmwVerId}
+    </select>
+
+    <select id="selectFrmwVerList" parameterType="FirmwareManageVO" resultType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml selectFrmwVerList */
+        SELECT
+            fmv.FRMW_VER_ID,
+            fmv.FRMW_VER,
+            fmv.FRMW_USE_YN,
+            fmv.MDFCN_DT
+        FROM TB_MNG_FRMW_VER_INFO fmv
+        WHERE fmv.FRMW_ID = #{frmwId}
+        AND fmv.del_yn = 'N'
+    </select>
+
+    <select id="selectJobRsltList" parameterType="FirmwareDvcVO" resultType="FirmwareRsltVO">
+        /* FirmwareManageMapper.xml selectJobRsltList */
+        SELECT
+            T.RNUM,
+            T.DVC_ID,
+            T.DVC_NM,
+            T.JOB_DT,
+            T.JOB_RSLT
+        FROM (
+             SELECT ROW_NUMBER() OVER(ORDER BY FJ.JOB_DT DESC) AS RNUM,
+                     fd.DVC_ID,
+                    dv.DVC_NM,
+                    fj.JOB_DT,
+                    fd.JOB_RSLT
+             FROM tb_mng_frmw_dvc_info fd
+                      INNER JOIN TB_MNG_FRMW_JOB_INFO fj ON fj.FRMW_JOB_ID = fd.FRMW_JOB_ID
+                      INNER JOIN TB_MNG_DVC_INFO dv ON dv.DVC_ID = fd.DVC_ID
+             WHERE fd.FRMW_JOB_ID = #{frmwJobId} AND fd.JOB_RSLT = #{jobRslt}
+             )T
+        WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{recordCountPerPage}
+    </select>
+
+    <select id="selectJobRsltListCnt" parameterType="FirmwareDvcVO" resultType="int">
+        /* FirmwareManageMapper.xml selectJobRsltListCnt */
+        SELECT
+            COUNT(*) AS TOT_CNT
+        FROM tb_mng_frmw_dvc_info fd
+        INNER JOIN TB_MNG_FRMW_JOB_INFO fj ON fj.FRMW_JOB_ID = fd.FRMW_JOB_ID
+        INNER JOIN TB_MNG_DVC_INFO dv ON dv.DVC_ID = fd.DVC_ID
+        WHERE fd.FRMW_JOB_ID = #{frmwJobId} AND fd.JOB_RSLT = #{jobRslt}
+    </select>
+
+    <update id="updateFrmwYn" parameterType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml updateFrmwYn */
+        UPDATE TB_MNG_FRMW_VER_INFO
+        SET FRMW_USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{loginUserId}
+        WHERE FRMW_VER_ID = #{frmwVerId}
+    </update>
+
+    <select id="selectUpgradeDvcListCnt" parameterType="FirmwareManageVO" resultType="int">
+        /* FirmwareManageMapper.xml selectUpgradeDvcListCnt */
+        SELECT
+            COUNT(*) AS TOT_CNT
+        FROM TB_MNG_DVC_INFO dv
+                 left join TB_MNG_FRMW_VER_INFO fv on fv.FRMW_VER_ID = dv.FRMW_VER_ID
+                 inner join TB_MNG_DVC_GROUP dg on dg.DVC_GROUP_ID = dv.DVC_GROUP_ID
+        WHERE dv.SRVC_ID = #{srvcId} and (fv.FRMW_VER &lt;= #{frmwVer} or fv.FRMW_VER is null)
+    </select>
+    <select id="selectUpgradeDvcList" parameterType="FirmwareManageVO" resultType="egovMap">
+        /* FirmwareManageMapper.xml selectUpgradeDvcList */
+        select
+            T.RNUM
+            ,T.SRVC_ID
+            , T.DVC_GROUP_NM
+            , T.DVC_ID
+            , T.DVC_NM
+            , T.DVC_TYPE
+            , T.FRMW_VER_ID
+            , T.FRMW_VER
+            from (
+                SELECT ROW_NUMBER() OVER(ORDER BY dv.REG_DT DESC) AS RNUM
+                , dv.SRVC_ID
+                 , dg.DVC_GROUP_NM
+                 , dv.DVC_ID
+                 , dv.DVC_NM
+                 , dv.DVC_TYPE
+                 , dv.FRMW_VER_ID
+                 , fv.FRMW_VER
+                from TB_MNG_DVC_INFO dv
+                 left join TB_MNG_FRMW_VER_INFO fv on fv.FRMW_VER_ID = dv.FRMW_VER_ID
+                 inner join TB_MNG_DVC_GROUP dg on dg.DVC_GROUP_ID = dv.DVC_GROUP_ID
+                where dv.SRVC_ID = #{srvcId} and (fv.FRMW_VER &lt; #{frmwVer} or fv.FRMW_VER is null)
+                    <if test="searchKeyword != null and searchKeyword != ''">
+                        <if test="searchCondition == 1">
+                            AND (
+                            dv.DVC_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+                            OR dv.DVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                            )
+                        </if>
+                        <if test="searchCondition == 2">
+                            AND dv.DVC_ID LIKE CONCAT('%', #{searchKeyword}, '%')
+                        </if>
+                        <if test="searchCondition == 3">
+                            AND dv.DVC_NM LIKE CONCAT('%', #{searchKeyword}, '%')
+                        </if>
+                    </if>
+                 )T
+        WHERE T.RNUM BETWEEN #{firstIndex} + 1 AND #{firstIndex} + #{recordCountPerPage}
+    </select>
+
+    <!-- <insert id="insertupGradFrmwJob" parameterType="FirmwareJobVO">
+        /* FirmwareManageMapper.xml insertupGradFrmwJob */
+        <selectKey resultType="String" keyProperty="frmwJobId" order="BEFORE">
+            SELECT CONCAT('FRMWJOB', LPAD(NEXTVAL(tb_mng_frmw_job_info_seq), 13, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_FRMW_JOB_INFO(
+            FRMW_JOB_ID
+            , FRMW_VER_ID
+            , JOB_DT
+            , JOB_STTS
+            , RSVT_MDFCN_YN
+            , WHOL_RTRCN_YN
+            , REG_DT
+            , REG_ID
+            , MDFCN_DT
+            , MDFCN_ID
+        )
+        VALUES
+            (
+            #{frmwJobId}
+          , #{frmwVerId}
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , 'EXCN'
+          , 'N'
+          , 'N'
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , #{regId}
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , #{regId}
+        );
+        <foreach collection="firmwareDvcList" item="FirmwareDvcVO" separator=";">
+            INSERT INTO TB_MNG_FRMW_DVC_INFO(
+                FRMW_JOB_DVC_ID
+                , FRMW_JOB_ID
+                , DVC_ID
+                , JOB_RSLT
+                , REG_DT
+                , REG_ID
+                , MDFCN_DT
+                , MDFCN_ID
+            )VALUES(
+                (SELECT CONCAT('FRMWJOBDVC', LPAD(NEXTVAL(tb_mng_frmw_dvc_info_seq), 10, '0')) FROM DUAL)
+                , #{frmwJobId}
+                , #{FirmwareDvcVO.dvcId}
+                , 'EXCN'
+                , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+                , #{regId}
+                , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+                , #{regId}
+            )
+        </foreach>
+    </insert> -->
+
+    <insert id="insertupGradFrmwJob" parameterType="FirmwareJobVO">
+        /* FirmwareManageMapper.xml insertupGradFrmwJob */
+        <selectKey resultType="String" keyProperty="frmwJobId" order="BEFORE">
+            SELECT CONCAT('FRMWJOB', LPAD(NEXTVAL(tb_mng_frmw_job_info_seq), 13, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_FRMW_JOB_INFO(
+            FRMW_JOB_ID
+            , FRMW_VER_ID
+            , JOB_DT
+            , JOB_STTS
+            , RSVT_MDFCN_YN
+            , WHOL_RTRCN_YN
+            , REG_DT
+            , REG_ID
+            , MDFCN_DT
+            , MDFCN_ID
+        )
+        VALUES
+            (
+            #{frmwJobId}
+          , #{frmwVerId}
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , 'EXCN'
+          , 'N'
+          , 'N'
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , #{regId}
+          , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+          , #{regId}
+        );
+    </insert>
+
+    <insert id="insertUpgradeFrmwDvc" parameterType="FirmwareDvcVO">
+        /* FirmwareManageMapper.xml insertUpgradeFrmwDvc */
+        INSERT INTO TB_MNG_FRMW_DVC_INFO(
+                FRMW_JOB_DVC_ID
+                , FRMW_JOB_ID
+                , DVC_ID
+                , JOB_RSLT
+                , REG_DT
+                , REG_ID
+                , MDFCN_DT
+                , MDFCN_ID
+                , MESSAGE_ID
+            )VALUES(
+                (SELECT CONCAT('FRMWJOBDVC', LPAD(NEXTVAL(tb_mng_frmw_dvc_info_seq), 10, '0')) FROM DUAL)
+                , #{frmwJobId}
+                , #{dvcId}
+                , 'EXCN'
+                , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+                , #{regId}
+                , DATE_FORMAT(NOW(), '%Y%m%d%H%i%s')
+                , #{regId}
+                , #{messageId}
+            )
+    </insert>
+
+    <select id="selectFrmwNmList" parameterType="FirmwareManageVO" resultType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml selectFrmwNmList */
+        SELECT DISTINCT
+            fw.FRMW_ID,
+            fw.FRMW_NM
+        FROM TB_MNG_FRMW_INFO fw
+                 INNER JOIN TB_MNG_SRVC_INFO si on fw.SRVC_ID = si.SRVC_ID
+                INNER JOIN TB_MNG_FRMW_VER_INFO fv on fw.FRMW_ID = fv.FRMW_ID
+        WHERE si.SRVC_ID = #{srvcId}
+        AND fv.DEL_YN = 'N'
+        AND si.USE_YN = 'Y'
+    </select>
+
+    <select id="selectFrmwMaxVerAjax" parameterType="FirmwareManageVO" resultType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml selectFrmwMaxVerAjax */
+        SELECT fw.FRMW_ID,
+               fw.FRMW_NM,
+               si.SRVC_NM,
+               MAX(fv.FRMW_VER) as FRMW_VER
+        FROM TB_MNG_FRMW_INFO fw
+                 INNER JOIN TB_MNG_FRMW_VER_INFO fv on fw.FRMW_ID = fv.FRMW_ID
+                 INNER JOIN TB_MNG_SRVC_INFO si on fw.SRVC_ID = si.SRVC_ID
+        WHERE si.SRVC_ID = #{srvcId}
+          AND fw.FRMW_ID = #{frmwId}
+          AND fv.FRMW_USE_YN = 'Y'
+          AND fv.DEL_YN = 'N'
+          AND si.USE_YN = 'Y'
+        GROUP BY fw.FRMW_ID, fw.FRMW_NM
+    </select>
+
+
+    <update id="updateDvcFrmwVerId" parameterType="FirmwareJobVO">
+        /* FirmwareManageMapper.xml updateDvcFrmwVerId */
+        UPDATE TB_MNG_DVC_INFO
+        SET FRMW_VER_ID = #{frmwVerId}
+        WHERE DVC_ID IN
+        <foreach collection="firmwareDvcList" item="FirmwareDvcVO" open="(" separator="," close=")">
+            #{FirmwareDvcVO.dvcId}
+        </foreach>
+    </update>
+
+    <select id="selectFrmwNmDuplicate" parameterType="FirmwareManageVO" resultType="int">
+        /* FirmwareManageMapper.xml selectFrmwNmDuplicate */
+        SELECT COUNT(*)
+        FROM TB_MNG_FRMW_INFO
+        WHERE FRMW_NM = #{frmwNm} AND SRVC_ID = #{srvcId}
+    </select>
+
+    <insert id="insertFrmwInfo" parameterType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml insertFrmwInfo */
+        <selectKey resultType="String" keyProperty="frmwId" order="BEFORE">
+            SELECT CONCAT('FRMW', LPAD(NEXTVAL(tb_mng_frmw_info_seq), 16, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_FRMW_INFO (
+            FRMW_ID,
+            SRVC_ID,
+            FRMW_NM
+        ) VALUES (
+            #{frmwId},
+            #{srvcId},
+            #{frmwNm}
+        )
+    </insert>
+
+    <insert id="insertFrmwVerInfo" parameterType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml insertFrmwVerInfo */
+        <selectKey resultType="String" keyProperty="frmwVerId" order="BEFORE">
+            SELECT CONCAT('FRMWVER', LPAD(NEXTVAL(tb_mng_frmw_ver_info_seq), 13, '0'))
+        </selectKey>
+        INSERT INTO TB_MNG_FRMW_VER_INFO (
+            FRMW_VER_ID,
+            FRMW_ID,
+            SRVC_ID,
+            FRMW_VER,
+            FRMW_FILE_ID,
+            FRMW_EXPLN,
+            REG_DT,
+            REG_ID,
+            MDFCN_DT,
+            MDFCN_ID
+        ) VALUES (
+            #{frmwVerId},
+            #{frmwId},
+            #{srvcId},
+            #{frmwVer},
+            #{frmwFileId},
+            #{frmwExpln},
+            DATE_FORMAT(NOW(), '%Y%m%d%H%i%s'),
+            #{regId},
+            DATE_FORMAT(NOW(), '%Y%m%d%H%i%s'),
+            #{regId}
+        )
+    </insert>
+
+
+    <update id="updateUpGradFrmwJob" parameterType="FirmwareJobVO">
+        /* FirmwareManageMapper.xml updateUpGradFrmwJob */
+        UPDATE TB_MNG_FRMW_DVC_INFO
+        SET JOB_RSLT = #{jobRslt}
+        WHERE FRMW_JOB_ID = #{frmwJobId}
+        AND DVC_ID = #{dvcId}
+    </update>
+
+    <update id="deleteFrmw" parameterType="FirmwareManageVO">
+        /* FirmwareManageMapper.xml deleteFrmw */
+        UPDATE TB_MNG_FRMW_VER_INFO
+        SET DEL_YN = 'Y',
+            FRMW_USE_YN = 'N',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{loginUserId}
+        WHERE FRMW_VER_ID = #{frmwVerId} AND FRMW_ID = #{frmwId}
+    </update>
+
+    <update id="deleteFrmwList" parameterType="list">
+        /* FirmwareManageMapper.xml deleteFrmwList */
+        update TB_MNG_FRMW_VER_INFO
+        set DEL_YN = 'Y',
+            MDFCN_DT = NOW(),
+            MDFCN_ID = #{list[0].mdfcnId}
+        where FRMW_VER_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.frmwVerId}
+        </foreach>
+        and FRMW_ID IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.frmwId}
+        </foreach>
+    </update>
+
+    <update id="updateFrmwDvcInfo" parameterType="FirmwareDvcVO">
+        /* FirmwareManageMapper.xml updateFrmwDvcInfo */
+        UPDATE TB_MNG_FRMW_DVC_INFO
+        SET JOB_RSLT = #{jobRslt},
+            MDFCN_DT = NOW(),
+            MDFCN_ID = 'SYSTEM'
+        WHERE 1 = 1
+        <choose>
+            <when test="messageId != null and messageId != ''">
+                AND MESSAGE_ID = #{messageId}
+            </when>
+            <otherwise>
+                AND FRMW_JOB_ID = #{frmwJobId}
+                AND DVC_ID = #{dvcId}
+            </otherwise>
+        </choose>
+    </update>
+
+    <select id="selectFirmwareDvcInfoByMessageId" parameterType="String" resultType="FirmwareDvcVO">
+        /* FirmwareManageMapper.xml selectFirmwareDvcInfoByMessageId */
+        SELECT * FROM TB_MNG_FRMW_DVC_INFO WHERE MESSAGE_ID = #{messageId} LIMIT 1
+    </select>
+
+</mapper>

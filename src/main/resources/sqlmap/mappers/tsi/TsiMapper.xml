@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.tsi.TsiMapper">
+
+    <select id="selectTsiList" resultType="TsiDVO">
+        SELECT
+            pi,
+            ri,
+            cs,
+            dgt,
+            con,
+            sqn,
+            cr
+        FROM tsi
+    </select>
+
+    <select id="selectTsi" parameterType="egovMap" resultType="TsiDVO">
+        SELECT pi,
+            ri,
+            cs,
+            dgt,
+            con,
+            sqn,
+            cr
+        FROM tsi
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </select>
+
+    <insert id="insertTsi" parameterType="TsiDVO">
+        INSERT INTO tsi
+        (
+            pi,
+            ri,
+            cs,
+            dgt,
+            con,
+            sqn,
+            cr
+        )
+        VALUES
+        (
+            #{pi},
+            #{ri},
+            #{cs},
+            #{dgt},
+            #{con},
+            #{sqn},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateTsi" parameterType="TsiDVO">
+        UPDATE tsi
+        SET cs = #{cs},
+            dgt = #{dgt},
+            con = #{con},
+            sqn = #{sqn},
+            cr = #{cr}
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </update>
+
+    <delete id="deleteTsi" parameterType="TsiDVO">
+        DELETE FROM tsi
+        WHERE pi = #{pi}
+        AND ri = #{ri}
+    </delete>
+
+</mapper>

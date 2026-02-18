@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gcp.iot.web.cc.fm.mapper.CmFileMapper">
+	<!-- TODO: 아이스박스 테이블 생성 이후후 필드명 수정 -->
+	<insert id="insertFileUpload" parameterType="DetailFileVO">
+		INSERT INTO TB_SYS_ATCH_FILE_INFO (
+        	FILE_ID
+			,REG_DT
+			,ACS_AUTHRT
+			,MDFCN_AUTHRT
+			,REG_ID
+			,MDFCN_DT
+			,MDFCN_ID
+		) VALUES (
+			#{fileId}
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			,'public'
+			,'private'
+			, #{regId}
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			,#{mdfcnId}
+		)
+	</insert>
+
+	<insert id="insertFileUploadDetail" parameterType="DetailFileVO">
+		INSERT INTO TB_SYS_ATCH_FILE_INFO_DTL (
+        	FILE_ID
+			,FILE_SN
+			,FILE_PATH
+			,ATCH_FILE_NM
+			,FILE_SZ
+			,FILE_STTS
+			,FILE_EXTN
+			,USE_YN
+			,REG_DT
+			,REG_ID
+			,MDFCN_DT
+			,MDFCN_ID
+		) VALUES (
+			#{fileId}
+			,#{fileSn}
+			,#{filePath}
+			,#{atchFileNm}
+			,#{fileSz}
+			,''
+			,#{fileExtn}
+			,'Y'
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			, #{regId}
+			, DATE_FORMAT(SYSDATE(), '%Y%m%d%H%i%s')
+			,#{mdfcnId}
+		)
+	</insert>
+
+
+	<select id="selectFileInfo" parameterType="DetailFileVO" resultType="DetailFileVO">
+		SELECT
+        	A.FILE_ID
+        	,B.ACS_AUTHRT AS ACS_AUTHRT
+        	,B.MDFCN_AUTHRT
+			,A.FILE_SN
+			,A.FILE_PATH
+			,A.ATCH_FILE_NM
+			,A.FILE_SZ AS FILE_SZ
+			,A.FILE_STTS AS FILE_STTS
+			,A.FILE_EXTN AS FILE_EXTN
+			,A.USE_YN
+			,A.REG_DT
+			,A.REG_ID
+			,A.MDFCN_DT
+			,A.MDFCN_ID
+			,A.RMRK AS RMRK
+		FROM TB_SYS_ATCH_FILE_INFO_DTL A INNER JOIN TB_SYS_ATCH_FILE_INFO B ON A.FILE_ID = B.FILE_ID
+		WHERE A.FILE_ID = #{fileId}
+		and A.FILE_SN = #{fileSn}
+		AND A.USE_YN = 'Y'
+	</select>
+	<select id="selectFileInfoList" parameterType="DetailFileVO" resultType="DetailFileVO">
+		SELECT
+			A.FILE_ID
+			 ,B.ACS_AUTHRT
+			 ,B.MDFCN_AUTHRT
+			 ,A.FILE_SN
+			 ,A.FILE_PATH
+			 ,A.ATCH_FILE_NM
+			 ,A.FILE_SZ
+			 ,A.FILE_STTS
+			 ,A.FILE_EXTN
+			 ,A.USE_YN
+			 ,A.REG_DT
+			 ,A.REG_ID
+			 ,A.MDFCN_DT
+			 ,A.MDFCN_ID
+			 ,A.RMRK
+		FROM TB_SYS_ATCH_FILE_INFO_DTL A LEFT OUTER JOIN TB_SYS_ATCH_FILE_INFO B ON A.FILE_ID = B.FILE_ID
+		WHERE A.FILE_ID = #{fileId}
+		  AND A.USE_YN = 'Y'
+		  AND B.USE_YN = 'Y'
+	</select>
+	<update id="deleteFile" parameterType="DetailFileVO">
+		UPDATE TB_SYS_ATCH_FILE_INFO_DTL
+		SET   USE_YN ='N'
+		WHERE FILE_ID = #{fileId}
+	</update>
+
+	<update id="TB_SYS_ATCH_FILE_INFO" parameterType="DetailFileVO">
+		UPDATE TB_SYS_ATCH_FILE_INFO
+		SET   USE_YN ='N'
+		WHERE FILE_ID = #{fileId}
+	</update>
+
+</mapper>

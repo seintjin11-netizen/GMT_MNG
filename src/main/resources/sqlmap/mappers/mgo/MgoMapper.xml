@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.mgo.MgoMapper">
+
+    <select id="selectMgoList" resultType="MgoDVO">
+        SELECT
+            ri,
+            mgd,
+            objs,
+            obps,
+            dc,
+            vr,
+            fwnnam,
+            url,
+            ud,
+            uds,
+            btl,
+            bts,
+            dbl,
+            man,
+            `mod`,
+            dty,
+            fwv,
+            swv,
+            hwv,
+            can,
+            att,
+            cas,
+            cus,
+            ena,
+            dis,
+            rbo,
+            far,
+            cr
+        FROM mgo
+    </select>
+
+    <select id="selectMgo" parameterType="egovMap" resultType="MgoDVO">
+        SELECT ri,
+            mgd,
+            objs,
+            obps,
+            dc,
+            vr,
+            fwnnam,
+            url,
+            ud,
+            uds,
+            btl,
+            bts,
+            dbl,
+            man,
+            `mod`,
+            dty,
+            fwv,
+            swv,
+            hwv,
+            can,
+            att,
+            cas,
+            cus,
+            ena,
+            dis,
+            rbo,
+            far,
+            cr
+        FROM mgo
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertMgo" parameterType="MgoDVO">
+        INSERT INTO mgo
+        (
+            ri,
+            mgd,
+            objs,
+            obps,
+            dc,
+            vr,
+            fwnnam,
+            url,
+            ud,
+            uds,
+            btl,
+            bts,
+            dbl,
+            man,
+            `mod`,
+            dty,
+            fwv,
+            swv,
+            hwv,
+            can,
+            att,
+            cas,
+            cus,
+            ena,
+            dis,
+            rbo,
+            far,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{mgd},
+            #{objs},
+            #{obps},
+            #{dc},
+            #{vr},
+            #{fwnnam},
+            #{url},
+            #{ud},
+            #{uds},
+            #{btl},
+            #{bts},
+            #{dbl},
+            #{man},
+            #{mod},
+            #{dty},
+            #{fwv},
+            #{swv},
+            #{hwv},
+            #{can},
+            #{att},
+            #{cas},
+            #{cus},
+            #{ena},
+            #{dis},
+            #{rbo},
+            #{far},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateMgo" parameterType="MgoDVO">
+        UPDATE mgo
+        SET mgd = #{mgd},
+            objs = #{objs},
+            obps = #{obps},
+            dc = #{dc},
+            vr = #{vr},
+            fwnnam = #{fwnnam},
+            url = #{url},
+            ud = #{ud},
+            uds = #{uds},
+            btl = #{btl},
+            bts = #{bts},
+            dbl = #{dbl},
+            man = #{man},
+            `mod` = #{mod},
+            dty = #{dty},
+            fwv = #{fwv},
+            swv = #{swv},
+            hwv = #{hwv},
+            can = #{can},
+            att = #{att},
+            cas = #{cas},
+            cus = #{cus},
+            ena = #{ena},
+            dis = #{dis},
+            rbo = #{rbo},
+            far = #{far},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteMgo" parameterType="MgoDVO">
+        DELETE FROM mgo
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

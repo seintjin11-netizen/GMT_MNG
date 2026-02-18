@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>기기관리-기기관리 상세</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2 on"><span>기기 관리</span></a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#" class="on">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">기기관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>기기 관리</li>
+                <li>기기 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <h2 class="title-lv2">김천시청 센서시설</h2>
+
+            <div class="detail-cont">
+              <div class="cont">
+                <h3 class="title-lv3">기본정보</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                  </colgroup>
+                  <tbody>
+                    <tr class="small-pad">
+                      <th>서비스</th>
+                      <td>김천시청 센서시설</td>
+                      <th>기기 그룹</th>
+                      <td>-</td>
+                      <th>기기 상태</th>
+                      <td>
+                        <div class="flex jc-start align-items-center gap10">
+                          <span class="legend normal">활성화</span>
+                          <span class="date-time">(2023-11-04 01:53:53)</span>
+                          <button type="button" class="btn btn-put">사용중지</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>데이터 수집 주기</th>
+                      <td>70분</td>
+                      <th>기기 ID</th>
+                      <td>DOP-PSLMS23-3552871101685</td>
+                      <th>기기 이름</th>
+                      <td>DOP-PSLMS23-3552871101685</td>
+                    </tr>
+                    <tr>
+                      <th>제조사</th>
+                      <td>DOP-PSLMS23-3552871101685</td>
+                      <th>기기 제조일</th>
+                      <td>2024-04-12</td>
+                      <th>기기 만료일</th>
+                      <td>2099-12-31</td>
+                    </tr>
+                    <tr>
+                      <th>Serial No.</th>
+                      <td>DOP-PSLMS23-3552871101685</td>
+                      <th>기기 유형</th>
+                      <td>AE</td>
+                      <th>딜리버리 타입</th>
+                      <td>IPv4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">제어 정보</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="5%" />
+                    <col width="45%" />
+                    <col width="5%" />
+                    <col width="45%" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>PoA</th>
+                      <td>mqtt:///oneM2M/req/CB00002/S6da1e106113d7fc1905e5cec3cdca02a/json</td>
+                      <th>Node ID</th>
+                      <td>node-38cbbddf4e9b4a5ca2486d2c9c87569e</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">연결 상태</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                    <col width="8%" />
+                    <col width="25%" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>AE ID</th>
+                      <td>S6da1e106113d7fc1905e5cec3cdca02a</td>
+                      <th>프로토콜</th>
+                      <td>MQTT</td>
+                      <th>주기보고 상태</th>
+                      <td>
+                        <span class="legend abnormal">비정상</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>IP</th>
+                      <td>-</td>
+                      <th>최종 수집 일시</th>
+                      <td colspan="4">2023-11-04 01:53:48</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont cont-2">
+                <h3 class="title-lv3">위치정보</h3>
+
+                <div class="cont-box">
+                  <table class="grid-list-b">
+                    <colgroup>
+                      <col width="10%" />
+                      <col width="" />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <th>설치 유형</th>
+                        <td>고정형</td>
+                      </tr>
+                      <tr>
+                        <th>설치 위치</th>
+                        <td>
+                          <span class="td-tit">주소</span>
+                          경기도 파주시 교하로 220
+                        </td>
+                      </tr>
+                      <tr>
+                        <th></th>
+                        <td>
+                          <span class="td-tit">위도</span>
+                          37.71
+                        </td>
+                      </tr>
+                      <tr>
+                        <th></th>
+                        <td>
+                          <span class="td-tit">경도</span>
+                          126.74
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="cont-box">
+                  <div class="map-wrap">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3156.0340623508646!2d126.73986837641118!3d37.718878315377026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357c8e54675e93b9%3A0xa77257d15fd84cf3!2z6rK96riw64-EIO2MjOyjvOyLnCDqtZDtlZjroZwgMjIw!5e0!3m2!1sko!2skr!4v1734918453922!5m2!1sko!2skr"
+                      width="100%"
+                      height="100%"
+                      style="border: 0"
+                      allowfullscreen=""
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont cont-2">
+                <h3 class="title-lv3">리소스</h3>
+
+                <div class="cont-box v-wrap">
+                  <div>
+                    <h4 class="title-lv4">Container</h4>
+                    <table class="grid-list-b td-center">
+                      <colgroup>
+                        <col width="38%" />
+                        <col width="38%" />
+                        <col />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th>Data Model 이름</th>
+                          <th>Resource 이름</th>
+                          <th>데이터</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="small-pad">
+                          <td>cnt-defaultLocation</td>
+                          <td>cnt-defaultLocation</td>
+                          <td>
+                            <div class="btn-wrap center gap10">
+                              <button type="button" class="btn btn-line-icon data1"></button>
+                              <button type="button" class="btn btn-line-icon data2"></button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <td>cnt-report</td>
+                          <td>cnt-report</td>
+                          <td>
+                            <div class="btn-wrap center gap10">
+                              <button type="button" class="btn btn-line-icon data1"></button>
+                              <button type="button" class="btn btn-line-icon data2"></button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="small-pad">
+                          <td>cnt-image</td>
+                          <td>cnt-images</td>
+                          <td>
+                            <div class="btn-wrap center gap10">
+                              <button type="button" class="btn btn-line-icon data1"></button>
+                              <button type="button" class="btn btn-line-icon data2"></button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div>
+                    <h4 class="title-lv4">제어</h4>
+                    <table class="grid-list-b td-center">
+                      <colgroup>
+                        <col width="38%" />
+                        <col width="38%" />
+                        <col />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th>제어 이름</th>
+                          <th>Resource 이름</th>
+                          <th>제어 실행</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr class="small-pad">
+                          <td>mgc-DOP-PSLMS23-355287110168980-control</td>
+                          <td>mgc-DOP-PSLMS23-355287110168980-control</td>
+                          <td>
+                            <div class="btn-wrap center gap10">
+                              <button type="button" class="btn btn-line-icon play"></button>
+                              <button type="button" class="btn btn-line-icon data2"></button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="cont-box">
+                  <h4 class="title-lv4">Subscription 상세</h4>
+                  <table class="grid-list-b td-center">
+                    <colgroup>
+                      <col width="38%" />
+                      <col width="38%" />
+                      <col />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>Data Model 이름</th>
+                        <th>Subscription 이름</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td rowspan="2">cnt-defaultLocation</td>
+                        <td>sub-cnt-defaultLocation_cin</td>
+                        <td rowspan="2">
+                          <div class="btn-wrap center">
+                            <button type="button" class="btn btn-line-icon data2"></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>sub-cnt-defaultLocation</td>
+                      </tr>
+                      <tr>
+                        <td rowspan="2">cnt-report</td>
+                        <td>sub-cnt-report_cin</td>
+                        <td rowspan="2">
+                          <div class="btn-wrap center">
+                            <button type="button" class="btn btn-line-icon data2"></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>sub-cnt-report</td>
+                      </tr>
+                      <tr>
+                        <td rowspan="2" class="bb0">cnt-image</td>
+                        <td>sub-cnt-image_cin</td>
+                        <td rowspan="2" class="bb0">
+                          <div class="btn-wrap center">
+                            <button type="button" class="btn btn-line-icon data2"></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>sub-cnt-image</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont cont-2">
+                <h3 class="title-lv3">부가 정보</h3>
+
+                <div class="cont-box">
+                  <table class="grid-list-b">
+                    <colgroup>
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <th>Mac Address</th>
+                        <td>-</td>
+                        <th>펌웨어</th>
+                        <td>-</td>
+                        <th>현재 버전</th>
+                        <td>-</td>
+                        <th>최신 버전</th>
+                        <td>-</td>
+                      </tr>
+                      <tr class="blank small-pad">
+                        <td colspan="8">
+                          <div class="flex">
+                            <div class="state-wrap">
+                              <p>2023.04.19 19:39:00</p>
+                              <strong>1.0.7</strong>
+                              <span class="legend success">성공</span>
+                            </div>
+                            <div class="btn-wrap right">
+                              <button type="button" class="btn btn-line-icon link"></button>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="cont-box">
+                  <table class="grid-list-b">
+                    <colgroup>
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                      <col width="10%" />
+                      <col width="15%" />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <th>디바이스 아이콘</th>
+                        <td>70분</td>
+                        <th>앱</th>
+                        <td>-</td>
+                        <th>현재 버전</th>
+                        <td>-</td>
+                        <th>최신 버전</th>
+                        <td>-</td>
+                      </tr>
+                      <tr class="blank">
+                        <td colspan="8" class="no-data">등록된 정보가 없습니다.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">Notification</h3>
+
+                <table class="grid-list-b">
+                  <colgroup>
+                    <col width="12%" />
+                    <col width="" />
+                  </colgroup>
+                  <tbody>
+                    <tr>
+                      <th>Sensor Data Notification</th>
+                      <td>Notification설정 URL이 없습니다.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /cont -->
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page red">삭제</button>
+            <button type="button" class="btn btn-page blue">수정</button>
+            <button type="button" class="btn btn-page gray">목록</button>
+          </div>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+</html>

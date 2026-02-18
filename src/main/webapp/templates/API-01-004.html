@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>연계시스템관리-연계시스템관리 기기선택</title>
+
+    <link rel="stylesheet" href="css/_guide.css" type="text/css" />
+    <link rel="stylesheet" href="css/_client.css" type="text/css" />
+  </head>
+  <body>
+    <div class="site-wrap">
+      <!-- header START -->
+      <header id="header">
+        <div class="logo"><img src="img/logo.png" alt="EyesBox V2.0 IoT플랫폼" /></div>
+
+        <!-- gnb START -->
+        <nav id="gnb">
+          <ul>
+            <li>
+              <a href="#" class="menu1"><span>서비스 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">서비스 관리</a></li>
+                  <li><a href="#">서비스 통계</a></li>
+                  <li><a href="#">자원 구성도</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu2"><span>기기 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">기기 관리</a></li>
+                  <li><a href="#">기기 그룹 관리</a></li>
+                  <li><a href="#">데이터 모델 관리</a></li>
+                  <li><a href="#">데이터 관리</a></li>
+                  <li><a href="#">펌웨어 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu3"><span>장애 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">장애 현황</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu4"><span>보고서 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">보고서 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu5 on">
+                <span>
+                  연계시스템
+                  <br />
+                  관리
+                </span>
+              </a>
+              <div class="lnb-wrap active">
+                <ul class="lnb">
+                  <li><a href="#" class="on">연계 시스템 관리</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#" class="menu6"><span>시스템 관리</span></a>
+              <div class="lnb-wrap">
+                <ul class="lnb">
+                  <li><a href="#">사용자 정보 관리</a></li>
+                  <li><a href="#">메뉴 관리</a></li>
+                  <li><a href="#">코드 관리</a></li>
+                  <li><a href="#">Q&A 관리</a></li>
+                  <li><a href="#">FAQ 관리</a></li>
+                  <li><a href="#">관리자 매뉴얼 관리</a></li>
+                  <li><a href="#">접속통계 관리</a></li>
+                  <li><a href="#">알람(이벤트) 관리</a></li>
+                  <li><a href="#">보고서 서식 관리</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- /gnb END -->
+
+        <button type="button" class="btn-icon round logout">로그아웃</button>
+      </header>
+      <!-- /header END -->
+
+      <!-- container START -->
+      <div id="container">
+        <div class="contents">
+          <div class="top">
+            <div class="title">
+              <h2 class="title-lv1">연계시스템관리</h2>
+              <ul class="breadcrumb">
+                <li class="home">홈</li>
+                <li>연계 시스템 관리</li>
+                <li>연계 시스템 관리</li>
+              </ul>
+            </div>
+
+            <div class="user-info">
+              <!-- prettier-ignore -->
+              <a href="#" class="user">
+                안녕하세요! <b class="name">신소연</b>
+              </a>
+              <!-- 새 알림 발생 시 new클래스 추가 -->
+              <button type="button" class="btn btn-line-icon alarm new">알림</button>
+            </div>
+          </div>
+          <!-- /top -->
+
+          <div class="cont-wrap">
+            <h2 class="title-lv2">CSEBase Resource Retrieve</h2>
+
+            <div class="detail-cont">
+              <div class="cont">
+                <h3 class="title-lv3">API 상세정보</h3>
+
+                <form class="input-form">
+                  <table class="grid-list-b">
+                    <colgroup>
+                      <col width="6%" />
+                      <col width="27%" />
+                      <col width="5%" />
+                      <col width="20%" />
+                      <col width="5%" />
+                      <col width="" />
+                    </colgroup>
+                    <tbody>
+                      <tr>
+                        <th>API명</th>
+                        <td>CSEBase Resource Retrieve</td>
+                        <th>유형</th>
+                        <td>서비스</td>
+                        <th>메소드</th>
+                        <td>GET</td>
+                      </tr>
+                      <tr class="small-pad">
+                        <th class="va-m">제어결과</th>
+                        <td colspan="3">
+                          <div class="flex jc-start align-items-center gap5">
+                            <select class="put-basic put-select size-230" id="">
+                              <option>대상 서비스</option>
+                              <option>-</option>
+                              <option>-</option>
+                            </select>
+                            <button type="button" class="btn btn-put">등록</button>
+                            <button type="button" class="btn btn-put">미리보기</button>
+                            <button type="button" class="btn btn-put">결과보기</button>
+                          </div>
+                        </td>
+                        <th class="va-m">URL</th>
+                        <td class="va-m">/~/&lt;CSEBase-ID&gt;/&lt;CSEBase-ResourceName&gt;</td>
+                      </tr>
+                      <tr>
+                        <th>설명</th>
+                        <td colspan="4">CSEBase Resource Retrieve</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </form>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">파라미터</h3>
+
+                <form class="input-form">
+                  <table class="grid-list-b type3 td-center">
+                    <colgroup>
+                      <col width="16%" />
+                      <col width="16%" />
+                      <col width="16%" />
+                      <col />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>Key</th>
+                        <th>Destination</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Accept</td>
+                        <td>Accept</td>
+                        <td>Header</td>
+                        <td>
+                          <div class="flex radio-wrap">
+                            <span>
+                              <input type="radio" name="radio2" id="radio-21" class="put-radio" checked />
+                              <label for="radio-21" class="radio-label">application/json</label>
+                            </span>
+                            <span>
+                              <input type="radio" name="radio2" id="radio-22" class="put-radio" />
+                              <label for="radio-22" class="radio-label">-</label>
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>X-M2M-Origin</td>
+                        <td>From</td>
+                        <td>Header</td>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="text" id="" class="put-basic put-txt" placeholder="" value="<APP-AE-ID>" />
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>X-M2M-RI</td>
+                        <td>X-M2M-RI</td>
+                        <td>Header</td>
+                        <td>
+                          <div class="flex jc-start">
+                            <input type="text" id="" class="put-basic put-txt" placeholder="" value="12345" />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </form>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">테스트 입력 예시</h3>
+
+                <form class="input-form">
+                  <table class="grid-list-b">
+                    <colgroup>
+                      <col width="7%" />
+                      <col />
+                    </colgroup>
+                    <tbody>
+                      <th><label for="" class="">테스트 입력</label></th>
+                      <td>
+                        <textarea class="put-basic put-txtarea" placeholder=""></textarea>
+                      </td>
+                    </tbody>
+                  </table>
+                </form>
+              </div>
+              <!-- /cont -->
+
+              <div class="cont">
+                <h3 class="title-lv3">테스트 이력</h3>
+
+                <form class="search-form">
+                  <div class="search-form-rows flex">
+                    <div class="row flex w30 align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">구분</label>
+                      </div>
+                      <div class="flex jc-start align-items-center gap5">
+                        <select class="put-basic put-select size-100" id="">
+                          <option>전체</option>
+                          <option>-</option>
+                          <option>-</option>
+                        </select>
+                        <select class="put-basic put-select size-140" id="">
+                          <option>결과 전체</option>
+                          <option>-</option>
+                          <option>-</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row w70 align-items-center">
+                      <div class="flex jc-start put-label">
+                        <label class="flex" for="">조회기간</label>
+                      </div>
+                      <div class="flex jc-start date-wrap gap5">
+                        <input type="date" id="" class="put-basic size-130 put-date" />
+                        <span class="put-between">~</span>
+                        <input type="date" id="" class="put-basic size-130 put-date" />
+                        <button type="button" class="btn btn-date">오늘</button>
+                        <button type="button" class="btn btn-date">1주일</button>
+                        <button type="button" class="btn btn-date">1개월</button>
+                        <div class="btn-wrap search-btn-wrap gap5 ml10">
+                          <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /search-form-rows -->
+                </form>
+                <!-- ./search-form -->
+
+                <div class="result-top">
+                  <div class="btn-wrap gap10">
+                    <button type="button" class="btn btn-line-icon delete">삭제</button>
+                    <button type="button" class="btn btn-line with-icon download">다운로드</button>
+                  </div>
+
+                  <div class="table-info">
+                    <div class="flex info-wrap">
+                      <h5 class="tit">보기</h5>
+                      <select class="put-basic put-select min-w110">
+                        <option>10개씩</option>
+                        <option>-</option>
+                        <option>-</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <!-- /result-top -->
+
+                <table class="grid-list-b td-center">
+                  <colgroup>
+                    <col />
+                    <col />
+                    <col width="60%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>테스트 일시</th>
+                      <th>대상 서비스</th>
+                      <th>결과</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2024-09-12 11:01:04</td>
+                      <td>Accept</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>2024-09-12 11:01:04</td>
+                      <td>Accept</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>2024-09-12 11:01:04</td>
+                      <td>Accept</td>
+                      <td>-</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="btn-wrap right gap10 mt10">
+                  <button type="button" class="btn btn-section btn-popopen1">등록</button>
+                </div>
+              </div>
+              <!-- /cont -->
+            </div>
+          </div>
+          <!-- .cont-wrap -->
+
+          <div class="page-btn-wrap">
+            <button type="button" class="btn btn-page red">삭제</button>
+            <button type="button" class="btn btn-page blue">수정</button>
+            <button type="button" class="btn btn-page gray">목록</button>
+          </div>
+
+          <!-- 모달(레이어) 팝업 : 기본크기 -->
+          <article class="modal-wrap layerpop1">
+            <div class="layerpop-container">
+              <!-- 모달 팝업 -->
+              <header class="modal-header">
+                <img class="logo" src="./img/modal-logo.png" alt="EyesBox V2.0 IoT플랫폼" />
+                <button type="button" class="btn btn-close">닫기</button>
+              </header>
+
+              <form class="modal-body">
+                <div class="modal-cont">
+                  <h3 class="title-lv3">테스트 기기 선택</h3>
+
+                  <div class="search-form">
+                    <div class="search-form-rows flex">
+                      <div class="row flex align-items-center">
+                        <div class="flex jc-start put-label">
+                          <label class="flex" for="">검색</label>
+                        </div>
+                        <div class="flex jc-start gap5">
+                          <select class="put-basic put-select size-100" id="">
+                            <option>전체</option>
+                            <option>-</option>
+                            <option>-</option>
+                          </select>
+                          <select class="put-basic put-select size-120" id="">
+                            <option>기기ID</option>
+                            <option>-</option>
+                            <option>-</option>
+                          </select>
+                          <input type="text" class="put-basic put-txt" id="" placeholder="검색어를 입력해주세요." />
+                          <button type="submit" class="btn btn-basic blue btn-search">검색</button>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- /search-form-rows -->
+                  </div>
+                  <!-- /search-form -->
+
+                  <div class="result-wrap">
+                    <div class="result-top">
+                      <div class="btn-wrap gap10">
+                        <button type="button" class="btn btn-line-icon delete">삭제</button>
+                        <button type="button" class="btn btn-line with-icon download">다운로드</button>
+                      </div>
+                    </div>
+                    <!-- /result-top -->
+
+                    <table class="grid-list-b type2 td-center">
+                      <colgroup>
+                        <col />
+                        <col />
+                        <col />
+                        <col />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th>
+                            <div class="check-wrap">
+                              <span>
+                                <input type="checkbox" name="" id="chk-all" class="put-check" />
+                                <label for="chk-all" class="check-label"></label>
+                              </span>
+                            </div>
+                          </th>
+                          <th>서비스</th>
+                          <th>기기 ID</th>
+                          <th>기기 이름</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <div class="check-wrap">
+                              <span>
+                                <input type="checkbox" name="" id="chk-1" class="put-check" />
+                                <label for="chk-1" class="check-label"></label>
+                              </span>
+                            </div>
+                          </td>
+                          <td>김천시청 센서시설</td>
+                          <td>DOP-PSLMS23</td>
+                          <td>[AE] accessControlPolicy</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="check-wrap">
+                              <span>
+                                <input type="checkbox" name="" id="chk-12" class="put-check" />
+                                <label for="chk-12" class="check-label"></label>
+                              </span>
+                            </div>
+                          </td>
+                          <td>김천시청 센서시설</td>
+                          <td>DOP-PSLMS23</td>
+                          <td>[AE] accessControlPolicy</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="check-wrap">
+                              <span>
+                                <input type="checkbox" name="" id="chk-13" class="put-check" />
+                                <label for="chk-13" class="check-label"></label>
+                              </span>
+                            </div>
+                          </td>
+                          <td>김천시청 센서시설</td>
+                          <td>DOP-PSLMS23</td>
+                          <td>[AE] accessControlPolicy</td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div class="check-wrap">
+                              <span>
+                                <input type="checkbox" name="" id="chk-14" class="put-check" />
+                                <label for="chk-14" class="check-label"></label>
+                              </span>
+                            </div>
+                          </td>
+                          <td>김천시청 센서시설</td>
+                          <td>DOP-PSLMS23</td>
+                          <td>[AE] accessControlPolicy</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!-- /result-wrap -->
+                </div>
+                <!-- /modal-cont -->
+              </form>
+
+              <footer class="modal-footer btn-wrap center gap10">
+                <button type="button" class="btn btn-page gray">취소</button>
+                <button type="button" class="btn btn-page navy">완료</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- /container END -->
+    </div>
+  </body>
+
+  <!-- FontAwesom Icon Free Ver 6.4.0 -->
+  <link rel="stylesheet" type="text/css" href="js/fontawesome/all.min.css" />
+  <script src="js/fontawesome/all.min.js" charset="utf-8"></script>
+
+  <!-- JS 임포트 -->
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guide.js"></script>
+
+  <script>
+    let pop1 = modalpopUp($('.layerpop1'), $('.btn-popopen1'));
+  </script>
+</html>

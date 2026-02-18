@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.gcp.iot.web.mapper.req.ReqMapper">
+
+    <select id="selectReqList" resultType="ReqDVO">
+        SELECT
+            ri,
+            op,
+            tg,
+            org,
+            rid,
+            mi,
+            pc,
+            rs,
+            ors,
+            cr
+        FROM req
+    </select>
+
+    <select id="selectReq" parameterType="egovMap" resultType="ReqDVO">
+        SELECT ri,
+            op,
+            tg,
+            org,
+            rid,
+            mi,
+            pc,
+            rs,
+            ors,
+            cr
+        FROM req
+        WHERE ri = #{ri}
+    </select>
+
+    <insert id="insertReq" parameterType="ReqDVO">
+        INSERT INTO req
+        (
+            ri,
+            op,
+            tg,
+            org,
+            rid,
+            mi,
+            pc,
+            rs,
+            ors,
+            cr
+        )
+        VALUES
+        (
+            #{ri},
+            #{op},
+            #{tg},
+            #{org},
+            #{rid},
+            #{mi},
+            #{pc},
+            #{rs},
+            #{ors},
+            #{cr}
+        )
+    </insert>
+
+    <update id="updateReq" parameterType="ReqDVO">
+        UPDATE req
+        SET op = #{op},
+            tg = #{tg},
+            org = #{org},
+            rid = #{rid},
+            mi = #{mi},
+            pc = #{pc},
+            rs = #{rs},
+            ors = #{ors},
+            cr = #{cr}
+        WHERE ri = #{ri}
+    </update>
+
+    <delete id="deleteReq" parameterType="ReqDVO">
+        DELETE FROM req
+        WHERE ri = #{ri}
+    </delete>
+
+</mapper>

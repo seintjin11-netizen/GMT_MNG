@@ -1,0 +1,376 @@
+@charset "UTF-8";
+
+/********************************************
+  Root variable
+********************************************/
+:root {
+  /* z-index */
+  --zindex-header: 1000;
+  --zindex-left: 1100;
+  --zindex-content: 900;
+  --zindex-popup: 2000;
+
+  /* Font Setting  */
+  --default-font: 'KoPubDotum', sans-serif;
+  --sub-font: 'KoPubDotum', sans-serif;
+  --strong-font: 'Gmarket Sans TTF';
+  --font-fa: 'Font Awesome 6 Free';
+  --font-size: 1.6rem;
+
+  --mobile-font-size: 1.8rem;
+
+  --font-xs-size: 1.2rem;
+  --font-sm-size: 1.4rem;
+  --font-md-size: 1.5rem;
+  --font-lg-size: 1.8rem;
+  --font-sl-size: 2rem;
+  --font-xl-size: 2.2rem;
+
+  --default-line-height: 1.4;
+
+  /* Origin Color  */
+  --color-origin-white: #fff;
+  --color-origin-balck: #000;
+  --color-origin-red: #ff0000;
+  --color-origin-blue: #0000ff;
+  --color-origin-green: #00ff00;
+  --color-origin-yellow: #ffff00;
+
+  /* Color  */
+  --color-red: #e6514a;
+  --color-gray: #9ea4aa;
+  --color-black: #333333;
+  --color-orange: #ff8400;
+  --color-brown: #77381d;
+  --color-blue: #285dba;
+  --color-mint: #28ba8c;
+  --color-green: #0b7a32;
+  --color-yellow: #fff170;
+  --color-navy: #0e3192;
+  --color-sky: #00caf2;
+  --color-purple: #790bc8;
+
+  --color-main: #3d86dc;
+  --color-sub-1: #36446a;
+  --color-sub-2: #043f98;
+  --color-gray-1: #111;
+  --color-gray-2: #7e8597;
+
+  /* button color */
+  --btn-default-normal: #3a4a5f;
+  --btn-default-hover: #274f83;
+
+  /* Text background Color  */
+  --text-bg-color-yellow: #fffbdb;
+  --text-bg-color-blue: #d2f0ff;
+  --text-bg-color-green: #eefbf0;
+  --text-bg-color-red: #ffd9d9;
+  --text-bg-color-orange: #fee6c9;
+  --text-bg-color-sky: #e4f2f5;
+
+  /* Border Setting */
+  --border-radius: 4px;
+  --border-color-default: #71777d;
+  --border-color-inner: #b1b4b7;
+
+  /* input default line */
+  --input-line: 1px solid #a7c4d5;
+  --input-height: 38px;
+  --input-padding: 0 8px;
+  --input-select-padding: 0 25px 0px 8px;
+  --input-label-padding: 3px 8px 3px 12px;
+  --input-fontsize: 1.4rem;
+  --input-boxshadow: 1px 1px 2px 0px rgba(0, 0, 0, 0.1);
+
+  /* layout  :: body media query 사이즈 교체시 layout.css container 같이 교체해야함 */
+  --defualt-width: 1680px;
+  --tablet-width: 1000px;
+
+  /* align-margin */
+  --margin-center: 0 auto;
+}
+
+/********************************************
+  Base Reset
+********************************************/
+*,
+body {
+  font-family: var(--default-font), sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: var(--mobile-font-size);
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (min-width: 1024px) {
+  body {
+    font-size: var(--font-size);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+}
+
+p,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul li,
+ol li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+/********************************************
+  form reset
+********************************************/
+
+label {
+  display: inline-block;
+}
+
+button {
+  border-radius: 0;
+}
+
+button:focus {
+  outline: 1px dotted;
+  outline: 3px auto -webkit-focus-ring-color;
+}
+
+input,
+button,
+select,
+optgroup,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button,
+input {
+  overflow: visible;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+[role='button'] {
+  cursor: pointer;
+}
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+  -webkit-appearance: button;
+}
+
+button:not(:disabled),
+[type='button']:not(:disabled),
+[type='reset']:not(:disabled),
+[type='submit']:not(:disabled) {
+  cursor: pointer;
+}
+
+button::-moz-focus-inner,
+[type='button']::-moz-focus-inner,
+[type='reset']::-moz-focus-inner,
+[type='submit']::-moz-focus-inner {
+  padding: 0;
+  border-style: none;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  line-height: inherit;
+  color: inherit;
+  white-space: normal;
+}
+
+/* Select box 스타일 초기화 */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+select {
+  word-wrap: normal;
+}
+
+/* IE 에서 Select box 화살표 제거 */
+select::-ms-expand {
+  display: none;
+}
+
+/* input 기본 스타일 초기화 
+input {
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+}*/
+
+/* IE10 이상에서 input box 에 추가된 지우기 버튼 제거 */
+input::-ms-clear {
+  display: none;
+}
+
+/* input type number 에서 화살표 제거 */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+select,
+input {
+  font-family: var(--default-font), sans-serif;
+  border: 1px solid #000;
+  padding: 0;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+  color: #000;
+  font-weight: 500;
+}
+
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  display: none;
+}
+
+/* button */
+button {
+  box-sizing: border-box;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 16px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+/* table */
+table,
+thead,
+tbody,
+tfoot,
+tr,
+th,
+td {
+  border-spacing: 0;
+}
+
+/* Skip Navigation */
+#skip_Nav a {
+  z-index: 0;
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 0;
+  left: 0;
+  top: -1px;
+  text-indent: -999px;
+}
+
+#skip_Nav a:active,
+#skip_Nav a:focus {
+  z-index: 9999;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  top: 0;
+  padding: 10px 0;
+  text-align: center;
+  text-indent: 0px;
+  color: #000;
+}
+
+#skip_Nav a.go_main1 {
+  background: #fcffc4;
+}
+
+#skip_Nav a.go_main2 {
+  background: #ffe5b4;
+}
+
+#skip_Nav a.go_main3 {
+  background: #b4f0ff;
+}
